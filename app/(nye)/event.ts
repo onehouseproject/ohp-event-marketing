@@ -45,7 +45,7 @@ export const COMPASS_URL = "https://compass-design.studio";
 
 /**
  * What the prize's $6,000 value covers, for the info bubble on the prize card and the
- * "What can I win?" answer.
+ * drawing's FAQ answer.
  */
 export const PRIZE_VALUE_NOTE =
   "The $6,000 covers the design work. Construction and the materials you pick aren't included.";
@@ -61,38 +61,50 @@ export const GIVEBUTTER = {
  * The sales video, hosted on Mux. `muxPlaybackId` is the asset's Playback ID
  * (not its Asset ID). While it is empty, the video block shows a placeholder.
  * `posterAtSeconds` picks the frame shown before the visitor presses play.
+ * `show: false` takes the video off the page and puts the hero picture in its frame
+ * (owner, 2026-12-11, for the Meta ad launch). Everything else stays, so setting it back
+ * to true restores the video once its prize section is cut (see the review's reports).
  */
-export const VSL: { muxPlaybackId: string; posterAtSeconds: number; length: string } = {
+export const VSL: { show: boolean; muxPlaybackId: string; posterAtSeconds: number; length: string } = {
+  show: false,
   muxPlaybackId: "zgF01v7Z6Dszss1Ab01CDpRbyYQSnbGwEBasns6dNLgZ4",
   posterAtSeconds: 40,
   length: "4 min 35 sec",
 };
 
 /**
- * The Stay & Play giveaway: one free package, drawn before the night. Owner decisions,
- * 2026-11-27: the server rejects every entry at or after `closesAt` (noon Central, Friday,
- * December 4), and the drawing is at `drawAt`. A winner who already booked is reimbursed.
- * The tags are the drawing pool and the marketing flags in HighLevel (issue #21).
+ * What play chips can't do, said quietly: in the chips row's bubble, the FAQ and the footer.
+ * Owner, 2026-12-11: chips win nothing, said compliantly but not front and center.
+ */
+export const CHIPS_NOTE =
+  "Chips are for play only: they have no cash value and can't be exchanged for cash, prizes or drawing entries.";
+
+/**
+ * The free kitchen design drawing: one $6,000 package from Compass Design Studio, open to
+ * anyone and apart from tickets, donations, attendance and chips (owner, 2026-11-27 and
+ * 2026-12-11). The server rejects every entry at or after `closesAt`, and the drawing is at
+ * `drawAt`, before doors. `onPage: false` hides the hero line, the drawing section and its
+ * FAQ row in one change, if a Meta reviewer objects to the drawing itself. `autoOpen: false`
+ * keeps the entry splash from opening by itself over a ticket ad's landing page.
+ * Only `tags.entry`, the drawing pool, is new; the other tags keep their HighLevel filters.
  */
 export const GIVEAWAY = {
-  drawDate: "Friday, December 4",
-  drawDateShort: "Fri, Dec 4",
+  onPage: true,
+  autoOpen: false,
+  drawDate: "Thursday, December 31",
+  drawDateShort: "Thu, Dec 31",
   /** The closing time on the splash's chip. */
-  closesChip: "Entries close Dec 4 at noon CT",
-  /** The closing time on the hero's line. */
-  closesShort: "Entries close noon CT, Dec 4.",
-  /**
-   * The prize's approximate retail value as the rules state it, struck through on the splash.
-   * Kept apart from `PRICES.stayAndPlay` so the splash matches the rules whatever the ticket
-   * price does. Confirm it against the final rules before publishing.
-   */
-  prizeValue: "$399",
-  closesAt: "2026-12-04T12:00:00-06:00",
-  drawAt: "2026-12-04T14:00:00-06:00",
+  closesChip: "Entries close Dec 31 at noon CT",
+  /** The closing time in the drawing section's small print. */
+  closesShort: "Entries close noon CT, Dec 31.",
+  /** The prize's approximate retail value, as the rules state it. */
+  prizeValue: "$6,000",
+  closesAt: "2026-12-31T12:00:00-06:00",
+  drawAt: "2026-12-31T14:00:00-06:00",
   timeZone: "America/Chicago",
   tags: {
     /** Every accepted entry. This is the drawing pool. */
-    entry: "nye-2026-giveaway-entry",
+    entry: "nye-2026-kitchen-drawing-entry",
     /** Only when the form created the contact. Marketing sends skip it unless the contact also has `emailNews`. */
     newContact: "nye-2026-giveaway-new-contact",
     /** The email box was ticked. */
@@ -108,7 +120,7 @@ export const GIVEAWAY_RULES_URL = "/giveaway-rules";
 /** The entry wording under the submit button. "Official Rules" and "Privacy Notice" are links. */
 export const GIVEAWAY_ENTRY_WORDING = {
   before:
-    "No purchase or donation is necessary to enter or win. Buying a ticket or making a donation does not improve your chances. We'll use your email to confirm your entry and contact you if selected. By entering, you agree to the ",
+    "No purchase, donation or attendance is necessary to enter or win. Tickets, donations and play chips do not improve your chances. Open to Alabama residents 21 and older. We'll use your email to confirm your entry and contact you if selected. By entering, you agree to the ",
   rules: "Official Rules",
   between: " and acknowledge our ",
   privacy: "Privacy Notice",
@@ -125,5 +137,5 @@ export const GIVEAWAY_CALL_OPT_IN_LABEL = "Call me about tickets before they sel
 export const GIVEAWAY_OPT_IN_NOTE =
   "Tick the first box and we'll email you Casino Night news and offers. Tick the second and we may call the number you gave about tickets. Everyone who enters gets an entry confirmation by email, and the winner gets a winner email. Unsubscribe from any email with its link, or ask us to stop calling at any time. Ticking a box, or leaving it empty, has no effect on your entry or your odds.";
 
-/** The line for ticket holders, under the splash's closing chip. */
-export const GIVEAWAY_BUYER_LINE = "Already booked? Enter anyway. If you win, we reimburse your package.";
+/** The line under the splash's closing chip. */
+export const GIVEAWAY_BUYER_LINE = "Free to enter. No ticket, purchase or attendance needed.";

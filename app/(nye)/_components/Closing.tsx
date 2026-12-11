@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
-import { PRICES, PRIVACY_URL } from "../event";
+import { CHIPS_NOTE, GIVEAWAY, GIVEAWAY_RULES_URL, PRICES, PRIVACY_URL } from "../event";
 import { BookButton } from "./shared";
 import s from "./Closing.module.css";
 import u from "./shared.module.css";
@@ -28,13 +28,16 @@ export function Closing() {
             public charity. All proceeds benefit One House Project.
           </p>
           <p>
-            The casino games use play chips, provided and run by Huntsville Casino Parties. Chips
-            have no cash value. No cash prizes. 21 and over only, with valid photo ID.
+            The casino games use play chips, provided and run by Huntsville Casino Parties.{" "}
+            {CHIPS_NOTE} 21 and over only, with valid photo ID.
           </p>
-          <p>
-            Prizes are donated by sponsors. The kitchen design package is donated by Compass Design
-            Studio and covers design only.
-          </p>
+          {GIVEAWAY.onPage ? (
+            <p>
+              The kitchen design drawing is free and separate from tickets: no purchase, donation
+              or attendance is needed to enter or win. <a href={GIVEAWAY_RULES_URL}>Official rules</a>.
+              The package is donated by Compass Design Studio and covers design only.
+            </p>
+          ) : null}
           <p>
             Our <a href={PRIVACY_URL}>privacy notice</a> explains what we and our partners,
             including Meta, collect on this page, and how to opt out.

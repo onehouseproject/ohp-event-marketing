@@ -1,4 +1,4 @@
-/* The first screen: headline, the video with the prize ribbon under it, the offer and the button. */
+/* The first screen: headline, the stage (the video or a picture in its frame), the offer and the button. */
 
 .hero {
   position: relative;
@@ -65,7 +65,7 @@
   }
 }
 
-/* The video and the gift ribbon read as one object */
+/* The stage, and the free-drawing ribbon when it shows, read as one object */
 .stage {
   width: 100%;
   max-width: clamp(520px, calc((100svh - 440px) * 16 / 9), 980px);

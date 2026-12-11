@@ -6,8 +6,9 @@ import { GIVEAWAY } from "../../event";
 // Browser state the giveaway shares: whether this visitor has entered, whether they closed the
 // splash, and which part of the giveaway window it is. Nothing here is sent anywhere.
 
-const KEY = "nye-giveaway-entry";
-const CLOSED_KEY = "nye-giveaway-splash-closed";
+// New keys for the kitchen drawing, so a December 4 entrant sees the form, not "you're in".
+const KEY = "nye-kitchen-drawing-entry";
+const CLOSED_KEY = "nye-kitchen-drawing-splash-closed";
 const EVENT = "nye-giveaway-change";
 
 // The entry is kept in memory too, so a confirmed entrant never sees the form again on a

@@ -1,0 +1,177 @@
+/* The free kitchen design drawing: the full card, or one compact band. The card's look is the
+   prize card that used to sit in the run of show, moved here unchanged where it could be. */
+
+/* ---------- Card ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  /* Every row fills the card. Without this the rows shrink to their content. */
+  align-items: stretch;
+  gap: var(--space-5);
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-6);
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--tone-glow-box);
+  /* The card measures itself, so its layout follows its own width, not the screen's */
+  container-type: inline-size;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.head :global(.eyebrow) {
+  margin: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* Sized from the card's width, up to 84px, which leaves room for its glow on every side */
+.card .amount {
+  margin: 0;
+  font-size: clamp(40px, 22cqi, 84px);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.title {
+  margin: 0;
+  font: 800 22px/1.25 var(--font-display);
+  color: var(--color-fg);
+}
+
+.enter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.fine {
+  margin: 0;
+  font: 500 13px/1.5 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.fine a {
+  color: var(--color-fg-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The donor credit, at the foot of the card */
+.donor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-7);
+  padding-top: var(--space-5);
+  box-shadow: inset 0 1px 0 var(--color-line);
+}
+
+.donor > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+/* ---------- Band ---------- */
+.bandSection {
+  scroll-margin-top: var(--nav-h);
+  padding: var(--space-8) var(--space-6);
+  box-shadow: inset 0 -1px 0 var(--color-line);
+}
+
+.band {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-4);
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--tone-glow-box);
+}
+
+.bandPhoto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.bandImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bandText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.bandText :global(.eyebrow) {
+  margin: 0;
+}
+
+.bandTitle {
+  margin: 0;
+  font: 800 20px/1.3 var(--font-display);
+  color: var(--color-fg);
+}
+
+.band .bandAmount {
+  margin: 0 var(--space-1) 0 0;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.bandEnter {
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .band {
+    grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+  }
+
+  .bandEnter {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 560px) {
+  .bandSection {
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

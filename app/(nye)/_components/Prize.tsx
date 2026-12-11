@@ -4,7 +4,7 @@ import { COMPASS_URL, PRIZE_VALUE_NOTE } from "../event";
 import s from "./Prize.module.css";
 import { InfoLine } from "./shared";
 
-// The pieces of the "what you can win" card.
+// The pieces of the free kitchen design drawing's card.
 
 /**
  * The donor credit. The Compass lockup is placed exactly as supplied, with clear space
@@ -47,7 +47,10 @@ export function PrizeFacts() {
       </li>
       <li>
         <i className="ph ph-gift" aria-hidden="true" />
-        <span>One guest wins it on New Year&apos;s Eve.</span>
+        <span>
+          <strong>Free to enter</strong>, ticket or not. One winner is drawn December 31, and you
+          don&apos;t need to attend.
+        </span>
       </li>
     </ul>
   );

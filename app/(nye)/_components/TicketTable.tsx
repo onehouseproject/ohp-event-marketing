@@ -1,9 +1,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
-import { LAUNCH_LINE, PRICES } from "../event";
+import { CHIPS_NOTE, LAUNCH_LINE, PRICES } from "../event";
 import { TicketLink } from "./givebutter";
-import { Boost, BookButton } from "./shared";
+import { Boost, BookButton, InfoLine } from "./shared";
 import s from "./TicketTable.module.css";
 import u from "./shared.module.css";
 
@@ -24,27 +24,55 @@ function Figure({ value, note, lit = false }: { value: string; note?: string; li
   );
 }
 
-// One row per thing a ticket can include. Columns: Stay & Play for Two, VIP, general admission.
-const ROWS: [string, ReactNode, ReactNode, ReactNode][] = [
-  ["Casino tables, DJ, red carpet, photo booth and the countdown", YES, YES, YES],
-  ["Eligible for prizes", YES, YES, YES],
-  ["A midnight toast", YES, YES, YES],
-  [
-    "Starting chips",
-    <Figure key="s" value="3x" note="each" lit />,
-    <Figure key="v" value="2x" />,
-    <Figure key="g" value="1x" />,
-  ],
-  [
-    "Drink tickets",
-    <Figure key="s" value="4" note="2 each" lit />,
-    <Figure key="v" value="2" />,
-    <Figure key="g" value="0" note="Pay as you go" />,
-  ],
-  ["Food", "Unlimited", "Unlimited", "Pay as you go"],
-  ["Reserved VIP seating", YES, YES, NO],
-  ["A hotel room upstairs, with breakfast for two", YES, NO, NO],
-];
+/** How the chips row looks: lit 3x in its usual place, or unlit below seating. */
+export type ChipsLook = "lit" | "quiet";
+
+type Row = { key: string; label: ReactNode; cells: [ReactNode, ReactNode, ReactNode] };
+
+/**
+ * One row per thing a ticket can include. Columns: Stay & Play for Two, VIP, general admission.
+ * No row ties a ticket to a prize: the kitchen design drawing is free and apart from tickets
+ * (owner, 2026-12-11). The chips row's bubble says chips win nothing. With the "quiet" look the
+ * chips row loses its glow and moves below seating, and the room row takes the glow instead.
+ */
+function rows(chips: ChipsLook): Row[] {
+  const chipsRow: Row = {
+    key: "chips",
+    label: (
+      <InfoLine note={CHIPS_NOTE} quiet>
+        Starting play chips
+      </InfoLine>
+    ),
+    cells: [
+      <Figure key="s" value="3x" note="each" lit={chips === "lit"} />,
+      <Figure key="v" value="2x" />,
+      <Figure key="g" value="1x" />,
+    ],
+  };
+  const room: Row = {
+    key: "room",
+    label: "A hotel room upstairs, with breakfast for two",
+    cells: [chips === "lit" ? YES : <Figure key="s" value={PRICES.hotelRoom} note="included" lit />, NO, NO],
+  };
+  return [
+    { key: "party", label: "Casino tables, DJ, red carpet, photo booth and the countdown", cells: [YES, YES, YES] },
+    { key: "toast", label: "A midnight toast", cells: [YES, YES, YES] },
+    ...(chips === "lit" ? [chipsRow] : []),
+    {
+      key: "drinks",
+      label: "Drink tickets",
+      cells: [
+        <Figure key="s" value="4" note="2 each" lit />,
+        <Figure key="v" value="2" />,
+        <Figure key="g" value="0" note="Pay as you go" />,
+      ],
+    },
+    { key: "food", label: "Food", cells: ["Unlimited", "Unlimited", "Pay as you go"] },
+    { key: "seating", label: "Reserved VIP seating", cells: [YES, YES, NO] },
+    ...(chips === "quiet" ? [chipsRow] : []),
+    room,
+  ];
+}
 
 /** Who is selling, in the place where a visitor decides. */
 function Organizer() {
@@ -63,7 +91,7 @@ function Organizer() {
 }
 
 /** "Choose your tickets": one comparison table, the room as an add-on, then the organizer. */
-export function TicketTable() {
+export function TicketTable({ chips = "lit" }: { chips?: ChipsLook } = {}) {
   return (
     <section className={s.section} id="tickets">
       <div className={s.inner}>
@@ -87,8 +115,8 @@ export function TicketTable() {
               <span className="overline">per person</span>
             </div>
           </div>
-          {ROWS.map(([label, stayAndPlay, vip, general]) => (
-            <div key={label} className={s.row}>
+          {rows(chips).map(({ key, label, cells: [stayAndPlay, vip, general] }) => (
+            <div key={key} className={s.row}>
               <span className={s.rowLabel}>{label}</span>
               <span className={`${s.cell} ${s.lead} tone-gold`}>{stayAndPlay}</span>
               <span className={`${s.cell} tone-pink`}>{vip}</span>
