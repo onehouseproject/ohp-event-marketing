@@ -70,11 +70,8 @@ const PHOTOS = {
 const PICTURE_NOTE =
   "Pictures of the night on this page are illustrations, made from the hotel's own photographs.";
 
-/** The pictures the hero can show in the video's frame while the video is off. */
-export type HeroPhoto = "redCarpet" | "danceFloor" | "banner";
-
 /** The hero's picture while the video is off, in the video's own 16:9 frame. */
-export function HeroStill({ which }: { which: HeroPhoto }) {
+export function HeroStill({ which }: { which: keyof typeof PHOTOS }) {
   const { src, alt } = PHOTOS[which];
   return (
     <div className={v.frame}>

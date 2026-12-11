@@ -17,9 +17,10 @@ import { saveEntry, useEntry } from "./state";
 import g from "./giveaway.module.css";
 
 // The kitchen drawing's entry form and its confirmation, shown in the splash. The form posts JSON
-// to /nye/giveaway/entry, which writes to HighLevel. With `simulate` (the review prototype), it
-// sends nothing and shows the confirmation, so testing the design never creates a contact. Every outcome but success keeps what the
-// visitor typed and says plainly that the entry was not recorded.
+// to /nye/giveaway/entry, which writes to HighLevel. While `GIVEAWAY.sendEntries` is false it
+// sends nothing and shows the confirmation, so testing a preview never creates a contact. Every
+// outcome but success keeps what the visitor typed and says plainly that the entry was not
+// recorded.
 
 type Field = "email" | "name" | "phone";
 /** The fields in page order, which is also the order the first error is focused in. */
@@ -76,7 +77,7 @@ function readOutcome(json: unknown): Outcome {
   }
 }
 
-/** The review prototype's stand-in for the route: a short wait, then success. */
+/** The route's stand-in while `GIVEAWAY.sendEntries` is false: a short wait, then success. */
 async function pretendToEnter(): Promise<Outcome> {
   await new Promise((resolve) => window.setTimeout(resolve, 600));
   return { kind: "entered", isNew: false };
@@ -201,10 +202,7 @@ export function Entered({
  * or the confirmation once entered. The call box needs a phone number: ticking it makes the
  * phone field required and says so. The server checks the same rule.
  */
-export function GiveawayForm({
-  onBeforeBook,
-  simulate = false,
-}: { onBeforeBook?: () => void; simulate?: boolean } = {}) {
+export function GiveawayForm({ onBeforeBook }: { onBeforeBook?: () => void } = {}) {
   const entry = useEntry();
   const [sending, setSending] = useState(false);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
@@ -223,7 +221,7 @@ export function GiveawayForm({
     setSending(true);
     setOutcome(null);
 
-    const result = simulate ? await pretendToEnter() : await sendEntry(value, data);
+    const result = GIVEAWAY.sendEntries ? await sendEntry(value, data) : await pretendToEnter();
     setSending(false);
 
     if (result.kind === "entered" || result.kind === "already") {

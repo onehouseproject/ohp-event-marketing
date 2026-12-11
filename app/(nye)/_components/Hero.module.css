@@ -65,50 +65,11 @@
   }
 }
 
-/* The stage, and the free-drawing ribbon when it shows, read as one object */
+/* The stage: the video, or a picture of the night in its frame */
 .stage {
   width: 100%;
   max-width: clamp(520px, calc((100svh - 440px) * 16 / 9), 980px);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-}
-
-.ribbon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 12px;
-  padding: 12px var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--tone-deep);
-  box-shadow: var(--tone-glow-box);
-  font: 500 15px/1.4 var(--font-body);
-  color: var(--color-fg);
-  text-align: left;
-}
-
-.ribbon:hover {
-  color: var(--color-fg);
-  text-decoration: none;
-}
-
-.ribbon > i {
-  flex: none;
-  font-size: 22px;
-  color: var(--tone-core);
-}
-
-.ribbon > span:first-of-type {
-  flex: 1 1 220px;
-}
-
-.ribbonMore {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 700 12px/1 var(--font-accent);
-  letter-spacing: var(--tracking-button);
-  text-transform: uppercase;
-  color: var(--tone-core);
 }

@@ -79,14 +79,10 @@ export function EnterButton({ className = "" }: { className?: string }) {
 /**
  * The splash: a kitchen from Compass's own work, "free drawing", the prize's value lit, what the
  * package holds, then the closing time, the free-entry line and the form. After the cutoff, a
- * closed or drawn note takes the form's place. `autoOpen` and `simulate` let the review
- * prototype show the other opening rule and test the form without sending an entry.
+ * closed or drawn note takes the form's place.
  */
-export function GiveawaySplash({
-  autoOpen = GIVEAWAY.autoOpen,
-  simulate = false,
-}: { autoOpen?: boolean; simulate?: boolean } = {}) {
-  const dialog = useSplash(autoOpen);
+export function GiveawaySplash() {
+  const dialog = useSplash();
   const entry = useEntry();
   const phase = usePhase();
 
@@ -122,7 +118,7 @@ export function GiveawaySplash({
               <p className={s.buyers}>{GIVEAWAY_BUYER_LINE}</p>
             </div>
           ) : null}
-          <GiveawayForm onBeforeBook={dialog.close} simulate={simulate} />
+          <GiveawayForm onBeforeBook={dialog.close} />
           {entry === null ? (
             <button type="button" className={s.skip} onClick={dialog.close}>
               No thanks, back to the party

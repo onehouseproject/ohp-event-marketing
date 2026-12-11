@@ -6,7 +6,7 @@ import { useDialog } from "./GiveawayDialog";
 import { phaseNow, rememberSplashClosed, splashSettled } from "./state";
 
 // When the drawing's splash opens:
-// - By itself, only when `autoOpen` is true (GIVEAWAY.autoOpen is false), half a second after
+// - By itself, only when `GIVEAWAY.autoOpen` is true (it is false), half a second after
 //   the page loads, while entries are open, unless this visitor
 //   has entered or closed it before, the address carries ?splash=off (for a ticket ad), or a
 //   ticket button was clicked first: Givebutter's checkout may be open, and two modals conflict.
@@ -19,7 +19,7 @@ const OPEN_SPLASH = "nye-giveaway-open";
 const HASH = "#giveaway";
 
 /** A dialog handle that opens and remembers closing as above. */
-export function useSplash(autoOpen: boolean = GIVEAWAY.autoOpen) {
+export function useSplash() {
   const dialog = useDialog();
   const { open, ref } = dialog;
 
@@ -36,7 +36,7 @@ export function useSplash(autoOpen: boolean = GIVEAWAY.autoOpen) {
     const timer = window.setTimeout(() => {
       document.removeEventListener("click", onClick, true);
       const byItself =
-        autoOpen && phaseNow() === "open" && !switchedOff && !ticketClicked && !splashSettled();
+        GIVEAWAY.autoOpen && phaseNow() === "open" && !switchedOff && !ticketClicked && !splashSettled();
       if (asked() || byItself) open();
     }, 500);
     const onHash = () => {
@@ -60,7 +60,7 @@ export function useSplash(autoOpen: boolean = GIVEAWAY.autoOpen) {
       window.removeEventListener("hashchange", onHash);
       element?.removeEventListener("close", onClose);
     };
-  }, [open, ref, autoOpen]);
+  }, [open, ref]);
 
   return dialog;
 }
