@@ -87,14 +87,14 @@ export const CHIPS_NOTE =
  * FAQ row in one change, if a Meta reviewer objects to the drawing itself. `autoOpen: false`
  * keeps the entry splash from opening by itself over a ticket ad's landing page.
  * `sendEntries: false` makes the form show its confirmation without writing to HighLevel, so a
- * preview never adds test contacts. It stays false until the owner confirms the drawing's terms
- * and HighLevel is ready for `tags.entry`; merging to main with it false loses every entry.
+ * test build adds no contacts; in production it would lose every entry. True since the owner
+ * confirmed the drawing's terms (2026-12-11), so previews of this page write real entries too.
  * Only `tags.entry`, the drawing pool, is new; the other tags keep their HighLevel filters.
  */
 export const GIVEAWAY = {
   onPage: true,
   autoOpen: false,
-  sendEntries: false,
+  sendEntries: true,
   drawDate: "Thursday, December 31",
   drawDateShort: "Thu, Dec 31",
   /** The closing time on the splash's chip. */
