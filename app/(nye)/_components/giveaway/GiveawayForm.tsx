@@ -8,16 +8,19 @@ import {
   GIVEAWAY_ENTRY_WORDING,
   GIVEAWAY_OPT_IN_NOTE,
   GIVEAWAY_RULES_URL,
+  PRICES,
   PRIVACY_URL,
 } from "../../event";
-import { trackLead } from "../meta";
+import { trackDrawingEntry } from "../meta";
 import { BookButton, InfoLine } from "../shared";
 import { saveEntry, useEntry } from "./state";
 import g from "./giveaway.module.css";
 
-// The giveaway's entry form and its confirmation, shown in the splash. The form posts JSON to
-// /nye/giveaway/entry, which writes to HighLevel. Every outcome but success keeps what the
-// visitor typed and says plainly that the entry was not recorded.
+// The kitchen drawing's entry form and its confirmation, shown in the splash. The form posts JSON
+// to /nye/giveaway/entry, which writes to HighLevel. While `GIVEAWAY.sendEntries` is false it
+// sends nothing and shows the confirmation, so testing a preview never creates a contact. Every
+// outcome but success keeps what the visitor typed and says plainly that the entry was not
+// recorded.
 
 type Field = "email" | "name" | "phone";
 /** The fields in page order, which is also the order the first error is focused in. */
@@ -37,7 +40,7 @@ type Outcome =
   | { kind: "error" };
 
 const MESSAGES = {
-  closed: "Entries closed at noon CT on Friday, December 4. This entry was not recorded.",
+  closed: "Entries closed at noon CT on Thursday, December 31. This entry was not recorded.",
   blocked: "We couldn't verify this entry, so it was not recorded. Refresh the page and try again.",
   error: "Something went wrong and your entry was not recorded. Please try again.",
   invalid: "Check the fields marked below. Your entry was not recorded.",
@@ -71,6 +74,33 @@ function readOutcome(json: unknown): Outcome {
     }
     default:
       return { kind: "error" };
+  }
+}
+
+/** The route's stand-in while `GIVEAWAY.sendEntries` is false: a short wait, then success. */
+async function pretendToEnter(): Promise<Outcome> {
+  await new Promise((resolve) => window.setTimeout(resolve, 600));
+  return { kind: "entered", isNew: false };
+}
+
+/** Posts the entry to the route and reads its answer. */
+async function sendEntry(value: (name: string) => string, data: FormData): Promise<Outcome> {
+  try {
+    const response = await fetch("/nye/giveaway/entry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: value("email"),
+        name: value("name"),
+        phone: value("phone"),
+        emailOptIn: data.get("emailOptIn") !== null,
+        callOptIn: data.get("callOptIn") !== null,
+        company: value("company"),
+      }),
+    });
+    return readOutcome(await response.json().catch(() => null));
+  } catch {
+    return { kind: "error" };
   }
 }
 
@@ -126,8 +156,8 @@ function Field({
 }
 
 /**
- * The confirmation that replaces the form once the visitor has entered.
- * It points the visitor at booking, with the reimbursement that makes booking now safe.
+ * The confirmation that replaces the form once the visitor has entered. It invites the visitor
+ * to the party as a separate thing: the drawing never depends on a ticket.
  * `onBeforeBook` runs before checkout opens, so the splash closes first and the two modals
  * never stack. `focusOnShow` moves focus here right after a successful entry.
  */
@@ -152,12 +182,12 @@ export function Entered({
       </div>
       <p className={g.enteredText}>
         Good luck, {name}. We draw the winner {GIVEAWAY.drawDate} at 2 p.m. CT and email them that
-        afternoon.
+        afternoon. You don&apos;t need to be at the party to win.
       </p>
       <div className={g.wait}>
         <p>
-          <strong>Don&apos;t want to wait?</strong> Book Stay &amp; Play now. If you win, we
-          reimburse your package.
+          <strong>Coming to the party?</strong> Stay &amp; Play for Two is {PRICES.stayAndPlay}: two
+          VIP tickets and a room upstairs.
         </p>
         <span className={g.waitBook} onClickCapture={onBeforeBook}>
           <BookButton block size="md" label="Book for two" placement="giveaway" />
@@ -191,29 +221,12 @@ export function GiveawayForm({ onBeforeBook }: { onBeforeBook?: () => void } = {
     setSending(true);
     setOutcome(null);
 
-    let result: Outcome;
-    try {
-      const response = await fetch("/nye/giveaway/entry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: value("email"),
-          name: value("name"),
-          phone: value("phone"),
-          emailOptIn: data.get("emailOptIn") !== null,
-          callOptIn: data.get("callOptIn") !== null,
-          company: value("company"),
-        }),
-      });
-      result = readOutcome(await response.json().catch(() => null));
-    } catch {
-      result = { kind: "error" };
-    }
+    const result = GIVEAWAY.sendEntries ? await sendEntry(value, data) : await pretendToEnter();
     setSending(false);
 
     if (result.kind === "entered" || result.kind === "already") {
-      // One Lead per new entry, after the server confirmed the HighLevel write.
-      if (result.kind === "entered" && result.isNew) trackLead(eventId);
+      // One DrawingEntry per new entry, after the server confirmed the HighLevel write.
+      if (result.kind === "entered" && result.isNew) trackDrawingEntry(eventId);
       setOutcome(result.kind === "already" ? result : null);
       setJustEntered(true);
       saveEntry(firstWord(value("name")));

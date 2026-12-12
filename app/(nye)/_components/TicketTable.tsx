@@ -25,16 +25,11 @@ function Figure({ value, note, lit = false }: { value: string; note?: string; li
 }
 
 // One row per thing a ticket can include. Columns: Stay & Play for Two, VIP, general admission.
+// No row ties a ticket to a prize, and no row counts chips: the kitchen design drawing is free
+// and apart from tickets, and the starting-chips row is out for now (owner, 2026-12-11).
 const ROWS: [string, ReactNode, ReactNode, ReactNode][] = [
   ["Casino tables, DJ, red carpet, photo booth and the countdown", YES, YES, YES],
-  ["Eligible for prizes", YES, YES, YES],
   ["A midnight toast", YES, YES, YES],
-  [
-    "Starting chips",
-    <Figure key="s" value="3x" note="each" lit />,
-    <Figure key="v" value="2x" />,
-    <Figure key="g" value="1x" />,
-  ],
   [
     "Drink tickets",
     <Figure key="s" value="4" note="2 each" lit />,

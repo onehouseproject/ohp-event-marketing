@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://events.onehouseproject.com"),
   title: `${EVENT_NAME} | One House Project`,
   description:
-    "Play. Dance. Count down. Stay the night. December 31 in Huntsville. Every chip builds a home.",
+    "Play. Dance. Count down. Stay the night. December 31 in Huntsville. Every ticket helps build a home.",
 };
 
 export default function NyeLayout({ children }: { children: React.ReactNode }) {

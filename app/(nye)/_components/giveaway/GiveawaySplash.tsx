@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import room from "../../_assets/imagery/room.jpg";
+import kitchen from "../../_assets/compass-work/kitchen-green.jpg";
 import { GIVEAWAY, GIVEAWAY_BUYER_LINE } from "../../event";
 import { GiveawayDialog } from "./GiveawayDialog";
 import { GiveawayForm } from "./GiveawayForm";
@@ -9,24 +9,26 @@ import { openSplash, useSplash } from "./splashOpen";
 import { useEntry, usePhase } from "./state";
 import s from "./GiveawaySplash.module.css";
 
-// The Stay & Play giveaway on /nye: a splash over the page, and a line in the hero's offer that
-// opens it again. The design is splash variant 3, "$399, free", from the prototype branch
-// (issue #21). The window is read in the browser; the server enforces the same cutoff.
+// The free kitchen design drawing on /nye: a splash over the page that opens only when asked,
+// from the hero's line, the drawing section's button or /nye#giveaway. It reuses the December 4
+// giveaway's splash and form (issue #21). The window is read in the browser; the server enforces
+// the same cutoff.
 
 const PRIZES = [
-  ["ticket", "Two VIP tickets"],
-  ["bed", "A hotel room upstairs"],
-  ["coffee", "Breakfast for two"],
+  ["compass-tool", "Your new layout, drawn"],
+  ["swatches", "Finishes and fixtures picked"],
+  ["blueprint", "Plans ready for a contractor"],
 ] as const;
 
 const CLOSED_NOTE = {
   closed: "Entries are closed. We draw the winner at 2 p.m. CT today.",
-  drawn: "We drew the winner on December 4. Thanks to everyone who entered.",
+  drawn: "We drew the winner on December 31. Thanks to everyone who entered.",
 } as const;
 
 /**
- * The line in the hero's offer that opens the splash. It carries `id="giveaway"`, so
- * /nye#giveaway lands on it if scripts fail. It hides once entries close.
+ * The hero's line that opens the splash, placed after the ticket options. It carries
+ * `id="giveaway"`, so /nye#giveaway lands on it if scripts fail. It hides once entries close.
+ * It says "free drawing" and never "win": it sits on the screen that holds the price.
  */
 export function SplashHeroNote() {
   const entry = useEntry();
@@ -45,21 +47,39 @@ export function SplashHeroNote() {
       <i className="ph ph-gift" aria-hidden="true" />
       {entry === null ? (
         <span>
-          Or <strong>win it free</strong>. {GIVEAWAY.closesShort}
+          <strong>Free drawing</strong> for a $6,000 kitchen design. No ticket needed.
         </span>
       ) : (
         <span>
-          <strong>You&apos;re entered</strong> in the giveaway.
+          <strong>You&apos;re entered</strong> in the kitchen design drawing.
         </span>
       )}
     </a>
   );
 }
 
+/** The button in the drawing section that opens the splash, or the entrant's confirmation. */
+export function EnterButton({ className = "" }: { className?: string }) {
+  const entry = useEntry();
+  const phase = usePhase();
+  if (phase !== "open") {
+    return <p className={`${s.sectionNote} ${className}`}>{CLOSED_NOTE[phase]}</p>;
+  }
+  return entry === null ? (
+    <button type="button" className={`btn btn-gold btn-lg ${className}`} onClick={openSplash}>
+      <i className="ph ph-gift" aria-hidden="true" /> Enter free
+    </button>
+  ) : (
+    <p className={`${s.sectionNote} ${className}`} role="status">
+      <strong>You&apos;re entered.</strong> Good luck, {entry}.
+    </p>
+  );
+}
+
 /**
- * The splash: the room, "win the night", the prize's value struck through beside a lit "free",
- * the three prizes, then the closing time, the line for ticket holders and the form. After the
- * cutoff, a closed or drawn note takes the form's place.
+ * The splash: a kitchen from Compass's own work, "free drawing", the prize's value lit, what the
+ * package holds, then the closing time, the free-entry line and the form. After the cutoff, a
+ * closed or drawn note takes the form's place.
  */
 export function GiveawaySplash() {
   const dialog = useSplash();
@@ -67,18 +87,17 @@ export function GiveawaySplash() {
   const phase = usePhase();
 
   return (
-    <GiveawayDialog dialogRef={dialog.ref} label="Win a free New Year's Eve for two">
+    <GiveawayDialog dialogRef={dialog.ref} label="Enter the free kitchen design drawing">
       <div className={s.photo}>
-        <Image src={room} alt="" sizes="520px" placeholder="blur" className={s.photoImg} />
+        <Image src={kitchen} alt="" sizes="520px" placeholder="blur" className={s.photoImg} />
       </div>
       <div className={s.head}>
         {/* Once entered, the lit "you're in" takes this sign's place: two lit signs at most */}
-        {entry === null ? <p className={`neon-sign tone-gold ${s.sign}`}>win the night</p> : null}
-        <p className={s.deal}>
-          <s className={s.dealWas}>{GIVEAWAY.prizeValue}</s>
-          <span className={`neon-sign tone-gold ${s.dealFree}`}>free</span>
+        {entry === null ? <p className={`neon-sign tone-gold ${s.sign}`}>free drawing</p> : null}
+        <p className={`${s.deal} tone-gold`}>
+          <span className={`stat-value ${s.dealValue}`}>{GIVEAWAY.prizeValue}</span>
         </p>
-        <p className={s.dealWhat}>New Year&apos;s Eve for two in Huntsville</p>
+        <p className={s.dealWhat}>Kitchen design package from Compass Design Studio</p>
         <ul className={s.tiles}>
           {PRIZES.map(([icon, label]) => (
             <li key={icon}>
@@ -102,7 +121,7 @@ export function GiveawaySplash() {
           <GiveawayForm onBeforeBook={dialog.close} />
           {entry === null ? (
             <button type="button" className={s.skip} onClick={dialog.close}>
-              No thanks, show me the party
+              No thanks, back to the party
             </button>
           ) : null}
         </>

@@ -1,7 +1,9 @@
 import type { TicketPlacement } from "./givebutter";
 
-// The Meta Pixel events our own code may send: TicketClick and Lead. Givebutter's widget sends
-// the checkout events (AddToCart, InitiateCheckout, Purchase) itself, so none of them belong here.
+// The Meta Pixel events our own code may send: TicketClick and DrawingEntry. Givebutter's widget
+// sends the checkout events (AddToCart, InitiateCheckout, Purchase) itself, so none of them belong
+// here. Drawing entries are a custom event, not the standard Lead, so a ticket campaign can never
+// optimize toward people who only want the free drawing.
 export type MetaEvent = { name: "TicketClick"; params: { placement: TicketPlacement } };
 
 /** Sends a custom event to the Meta Pixel. Does nothing when the Pixel is not loaded. */
@@ -14,12 +16,12 @@ export function trackMeta(event: MetaEvent) {
 }
 
 /**
- * Sends the standard `Lead` event for one new giveaway entry, with a unique ID. Issue #24 may
- * send a server-side `Lead` with the same `eventId`. Does nothing when the Pixel is not loaded.
+ * Sends the custom `DrawingEntry` event for one new drawing entry, with a unique ID.
+ * Does nothing when the Pixel is not loaded.
  */
-export function trackLead(eventId: string) {
+export function trackDrawingEntry(eventId: string) {
   try {
-    window.fbq?.("track", "Lead", {}, { eventID: eventId });
+    window.fbq?.("trackCustom", "DrawingEntry", {}, { eventID: eventId });
   } catch {
     // Tracking must never break the form.
   }

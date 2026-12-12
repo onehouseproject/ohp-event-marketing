@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import { COMPASS_URL, PRICES } from "../event";
-import { CompassWork } from "./CompassWork";
+import { PRICES, VSL } from "../event";
+import { HERO_STILL } from "./Hero";
 import { PackageCard } from "./PackageCard";
-import { CompassCredit, PrizeFacts } from "./Prize";
 import { VenueBanner, VenuePhoto } from "./Venue";
 import s from "./RunOfShow.module.css";
 import u from "./shared.module.css";
@@ -49,11 +48,14 @@ function Stop({
 }
 
 /**
- * The night told by the clock. The venue opens it, the prize is one of its stops, and on a
- * wide screen the package stays beside it the whole way down. On a phone the package
- * follows the timeline and the sticky bar keeps the button in reach.
+ * The night told by the clock. The venue opens it, and on a wide screen the package stays
+ * beside it the whole way down. On a phone the package follows the timeline and the sticky bar
+ * keeps the button in reach. No prize is a stop: the kitchen design drawing is free and has its
+ * own section (owner, 2026-12-11). While the video is off the hero shows the dance floor, so
+ * the DJ stop goes without its photo rather than repeat it.
  */
 export function RunOfShow() {
+  const heroShowsDanceFloor = !VSL.show && HERO_STILL === "danceFloor";
   return (
     <section className={s.show}>
       <div className={s.body}>
@@ -91,30 +93,11 @@ export function RunOfShow() {
               time="All night"
               title="food, drinks and the dj"
               tags={["VIP", "Every ticket"]}
-              photo={<VenuePhoto which="danceFloor" sizes="320px" />}
+              photo={heroShowsDanceFloor ? undefined : <VenuePhoto which="danceFloor" sizes="320px" />}
             >
               VIP guests get unlimited food and 2 drink tickets each. General admission is pay as
               you go, and the bar takes cards. The music runs to the final countdown.
             </Stop>
-
-            <li className={`${s.stop} ${s.giftStop} tone-gold`} id="win">
-              <div className={s.giftHead}>
-                <span className={`eyebrow ${s.time}`}>On the night</span>
-                <h3 className="h3">what you can win</h3>
-              </div>
-              <CompassWork />
-              <div className={s.giftText}>
-                <p className={`stat-value ${s.amount}`}>$6,000</p>
-                <p className={s.giftTitle}>A kitchen design package, drawn for your home.</p>
-              </div>
-              <PrizeFacts />
-              <div className={s.giftDonor}>
-                <CompassCredit />
-                <a href={COMPASS_URL} target="_blank" rel="noopener" className="btn btn-secondary">
-                  Visit Compass <i className="ph ph-arrow-up-right" aria-hidden="true" />
-                </a>
-              </div>
-            </li>
 
             <Stop time="Midnight" title="the countdown" tags={["Every ticket"]}>
               A midnight toast, on us, in a room full of people who came to celebrate and to give.

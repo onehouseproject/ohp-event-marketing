@@ -21,7 +21,7 @@ export function Cause() {
         <p className={`stat-value ${s.causeNumber}`}>36</p>
         <div className={s.causeText}>
           <p className="eyebrow">Where the money goes</p>
-          <h2 className={`display-m ${u.h2}`}>Every chip builds a home</h2>
+          <h2 className={`display-m ${u.h2}`}>Every ticket helps build a home</h2>
           <p className={`lead ${u.lead}`}>
             This night raises money for something you&apos;ll be able to drive past. All proceeds
             benefit One House Project, and the money raised goes toward a{" "}

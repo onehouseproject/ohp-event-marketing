@@ -1,8 +1,15 @@
-import { PRIZE_VALUE_NOTE } from "../event";
+import { GIVEAWAY, PRIZE_VALUE_NOTE } from "../event";
 import s from "./Questions.module.css";
 import u from "./shared.module.css";
 
-// The questions a buyer has at the button. The first three start open.
+/** The drawing's row. It answers the question a ticket buyer has, and it goes when the drawing does. */
+const DRAWING_QUESTION = [
+  "Do I need a ticket for the kitchen design drawing?",
+  `No. It's a free drawing, separate from the party, open to Alabama residents 21 and older. Tickets, donations and play chips don't change your chances, and you don't need to attend. The prize is a $6,000 kitchen design package from Compass Design Studio: drawings of your new kitchen, with the finishes and fixtures picked out, ready for a contractor's quote. ${PRIZE_VALUE_NOTE} One winner is drawn December 31 at 2 p.m. CT.`,
+] as const;
+
+// The questions a buyer has at the button. The first three start open. The drawing's row slots
+// in after the chips answer, where "What can I win?" used to be.
 const QUESTIONS = [
   [
     "Is it an open bar? Is dinner included?",
@@ -18,11 +25,7 @@ const QUESTIONS = [
   ],
   [
     "Do we play for real money? What if I've never played?",
-    "No. Nobody plays for money. Every game uses play chips with no cash value. Our gaming partner, Huntsville Casino Parties, runs the tables, and their dealers teach every game as you go.",
-  ],
-  [
-    "What can I win?",
-    `A $6,000 kitchen design package from Compass Design Studio: drawings of your new kitchen, with the finishes and fixtures picked out, ready to take to a contractor for a quote. ${PRIZE_VALUE_NOTE} Prizes are never cash.`,
+    "No. Nobody plays for money. Every game uses play chips, which have no cash value and can't be exchanged for cash, prizes or drawing entries. Our gaming partner, Huntsville Casino Parties, runs the tables, and their dealers teach every game as you go.",
   ],
   [
     "What about the kids?",
@@ -43,15 +46,19 @@ const QUESTIONS = [
 ] as const;
 
 const OPEN_AT_FIRST = 3;
+const DRAWING_AT = 4;
 
 /** Common questions, as rows that open. */
 export function Questions() {
+  const questions: (readonly [string, string])[] = GIVEAWAY.onPage
+    ? [...QUESTIONS.slice(0, DRAWING_AT), DRAWING_QUESTION, ...QUESTIONS.slice(DRAWING_AT)]
+    : [...QUESTIONS];
   return (
     <section className={u.section}>
       <div className={u.inner}>
         <h2 className={`display-m ${u.h2}`}>Good to know</h2>
         <div className={s.faq}>
-          {QUESTIONS.map(([question, answer], index) => (
+          {questions.map(([question, answer], index) => (
             <details key={question} className={s.faqRow} open={index < OPEN_AT_FIRST}>
               <summary>
                 <span>{question}</span>

@@ -4,7 +4,8 @@ import { Boost, BookButton, LimitedOffer } from "./shared";
 import s from "./PackageCard.module.css";
 
 // What Stay & Play for Two holds, line by line. The first two rows carry the prices of the
-// same things bought on their own: two VIP tickets, and the Hotel Room ticket.
+// same things bought on their own: two VIP tickets, and the Hotel Room ticket. No chips line
+// for now (owner, 2026-12-11).
 const ROWS: [string, ReactNode, string | null][] = [
   ["Two VIP tickets", "$396", "New Year's Eve Casino Night, Thursday, December 31, 8 PM to 1 AM."],
   [
@@ -12,7 +13,6 @@ const ROWS: [string, ReactNode, string | null][] = [
     PRICES.hotelRoom,
     "The night of December 31, room tax included. Breakfast for two the next morning. We book it.",
   ],
-  ["Starting chips", <Boost key="chips">3x</Boost>, "Triple the chips of general admission. VIP gets 2x."],
   ["Drink tickets", <Boost key="drinks" lit={false}>4</Boost>, "Two each."],
   ["Unlimited food", "Included", null],
   ["Reserved VIP seating", "Included", null],

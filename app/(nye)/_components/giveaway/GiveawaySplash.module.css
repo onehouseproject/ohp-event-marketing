@@ -1,4 +1,4 @@
-/* The giveaway splash, "$399, free", and the hero's line that opens it. The dialog and the form
+/* The drawing's splash, "free drawing" over a lit $6,000, and the hero's line that opens it. The dialog and the form
    are in giveaway.module.css. The header is compact at every width, so the button stays in view
    on a 375 by 812 phone and in an 800px-tall desktop window. */
 
@@ -79,6 +79,24 @@
 .deal .dealFree {
   font-size: 50px;
   line-height: 1;
+}
+
+/* The prize's value, lit like the drawing section's figure */
+.deal .dealValue {
+  margin: 0;
+  font-size: 50px;
+  line-height: 1;
+}
+
+/* The drawing section's line in place of its button: entered, closed or drawn */
+.sectionNote {
+  margin: 0;
+  font: 500 16px/1.5 var(--font-body);
+  color: var(--color-fg);
+}
+
+.sectionNote strong {
+  color: var(--tone-core);
 }
 
 .dealWhat {

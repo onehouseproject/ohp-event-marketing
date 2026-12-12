@@ -11,6 +11,7 @@ import tables from "../_assets/imagery/tables.jpg";
 import { VENUE } from "../event";
 import { LazyMap } from "./LazyMap";
 import s from "./Venue.module.css";
+import v from "./Vsl.module.css";
 import u from "./shared.module.css";
 
 // Illustrations of the night. Each is made from one of the hotel's own photographs, supplied
@@ -68,6 +69,24 @@ const PHOTOS = {
 /** Said once, under the first picture on the page. */
 const PICTURE_NOTE =
   "Pictures of the night on this page are illustrations, made from the hotel's own photographs.";
+
+/** The hero's picture while the video is off, in the video's own 16:9 frame. */
+export function HeroStill({ which }: { which: keyof typeof PHOTOS }) {
+  const { src, alt } = PHOTOS[which];
+  return (
+    <div className={v.frame}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority
+        placeholder="blur"
+        sizes="(max-width: 1000px) 100vw, 980px"
+        className={s.img}
+      />
+    </div>
+  );
+}
 
 /** One picture of the hotel in a frame, with its caption beneath. */
 export function VenuePhoto({

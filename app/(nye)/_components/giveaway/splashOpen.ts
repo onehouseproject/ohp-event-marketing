@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
+import { GIVEAWAY } from "../../event";
 import { useDialog } from "./GiveawayDialog";
 import { phaseNow, rememberSplashClosed, splashSettled } from "./state";
 
-// When the giveaway splash opens:
-// - By itself, half a second after the page loads, while entries are open, unless this visitor
+// When the drawing's splash opens:
+// - By itself, only when `GIVEAWAY.autoOpen` is true (it is false), half a second after
+//   the page loads, while entries are open, unless this visitor
 //   has entered or closed it before, the address carries ?splash=off (for a ticket ad), or a
 //   ticket button was clicked first: Givebutter's checkout may be open, and two modals conflict.
 // - Whenever the address ends in #giveaway, in any phase: the rules page links there.
@@ -33,7 +35,8 @@ export function useSplash() {
     document.addEventListener("click", onClick, true);
     const timer = window.setTimeout(() => {
       document.removeEventListener("click", onClick, true);
-      const byItself = phaseNow() === "open" && !switchedOff && !ticketClicked && !splashSettled();
+      const byItself =
+        GIVEAWAY.autoOpen && phaseNow() === "open" && !switchedOff && !ticketClicked && !splashSettled();
       if (asked() || byItself) open();
     }, 500);
     const onHash = () => {
