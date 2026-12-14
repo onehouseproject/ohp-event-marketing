@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { PRICES, VSL } from "../event";
+import { AuctionCard } from "./Auction";
 import { HERO_STILL } from "./Hero";
 import { PackageCard } from "./PackageCard";
 import { VenueBanner, VenuePhoto } from "./Venue";
@@ -14,22 +15,27 @@ const TONE: Record<Tag, string> = {
   "Every ticket": "tone-blue",
 };
 
-/** One stop on the timeline: when, what, which tickets include it, and a picture if there is one. */
+/**
+ * One stop on the timeline: when, what, which tickets include it, a picture beside it if there
+ * is one, and a card under it if there is one.
+ */
 function Stop({
   time,
   title,
   tags,
   photo,
+  below,
   children,
 }: {
   time: string;
   title: string;
   tags: Tag[];
   photo?: ReactNode;
+  below?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <li className={s.stop}>
+    <li className={`${s.stop} ${below ? s.stopWithBelow : ""}`}>
       <div className={s.stopText}>
         <span className={`eyebrow ${s.time}`}>{time}</span>
         <h3 className="h3">{title}</h3>
@@ -43,6 +49,7 @@ function Stop({
         </div>
       </div>
       {photo}
+      {below ? <div className={s.below}>{below}</div> : null}
     </li>
   );
 }
@@ -80,14 +87,17 @@ export function RunOfShow() {
             >
               Take the elevator down. Dress up, walk the carpet and get the photo to prove it.
             </Stop>
+            {/* The auction's lot may sit in a stop because it is won by bidding, not by chance.
+                Say "bid on", never "win", and keep it apart from the kitchen design drawing
+                (owner, 2026-12-14). The postcard under the text is the stop's picture. */}
             <Stop
               time="All night"
-              title="the tables"
+              title="auction, vendors and games"
               tags={["Every ticket", "VIP"]}
-              photo={<VenuePhoto which="tables" sizes="320px" />}
+              below={<AuctionCard />}
             >
-              Every ticket starts you with play chips, and the dealers from Huntsville Casino
-              Parties teach you as you go. VIP guests start with more chips and a reserved seat.
+              Bid in the silent auction, browse the vendors and try the game tables with play
+              chips, where the dealers teach you as you go. VIP guests get reserved seating.
             </Stop>
             <Stop
               time="All night"
@@ -99,7 +109,12 @@ export function RunOfShow() {
               you go, and the bar takes cards. The music runs to the final countdown.
             </Stop>
 
-            <Stop time="Midnight" title="the countdown" tags={["Every ticket"]}>
+            <Stop
+              time="Midnight"
+              title="the countdown"
+              tags={["Every ticket"]}
+              photo={<VenuePhoto which="toast" sizes="320px" />}
+            >
               A midnight toast, on us, in a room full of people who came to celebrate and to give.
             </Stop>
             <Stop time="1 AM" title="the elevator home" tags={["Stay & Play"]}>

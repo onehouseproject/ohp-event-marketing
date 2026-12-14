@@ -25,7 +25,7 @@ const QUESTIONS = [
   ],
   [
     "Do we play for real money? What if I've never played?",
-    "No. Nobody plays for money. Every game uses play chips, which have no cash value and can't be exchanged for cash, prizes or drawing entries. Our gaming partner, Huntsville Casino Parties, runs the tables, and their dealers teach every game as you go.",
+    "No. Nobody plays for money. Every game uses play chips, which have no cash value and can't be exchanged for cash, prizes or drawing entries. Our entertainment partner runs the tables, and their dealers teach every game as you go.",
   ],
   [
     "What about the kids?",
@@ -37,7 +37,7 @@ const QUESTIONS = [
   ],
   [
     "What should I wear?",
-    "Whatever makes you feel like a high roller. Glam is encouraged but not required.",
+    "Whatever makes you feel like a VIP. Glam is encouraged but not required.",
   ],
   [
     "Can I support without attending?",

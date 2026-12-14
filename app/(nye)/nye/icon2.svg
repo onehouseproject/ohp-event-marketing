@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- The Casino Night glyph for small sizes (symbol-neon.svg from the design system, its
+  <!-- The event glyph for small sizes (symbol-neon.svg from the design system, its
        shapes and colors unchanged) on the night ground. icon1.png and apple-icon.png are
        renders of this drawing: apple-icon.png has square corners and a smaller glyph. -->
   <rect width="64" height="64" rx="14" fill="#07090D"/>
