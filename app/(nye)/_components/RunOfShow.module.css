@@ -144,3 +144,12 @@
     display: block;
   }
 }
+
+/* A stop with a card under its text, such as the auction's postcard, across both columns */
+.stopWithBelow {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.below {
+  min-width: 0;
+}

@@ -7,7 +7,7 @@ import eventRoom from "../_assets/imagery/event-room.jpg";
 import lobby from "../_assets/imagery/lobby.jpg";
 import redCarpet from "../_assets/imagery/red-carpet.jpg";
 import room from "../_assets/imagery/room.jpg";
-import tables from "../_assets/imagery/tables.jpg";
+import toast from "../_assets/imagery/toast.jpg";
 import { VENUE } from "../event";
 import { LazyMap } from "./LazyMap";
 import s from "./Venue.module.css";
@@ -16,7 +16,8 @@ import u from "./shared.module.css";
 
 // Illustrations of the night. Each is made from one of the hotel's own photographs, supplied
 // by its Director of Sales: the same room, lit for the evening and dressed for the party.
-// The guests and the casino tables are invented, and PICTURE_NOTE says so once on the page.
+// The guests and the party setups are invented, and PICTURE_NOTE says so once on the page. No
+// picture shows game tables or chips (owner, 2026-12-14): the gala renders replaced them.
 // No picture shows a bed, because rooms are a mix of bed types.
 const PHOTOS = {
   banner: {
@@ -34,10 +35,10 @@ const PHOTOS = {
     alt: "Guests in evening dress walking a red carpet through the hotel lobby",
     caption: "Arriving through the lobby",
   },
-  tables: {
-    src: tables,
-    alt: "Hands, play chips and a dealer's card on a green felt table, with guests laughing behind",
-    caption: "At the tables",
+  toast: {
+    src: toast,
+    alt: "Friends raising champagne glasses together over a candlelit cocktail table",
+    caption: "The midnight toast",
   },
   danceFloor: {
     src: danceFloor,
@@ -56,8 +57,8 @@ const PHOTOS = {
   },
   eventRoom: {
     src: eventRoom,
-    alt: "The hotel's event space set with blackjack, craps and roulette tables",
-    caption: "The event space, set for casino night",
+    alt: "The hotel's event space set for the party: a dance floor, a DJ booth, candlelit tables and balloons",
+    caption: "The event space, set for the night",
   },
   bar: {
     src: bar,

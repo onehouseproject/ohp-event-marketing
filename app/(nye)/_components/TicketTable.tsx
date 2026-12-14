@@ -28,7 +28,7 @@ function Figure({ value, note, lit = false }: { value: string; note?: string; li
 // No row ties a ticket to a prize, and no row counts chips: the kitchen design drawing is free
 // and apart from tickets, and the starting-chips row is out for now (owner, 2026-12-11).
 const ROWS: [string, ReactNode, ReactNode, ReactNode][] = [
-  ["Casino tables, DJ, red carpet, photo booth and the countdown", YES, YES, YES],
+  ["DJ and dance floor, red carpet, photo booth, game tables and the countdown", YES, YES, YES],
   ["A midnight toast", YES, YES, YES],
   [
     "Drink tickets",

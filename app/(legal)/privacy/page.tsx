@@ -44,15 +44,15 @@ export default function PrivacyPage() {
         {/* Pending counsel (#18): replace this section with counsel's giveaway wording (phone, opt-ins, giveaway entries). */}
         <p className={s.draft}>Draft pending counsel review</p>
         <p>
-          The giveaway form collects your name and email, and, if you choose, a phone number. It also has two optional boxes: one for Casino Night promotions and news
+          The giveaway form collects your name and email, and, if you choose, a phone number. It also has two optional boxes: one for One House Project event promotions and news
           by email, and one for a call about tickets. We store your entry in{" "}
           <a href="https://www.gohighlevel.com/privacy-policy">HighLevel</a>, our contact manager.
         </p>
         <p>
           We use your email to confirm your entry, run the drawing and contact the winner. We use
           your phone number to contact the winner, and to call you about tickets only if you ticked
-          the call box. If you ticked the email box, we also email you Casino Night news and
-          promotions. Every email has an unsubscribe link, and you can ask us to stop calling at
+          the call box. If you ticked the email box, we also email you One House Project event news
+          and promotions. Every email has an unsubscribe link, and you can ask us to stop calling at
           any time.
         </p>
 

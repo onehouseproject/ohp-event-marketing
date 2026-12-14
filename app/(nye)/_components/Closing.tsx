@@ -13,7 +13,7 @@ export function Closing() {
       <div className={s.closingInner}>
         <h2 className={`display-m ${u.h2}`}>New year. New memories. 36 new beds for Huntsville.</h2>
         <p className={`lead ${u.lead}`}>
-          Grab your plus-one. Book your room. See you at the tables.
+          Grab your plus-one. Book your room. See you on the dance floor.
         </p>
         <BookButton placement="closing" />
         <a href="#tickets" className={u.textLink}>
@@ -24,11 +24,11 @@ export function Closing() {
         <div className={s.footerInner}>
           <Image src={ohpLogo} alt="One House Project" className={u.ohp} />
           <p>
-            New Year&apos;s Eve Casino Night is presented by One House Project, Inc., a 501(c)(3)
+            New Year&apos;s Eve Gala is presented by One House Project, Inc., a 501(c)(3)
             public charity. All proceeds benefit One House Project.
           </p>
           <p>
-            The casino games use play chips, provided and run by Huntsville Casino Parties.{" "}
+            The table games use play chips, provided and run by our entertainment partner.{" "}
             {CHIPS_NOTE} 21 and over only, with valid photo ID.
           </p>
           {GIVEAWAY.onPage ? (

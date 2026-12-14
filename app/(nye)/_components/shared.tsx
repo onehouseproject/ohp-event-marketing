@@ -16,7 +16,7 @@ export function TopBar() {
         <Image src={glyph} alt="" className={u.glyph} priority />
         {/* data-hero-sign: the giveaway splash turns this sign's glow off while it is open */}
         <span className={`neon-sign tone-pink is-flicker ${u.sign}`} data-hero-sign="">
-          casino night
+          nye gala
         </span>
       </div>
       <div className={u.presented}>
@@ -102,17 +102,16 @@ export function LimitedOffer({ bubble = "span" }: { bubble?: "span" | "end" }) {
   );
 }
 
-/** Who benefits, and how the games work. */
+/**
+ * Who benefits. The games are not mentioned in the hero (owner, 2026-12-14); the run of show,
+ * the questions and the footer say how they work.
+ */
 export function ProofRows() {
   return (
     <ul className={u.proof}>
       <li>
         <i className="ph ph-heart tone-pink" aria-hidden="true" />
         All proceeds benefit One House Project, a local Huntsville nonprofit.
-      </li>
-      <li>
-        <i className="ph ph-spade tone-blue" aria-hidden="true" />
-        Play chips only. Tables and dealers by Huntsville Casino Parties.
       </li>
     </ul>
   );

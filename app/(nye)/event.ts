@@ -1,6 +1,6 @@
 // Facts about the New Year's Eve Event that more than one file needs.
 
-export const EVENT_NAME = "New Year's Eve Casino Night";
+export const EVENT_NAME = "New Year's Eve Gala";
 
 /**
  * Ticket prices as printed. The Givebutter tickets charge the same amounts, and the share
@@ -132,14 +132,33 @@ export const GIVEAWAY_ENTRY_WORDING = {
 } as const;
 
 /** Pending counsel (#18): the label of the email opt-in box. */
-export const GIVEAWAY_EMAIL_OPT_IN_LABEL = "Email me about Casino Night promotions and news.";
+export const GIVEAWAY_EMAIL_OPT_IN_LABEL = "Email me about One House Project event promotions and news.";
 
 /** Pending counsel (#18): the label of the call opt-in box. It needs a phone number. */
 export const GIVEAWAY_CALL_OPT_IN_LABEL = "Call me about tickets before they sell out.";
 
 /** Pending counsel (#18): the info bubble on the "Optional" label above the two boxes. */
 export const GIVEAWAY_OPT_IN_NOTE =
-  "Tick the first box and we'll email you Casino Night news and offers. Tick the second and we may call the number you gave about tickets. Everyone who enters gets an entry confirmation by email, and the winner gets a winner email. Unsubscribe from any email with its link, or ask us to stop calling at any time. Ticking a box, or leaving it empty, has no effect on your entry or your odds.";
+  "Tick the first box and we'll email you One House Project event news and offers. Tick the second and we may call the number you gave about tickets. Everyone who enters gets an entry confirmation by email, and the winner gets a winner email. Unsubscribe from any email with its link, or ask us to stop calling at any time. Ticking a box, or leaving it empty, has no effect on your entry or your odds.";
 
 /** The line under the splash's closing chip. */
 export const GIVEAWAY_BUYER_LINE = "Free to enter. No ticket, purchase or attendance needed.";
+
+/**
+ * The silent auction's lot (owner, 2026-12-14): a weekend at a beach house on South Padre Island,
+ * Texas. The top bidder picks any open weekend and pays nothing more for the stay. It is won by
+ * bidding, never by chance, so copy says "bid on", never "win", and keeps it apart from the
+ * kitchen design drawing. The street address stays off the page. The house faces the beach
+ * access across Gulf Boulevard with nothing in between (owner, 2026-12-14); copy says so
+ * plainly instead of "beachfront", which a bidder may read as on the sand.
+ */
+export const AUCTION = {
+  title: "A beach house weekend on South Padre Island",
+  facts: [
+    ["waves", "Beach access right across the street"],
+    ["bed", "5 bedrooms and 5 baths, sleeps 13"],
+    ["house-line", "3 stories, 2 kitchens, 4,500 square feet"],
+    ["calendar-blank", "Pick any open weekend. The stay costs nothing more."],
+  ],
+  howToBid: "Bid sheets are out in the event space all night. Every bid goes to One House Project.",
+} as const;

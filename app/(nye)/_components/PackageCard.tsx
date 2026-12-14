@@ -7,7 +7,7 @@ import s from "./PackageCard.module.css";
 // same things bought on their own: two VIP tickets, and the Hotel Room ticket. No chips line
 // for now (owner, 2026-12-11).
 const ROWS: [string, ReactNode, string | null][] = [
-  ["Two VIP tickets", "$396", "New Year's Eve Casino Night, Thursday, December 31, 8 PM to 1 AM."],
+  ["Two VIP tickets", "$396", "New Year's Eve Gala, Thursday, December 31, 8 PM to 1 AM."],
   [
     "A hotel room upstairs",
     PRICES.hotelRoom,
