@@ -92,7 +92,7 @@ export function TicketTable() {
           ))}
           <div className={`${s.row} ${s.foot}`}>
             <span className={s.rowLabel}>
-              Two VIP tickets alone are $396. <strong>The room adds $3.</strong> {LAUNCH_LINE}
+              Two VIP tickets alone are $398. <strong>The room adds $1.</strong> {LAUNCH_LINE}
             </span>
             <span className={`${s.cell} ${s.lead} tone-gold`}>
               <BookButton size="md" label="Book" placement="table-package" />
