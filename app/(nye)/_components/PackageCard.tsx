@@ -7,7 +7,7 @@ import s from "./PackageCard.module.css";
 // same things bought on their own: two VIP tickets, and the Hotel Room ticket. No chips line
 // for now (owner, 2026-12-11).
 const ROWS: [string, ReactNode, string | null][] = [
-  ["Two VIP tickets", "$396", "New Year's Eve Gala, Thursday, December 31, 8 PM to 1 AM."],
+  ["Two VIP tickets", "$398", "New Year's Eve Gala, Thursday, December 31, 8 PM to 1 AM."],
   [
     "A hotel room upstairs",
     PRICES.hotelRoom,
@@ -34,14 +34,14 @@ export function PackageCard({ compact = false }: { compact?: boolean }) {
       </ul>
       <p className={s.stackSeparate}>
         <span>Bought separately</span>
-        <s>$646</s>
+        <s>$648</s>
       </p>
       <div className={s.stackTotal}>
         <span className={`display-l ${s.stackPrice}`}>{PRICES.stayAndPlay}</span>
         <span className="eyebrow">Total for two adults</span>
       </div>
       <p className={s.stackMath}>
-        Two VIP tickets alone are $396. <strong>The room adds $3.</strong>
+        Two VIP tickets alone are $398. <strong>The room adds $1.</strong>
       </p>
       <LimitedOffer />
       <BookButton

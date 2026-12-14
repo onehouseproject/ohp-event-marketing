@@ -7,13 +7,13 @@ export const EVENT_NAME = "New Year's Eve Gala";
  * image (`nye/opengraph-image.png`) has the Stay & Play price drawn in.
  *
  * Three figures in the copy follow from these and are typed where they are used:
- * "$396" (two VIP tickets), "$646" (two VIP tickets and a Hotel Room bought separately)
- * and "$3" (what the room adds to two VIP tickets). Change them together.
+ * "$398" (two VIP tickets), "$648" (two VIP tickets and a Hotel Room bought separately)
+ * and "$1" (what the room adds to two VIP tickets). Change them together.
  */
 export const PRICES = {
   stayAndPlay: "$399",
-  vip: "$198",
-  generalAdmission: "$99",
+  vip: "$199",
+  generalAdmission: "$149",
   hotelRoom: "$250",
 } as const;
 
