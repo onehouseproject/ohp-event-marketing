@@ -62,11 +62,12 @@ export const GIVEBUTTER = {
  * (not its Asset ID). While it is empty, the video block shows a placeholder.
  * `posterAtSeconds` picks the frame shown before the visitor presses play.
  * `show: false` takes the video off the page and puts the hero picture in its frame. The owner
- * turned it off on 2026-12-11 for the Meta ad launch and restored it on 2026-12-15. The recording
- * still has the casino-night and $6,000 prize lines the Meta review flagged (see its reports).
+ * turned it off on 2026-12-11 for the Meta ad launch, restored it on 2026-12-15 and took it off
+ * again on 2026-12-16. The recording still has the casino-night and $6,000 prize lines the Meta
+ * review flagged (see its reports).
  */
 export const VSL: { show: boolean; muxPlaybackId: string; posterAtSeconds: number; length: string } = {
-  show: true,
+  show: false,
   muxPlaybackId: "zgF01v7Z6Dszss1Ab01CDpRbyYQSnbGwEBasns6dNLgZ4",
   posterAtSeconds: 40,
   length: "4 min 35 sec",
