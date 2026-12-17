@@ -80,7 +80,7 @@ export default function ThankYouPage() {
 
           <p className={s.small}>
             No email after a few minutes? Check your spam folder, then write to{" "}
-            <a href="mailto:canyon@onehouseproject.com">canyon@onehouseproject.com</a>.
+            <a href="mailto:erin.barnes@onehouseproject.com">erin.barnes@onehouseproject.com</a>.
           </p>
         </div>
       </div>
