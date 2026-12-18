@@ -1,0 +1,221 @@
+/* The "Where we are" checklist. Strong green = complete, pale green = committed, gold = needed.
+   The card is tone-green, so --done and friends resolve to green here and stay green inside the
+   gold build row (custom properties resolve where they are declared). Only the build row glows. */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.card {
+  --done: var(--tone);
+  --done-ink: var(--color-bg);
+  --committed: color-mix(in oklab, var(--tone) 50%, var(--color-fg));
+  --done-wash: color-mix(in oklab, var(--tone) 26%, var(--color-surface));
+  --committed-wash: color-mix(in oklab, var(--tone) 11%, var(--color-surface));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+/* What's next: pinned to the card's foot so it lines up with the "Who it's for" card */
+.next {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.plan li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 500 14px/1.45 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.plan i {
+  font-size: 18px;
+  color: var(--tone-core);
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.cardHead {
+  margin: 0;
+  color: var(--color-fg-3);
+}
+
+.check {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+/* The build: the one lit row, set a little apart from what's done */
+.row_need {
+  margin-top: var(--space-2);
+  background: color-mix(in oklab, var(--tone) 10%, var(--color-surface));
+  box-shadow: inset 0 0 0 1.5px var(--tone), var(--tone-glow-box);
+}
+
+.text {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font: 500 14px/1.4 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.text strong {
+  font: 700 16px/1.3 var(--font-body);
+  color: var(--color-fg);
+}
+
+/* ---------- Marks ---------- */
+
+.mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+/* A bare icon: the row's tint carries the status */
+.look_bare {
+  width: 28px;
+  font-size: 26px;
+}
+
+.look_bare.mark_have {
+  color: var(--done);
+}
+
+.look_bare.mark_covered {
+  color: var(--committed);
+}
+
+.look_bare.mark_need {
+  color: var(--tone);
+}
+
+/* ---------- Chips ---------- */
+
+.ticketTag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tone-deep);
+  box-shadow: inset 0 0 0 1px var(--tone);
+  color: var(--tone-core);
+  font: 700 12px/1 var(--font-body);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.chip {
+  flex: none;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font: 700 12px/1 var(--font-body);
+  white-space: nowrap;
+}
+
+.chip_covered {
+  box-shadow: inset 0 0 0 1.5px var(--committed);
+  background: color-mix(in oklab, var(--committed) 10%, transparent);
+  color: var(--committed);
+}
+
+/* ---------- 3. Row tint: complete rows wash green from the left, committed paler ---------- */
+
+.tinted .row_have {
+  background: linear-gradient(90deg, var(--done-wash), color-mix(in oklab, var(--done-wash) 30%, var(--color-surface)) 85%);
+}
+
+.tinted .row_covered {
+  background: linear-gradient(90deg, var(--committed-wash), var(--color-surface) 85%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--committed) 35%, transparent);
+}
+
+.tinted .row_have .text strong {
+  color: var(--done);
+}
+
+.tinted .row_covered .text strong {
+  color: var(--committed);
+}
+
+/* The build's ring is empty, outlined in dashed gold */
+
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-4);
+  }
+
+  .row {
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-2);
+  }
+
+  .row .text {
+    flex: 1 1 calc(100% - 52px);
+  }
+
+  .row > .ticketTag,
+  .row > .chip {
+    margin-left: calc(30px + var(--space-3));
+  }
+
+  
+}

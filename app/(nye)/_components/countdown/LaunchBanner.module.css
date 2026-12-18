@@ -1,0 +1,51 @@
+/* The launch banner. Every color is a role token or a tone. Nothing glows here: the banner
+   informs, the hero sign keeps the neon. */
+
+.digits {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: var(--tone-core);
+  white-space: nowrap;
+}
+
+/* 4. Banner to pill */
+.banner {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--tone-deep);
+  box-shadow: inset 0 -1px 0 var(--tone);
+  text-align: center;
+}
+
+.bannerHead {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px var(--space-3);
+}
+
+.bannerHead :global(.eyebrow) {
+  margin: 0;
+  color: var(--tone-core);
+}
+
+.bannerHead .digits {
+  font: 900 17px/1.25 var(--font-display);
+  color: var(--tone-core);
+}
+
+/* The banner's line, then the clock */
+.bannerLine {
+  font: 800 17px/1.25 var(--font-display);
+  color: var(--color-fg);
+  text-wrap: balance;
+}
+
+.bannerClock {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}

@@ -2,9 +2,8 @@ import Image from "next/image";
 import { type ReactNode, useId } from "react";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
 import glyph from "../_assets/symbol-neon-outline.svg";
-import { LAUNCH_LIMIT_NOTE, VIP_INCLUDES } from "../event";
-import { ImpactLink } from "../_prototype/cues/ImpactLink";
-import { CtaLabel, type CtaOffer } from "../_prototype/cta";
+import { ImpactLink } from "./ImpactLink";
+import { CtaLabel, type CtaOffer } from "./cta";
 import { TicketLink, type TicketPlacement } from "./givebutter";
 import u from "./shared.module.css";
 
@@ -43,9 +42,9 @@ export function BookButton({
 }: {
   size?: "md" | "lg";
   block?: boolean;
-  /** Overrides the CTA option's label. */
+  /** Overrides the button's label. */
   label?: ReactNode;
-  /** PROTOTYPE: which offer's label the CTA option gives. */
+  /** Which offer's label the button shows. */
   offer?: CtaOffer;
   labelSize?: "long" | "short";
   placement: TicketPlacement;
@@ -99,18 +98,6 @@ export function InfoLine({
 }
 
 /**
- * "Limited time offer." with a bubble that gives the limit: spanning the package card, or
- * hung from the icon in the hero.
- */
-export function LimitedOffer({ bubble = "span" }: { bubble?: "span" | "end" }) {
-  return (
-    <InfoLine note={LAUNCH_LIMIT_NOTE} bubble={bubble} className="tone-gold">
-      Limited time offer.
-    </InfoLine>
-  );
-}
-
-/**
  * Who benefits. The games are not mentioned in the hero (owner, 2026-12-14); the run of show,
  * the questions and the footer say how they work.
  */
@@ -127,32 +114,5 @@ export function ProofRows() {
         </span>
       </li>
     </ul>
-  );
-}
-
-/** A figure meant to catch the eye. Lit, it glows in the tone of its surroundings. */
-export function Boost({ children, lit = true }: { children: ReactNode; lit?: boolean }) {
-  return <span className={`${u.boost} ${lit ? u.boostLit : ""}`}>{children}</span>;
-}
-
-/** "1 VIP ticket" with a bubble that lists what one VIP ticket includes. */
-export function VipTicketLine({ label = "1 VIP ticket" }: { label?: string }) {
-  return (
-    <InfoLine
-      quiet
-      note={
-        <>
-          <span className={u.includesTitle}>Each VIP ticket includes</span>
-          {VIP_INCLUDES.map((item) => (
-            <span key={item} className={u.includesItem}>
-              <i className="ph ph-check tone-green" aria-hidden="true" />
-              {item}
-            </span>
-          ))}
-        </>
-      }
-    >
-      {label}
-    </InfoLine>
   );
 }

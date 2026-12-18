@@ -8,9 +8,7 @@ import lobby from "../_assets/imagery/lobby.jpg";
 import redCarpet from "../_assets/imagery/red-carpet.jpg";
 import room from "../_assets/imagery/room.jpg";
 import toast from "../_assets/imagery/toast.jpg";
-import { VENUE } from "../event";
-import { Location } from "../_prototype/location";
-import { getVariants } from "../_prototype/server";
+import { Location } from "./location/Location";
 import s from "./Venue.module.css";
 import v from "./Vsl.module.css";
 import u from "./shared.module.css";
@@ -68,10 +66,6 @@ const PHOTOS = {
   },
 } satisfies Record<string, { src: StaticImageData; alt: string; caption: string }>;
 
-/** Said once, under the first picture on the page. */
-const PICTURE_NOTE =
-  "Pictures of the night on this page are illustrations, made from the hotel's own photographs.";
-
 /** The hero's picture while the video is off, in the video's own 16:9 frame. */
 export function HeroStill({ which }: { which: keyof typeof PHOTOS }) {
   const { src, alt } = PHOTOS[which];
@@ -113,47 +107,18 @@ export function VenuePhoto({
   );
 }
 
-/** The banner that opens the run of show: a picture, the hotel's name and address, then the note. */
-export function VenueBanner() {
-  return (
-    <div className={s.openerWrap}>
-      <div className={s.opener}>
-        <VenuePhoto
-          which="banner"
-          shape="banner"
-          caption={false}
-          sizes="(max-width: 1000px) 100vw, 800px"
-        />
-        <div className={`${s.bannerBar} tone-blue`}>
-          <i className="ph ph-map-pin" aria-hidden="true" />
-          <p>
-            <strong>{VENUE.name}</strong>
-            <span>
-              {VENUE.street}, {VENUE.city}
-            </span>
-          </p>
-        </div>
-      </div>
-      <p className={s.caption}>{PICTURE_NOTE}</p>
-    </div>
-  );
-}
-
 /**
- * The venue as its own section, titled "Location". PROTOTYPE, round 8 (owner, 2026-12-17): the
- * title is "Location" and the lead under it is gone; the old section's pictures, address, links,
- * facts and map now come in one of five compact layouts (`?location=`, _prototype/location/),
- * each far shorter. `id="venue"` stays: the schedule's check-in pin links here.
+ * The venue as its own section, titled "Location" (owner, 2026-12-17): three photos, the
+ * address, short facts and links. `id="venue"` stays: the schedule's check-in pin links here.
  */
 export function VenueSection() {
-  const { location } = getVariants();
   return (
     <section className={s.section} id="venue">
       <div className={`${s.inner} ${s.innerCompact}`}>
         <div className={s.heading}>
           <h2 className={`display-m ${u.h2}`}>Location</h2>
         </div>
-        <Location option={location} photos={[PHOTOS.lobby, PHOTOS.eventRoom, PHOTOS.bar]} />
+        <Location photos={[PHOTOS.lobby, PHOTOS.eventRoom, PHOTOS.bar]} />
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-/* Cause band. PROTOTYPE, round 8: the story's own styles live in _prototype/impact/. */
+/* The "Why it matters" band. The story's own styles live in impact/. */
 .cause {
   background: var(--color-bg-raised);
   box-shadow: inset 0 -1px 0 var(--color-line);
@@ -17,7 +17,7 @@
   }
 }
 
-/* Round 9: links to #impact land below the sticky countdown pill */
+/* Links to #impact land below the sticky countdown pill */
 .cause {
   scroll-margin-top: calc(var(--countdown-h, 0px) + var(--space-4));
 }

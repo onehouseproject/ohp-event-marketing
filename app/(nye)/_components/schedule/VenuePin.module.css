@@ -1,0 +1,29 @@
+/* The venue link inside the check-in stop */
+.venuePin {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  width: fit-content;
+  font-size: 14px;
+  color: var(--color-fg);
+  text-decoration: none;
+}
+
+.venuePin strong {
+  font-weight: 700;
+}
+
+.venuePinMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+.venuePin:hover .venuePinMore,
+.venuePin:focus-visible .venuePinMore {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

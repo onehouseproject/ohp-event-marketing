@@ -40,7 +40,7 @@ export type TicketPlacement =
   | "closing"
   | "giveaway"
   | "sticky"
-  // PROTOTYPE, round 10: the impact section's support button
+  // The "Why it matters" section's support button
   | "impact";
 
 const subscribeToNothing = () => () => {};

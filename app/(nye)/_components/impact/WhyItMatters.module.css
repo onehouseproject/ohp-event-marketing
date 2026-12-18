@@ -1,0 +1,112 @@
+/* "Why it matters". Green tone from the section; the one piece the gala pays for (the build) is
+   gold, the money tone. */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 760px;
+}
+
+.head :global(.eyebrow) {
+  margin: 0;
+}
+
+.head :global(.lead) {
+  margin: 0;
+}
+
+/* Two equal cards side by side, the same height, the support band across both */
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.band {
+  grid-column: 1 / -1;
+}
+
+/* The line between the stages, then its done part up to "We are here" */
+
+@keyframes here-pulse {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 2px var(--tone), 0 0 0 0 color-mix(in srgb, var(--tone) 45%, transparent);
+  }
+  50% {
+    box-shadow: inset 0 0 0 2px var(--tone), 0 0 0 8px color-mix(in srgb, var(--tone) 0%, transparent);
+  }
+}
+
+/* The missing piece: an outlined roof, glowing */
+
+@keyframes roof-breathe {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tone) 30%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px color-mix(in srgb, var(--tone) 60%, transparent));
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    gap: var(--space-6);
+  }
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+}

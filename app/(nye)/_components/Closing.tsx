@@ -1,16 +1,15 @@
 import Image from "next/image";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
 import { GIVEAWAY, GIVEAWAY_RULES_URL, PRIVACY_URL } from "../event";
-import { ImpactLink } from "../_prototype/cues/ImpactLink";
+import { ImpactLink } from "./ImpactLink";
 import { BookButton } from "./shared";
 import s from "./Closing.module.css";
 import u from "./shared.module.css";
 
 /**
- * The last ask: one line and one button. PROTOTYPE, round 8 (owner, 2026-12-17): the footer is
- * radically simpler, so the lead and the "Single tickets from $149" link are gone. The legal
- * strip keeps only what the page can't drop: who runs the night, 21+, that play chips are worth
- * nothing (Meta review, 2026-12-11), the privacy notice (Meta Pixel) and the drawing's rules.
+ * The last ask: one line and one button (owner, 2026-12-17). The legal strip keeps only what the
+ * page can't drop: who runs the night, 21+, that play chips are worth nothing (Meta review,
+ * 2026-12-11), the privacy notice (Meta Pixel) and the drawing's rules.
  */
 export function Closing() {
   return (

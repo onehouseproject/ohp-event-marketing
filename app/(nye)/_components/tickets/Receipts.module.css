@@ -1,0 +1,170 @@
+/* Four receipts at once. */
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: stretch;
+}
+
+.paper {
+  --zig: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--zig);
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  box-shadow: inset 0 3px 0 var(--tone);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--zig) * -1);
+  height: var(--zig);
+  background: var(--color-surface);
+  mask: conic-gradient(from -45deg at bottom, black 90deg, transparent 0) top / calc(var(--zig) * 2) 100% repeat-x;
+}
+
+.lead,
+.lead::after {
+  background: var(--tone-deep);
+}
+
+.head {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.head :global(.overline) {
+  color: var(--color-fg-3);
+}
+
+.title {
+  font: 800 22px/1.1 var(--font-display);
+  color: var(--color-fg);
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-bottom: 1.5px dashed var(--color-line-strong);
+}
+
+.lines li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: 600 14px/1.2 var(--font-body);
+}
+
+.lineName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 14px/1.2 var(--font-body);
+  color: var(--color-fg);
+  white-space: nowrap;
+}
+
+.lineName > i:first-child {
+  font-size: 16px;
+  color: var(--tone-core);
+}
+
+.info {
+  font-size: 13px;
+  color: var(--color-fg-3);
+}
+
+.leader {
+  flex: 1;
+  min-width: var(--space-3);
+  border-bottom: 2px dotted var(--color-line-strong);
+  transform: translateY(-4px);
+}
+
+.totals {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.totals dt {
+  font: 600 13px/1 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.totals dd {
+  margin: 0;
+  font: 700 15px/1 var(--font-body);
+  color: var(--color-fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.yours dt {
+  font: 800 15px/1 var(--font-display);
+  color: var(--color-fg);
+}
+
+.yours dd {
+  font: 900 30px/1 var(--font-display);
+  color: var(--color-fg);
+}
+
+.lead .yours dd {
+  color: var(--color-highlight);
+}
+
+.keep dt,
+.keep dd {
+  color: var(--color-success);
+}
+
+.action {
+  margin-top: auto;
+  display: flex;
+}
+
+.action > * {
+  flex: 1;
+}
+
+.action :global(.btn) {
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: center;
+}
+
+@media (max-width: 1040px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}

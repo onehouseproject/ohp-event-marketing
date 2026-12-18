@@ -1,9 +1,7 @@
 import Image from "next/image";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
-import { ExtrasSlot } from "../_prototype/extras/ExtrasSlot";
-import { getVariants } from "../_prototype/server";
-import { ImpactLink } from "../_prototype/cues/ImpactLink";
-import { TicketOptions } from "../_prototype/tickets";
+import { ImpactLink } from "./ImpactLink";
+import { FourReceipts } from "./tickets/Receipts";
 import s from "./TicketTable.module.css";
 import u from "./shared.module.css";
 
@@ -11,10 +9,9 @@ import u from "./shared.module.css";
 // one ticket already chosen. Keep the ticket names here identical to the names in Givebutter
 // so a visitor finds the one they clicked.
 //
-// PROTOTYPE (2026-12-17, round 4): the `tickets` option picks one of five shapes, all four
-// tickets visible in each, in _prototype/tickets/; fold the winner back in here. The Hotel Room
-// add-on card is gone (owner). The countdown banner, not this section,
-// says when prices change. No shape ties a ticket to a prize or counts chips (owner, 2026-12-11).
+// All four tickets show at once as receipts (owner, round 4: a toggle would hide tickets). The
+// countdown banner, not this section, says when prices change. Nothing here ties a ticket to a
+// prize or counts chips (owner, 2026-12-11).
 
 /** Who is selling, in the place where a visitor decides. */
 function Organizer() {
@@ -36,14 +33,11 @@ function Organizer() {
 
 /** "Choose your tickets": the four tickets, then the organizer. */
 export function TicketTable() {
-  const { tickets } = getVariants();
   return (
     <section className={s.section} id="tickets">
       <div className={s.inner}>
         <h2 className={`display-m ${u.h2}`}>Choose your tickets</h2>
-        <TicketOptions option={tickets} />
-        {/* PROTOTYPE: a drawing note under the tickets, if the extras option uses one */}
-        <ExtrasSlot where="tickets" />
+        <FourReceipts />
         <Organizer />
       </div>
     </section>
