@@ -7,7 +7,6 @@ import { Hero } from "../_components/Hero";
 import { Questions } from "../_components/Questions";
 import { RunOfShow } from "../_components/RunOfShow";
 import { TicketTable } from "../_components/TicketTable";
-import { VenueSection } from "../_components/Venue";
 import { DrawingSignUp, Prizes } from "../_components/prizes/Prizes";
 import { Hooks } from "../_components/hooks/Hooks";
 import { LaunchBanner } from "../_components/countdown/LaunchBanner";
@@ -28,7 +27,6 @@ export default function NyePage() {
       <TicketTable />
       {GIVEAWAY.onPage ? <Prizes /> : null}
       <RunOfShow />
-      <VenueSection />
       <Cause />
       <Questions />
       {GIVEAWAY.onPage ? <DrawingSignUp /> : null}
