@@ -1,0 +1,30 @@
+/* The strip that holds the ad hook tiles, right under the hero. */
+
+/* 3. The ad's hooks as three tiles */
+.hooks {
+  box-shadow: inset 0 -1px 0 var(--color-line);
+}
+
+.hookList {
+  list-style: none;
+  margin: 0 auto;
+  max-width: var(--content-max);
+  padding: var(--space-7) var(--space-6);
+  box-sizing: border-box;
+  display: grid;
+  /* Final review: two tiles (hotel, kitchen) now that the Stay & Play tile is gone */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .hookList {
+    grid-template-columns: 1fr;
+    padding: var(--space-6) var(--space-4);
+    gap: var(--space-3);
+  }
+
+  
+
+  
+}

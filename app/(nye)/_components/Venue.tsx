@@ -8,7 +8,7 @@ import lobby from "../_assets/imagery/lobby.jpg";
 import redCarpet from "../_assets/imagery/red-carpet.jpg";
 import room from "../_assets/imagery/room.jpg";
 import toast from "../_assets/imagery/toast.jpg";
-import { Location } from "../_prototype/location";
+import { Location } from "./location/Location";
 import s from "./Venue.module.css";
 import v from "./Vsl.module.css";
 import u from "./shared.module.css";

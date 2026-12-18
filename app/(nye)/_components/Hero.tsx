@@ -1,5 +1,5 @@
 import { VSL } from "../event";
-import { HeroOffer } from "../_prototype/hero/HeroOffer";
+import { HeroOffer } from "./HeroOffer";
 import { LazyVsl } from "./LazyVsl";
 import { ProofRows, TopBar } from "./shared";
 import { HeroStill } from "./Venue";

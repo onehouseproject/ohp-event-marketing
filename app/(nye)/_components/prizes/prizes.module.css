@@ -1,0 +1,305 @@
+/* The Prizes section's two cards and gift tag, and the drawing's sign-up card. */
+
+/* A picture in a frame that keeps its own shape (media.tsx sets the aspect ratio) */
+.photo {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.photoImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Small print beside every auto-entry claim */
+.fine {
+  margin: 0;
+  font: 500 12px/1.5 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.fine a {
+  color: var(--color-fg-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.status {
+  margin: 0;
+  font: 500 15px/1.5 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.status strong {
+  color: var(--color-fg);
+}
+
+.anchor {
+  display: block;
+  scroll-margin-top: var(--nav-h);
+}
+
+.toneEyebrow.toneEyebrow {
+  margin: 0;
+  color: var(--tone-core);
+}
+
+.cardLine {
+  margin: 0;
+  font: 500 15px/1.5 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 760px;
+  margin: 0 auto var(--space-6);
+  text-align: center;
+}
+
+.head :global(.eyebrow) {
+  margin: 0;
+}
+
+/* 2 and 5. Two equal cards side by side */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  /* Both cards the same height */
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line), inset 0 3px 0 var(--tone);
+  scroll-margin-top: var(--nav-h);
+}
+
+.cardPhoto.cardPhoto {
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: 4 / 3 !important;
+}
+
+.cardBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+/* The drawing's sign-up card, after the questions */
+.compact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-6);
+  align-items: center;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-5);
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.compactBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.compactBody :global(.eyebrow) {
+  margin: 0;
+  color: var(--tone-core);
+}
+
+.compact .compactTitle {
+  margin: 0;
+}
+
+.compactLine {
+  margin: 0;
+  font: 500 16px/1.5 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+@media (max-width: 760px) {
+  .pair,
+  .compact{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card titles: set over the photo's lower edge */
+
+.photoTitleWrap {
+  position: relative;
+}
+
+.photoTitleWrap::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(to bottom, transparent, var(--color-surface));
+  pointer-events: none;
+}
+
+.photoTitle {
+  position: absolute;
+  z-index: 1;
+  left: var(--space-5);
+  right: var(--space-5);
+  bottom: var(--space-3);
+  margin: 0;
+  font: 800 28px/1.1 var(--font-display);
+  color: var(--color-fg);
+  text-wrap: balance;
+}
+
+.photoTitleVerb {
+  color: var(--tone-core);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* "Donated by" at the foot of each card */
+.donor {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: 92px;
+}
+
+.donor :global(.overline) {
+  color: var(--color-fg-3);
+}
+
+.donorName {
+  font: 800 20px/1.2 var(--font-display);
+  color: var(--color-fg);
+}
+
+/* The Compass lockup keeps its 200px minimum and clear space (Compass Design System) */
+.donorMarkLink {
+  display: block;
+  padding: var(--space-3) 0;
+}
+
+.donorMark {
+  display: block;
+  width: 220px;
+  min-width: 200px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* "More prizes to be announced" under the pair, kept quieter than the cards */
+
+.moreTagWrap {
+  margin: var(--space-6) auto 0;
+  text-align: center;
+}
+
+/* 4. Gift tag: a luggage-tag shape with a slow shimmer. The tag is drawn twice: the tone fills
+   the outer shape and ::after fills a 1.5px smaller copy, so the outline follows the point. */
+.moreTag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 13px var(--space-5) 13px 44px;
+  clip-path: polygon(24px 0, 100% 0, 100% 100%, 24px 100%, 0 50%);
+  background: var(--tone);
+  color: var(--tone-core);
+  font: 700 18px/1.2 var(--font-body);
+  letter-spacing: 0.02em;
+  isolation: isolate;
+}
+
+.moreTag::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -2;
+  clip-path: polygon(23.2px 0, 100% 0, 100% 100%, 23.2px 100%, 0 50%);
+  background: var(--color-surface);
+}
+
+.moreTag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--tone) 28%, transparent) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: more-shimmer 3.6s var(--ease-out) infinite;
+}
+
+.moreTagHole {
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  box-shadow: 0 0 0 1.5px var(--tone);
+}
+
+.moreTag > i {
+  font-size: 22px;
+}
+
+@keyframes more-shimmer {
+  0% {
+    background-position: 150% 0;
+  }
+  60%,
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+/* 5. Wrapped boxes */
+
+@media (prefers-reduced-motion: reduce) {
+  .moreTag::before {
+    animation: none;
+  }
+}
+
+/* Final review: on a phone the cards stack, so the donor block needn't reserve the logo's height */
+@media (max-width: 760px) {
+  .donor {
+    min-height: 0;
+  }
+}

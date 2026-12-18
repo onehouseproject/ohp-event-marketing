@@ -2,8 +2,8 @@ import Image from "next/image";
 import { type ReactNode, useId } from "react";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
 import glyph from "../_assets/symbol-neon-outline.svg";
-import { ImpactLink } from "../_prototype/cues/ImpactLink";
-import { CtaLabel, type CtaOffer } from "../_prototype/cta";
+import { ImpactLink } from "./ImpactLink";
+import { CtaLabel, type CtaOffer } from "./cta";
 import { TicketLink, type TicketPlacement } from "./givebutter";
 import u from "./shared.module.css";
 
@@ -42,9 +42,9 @@ export function BookButton({
 }: {
   size?: "md" | "lg";
   block?: boolean;
-  /** Overrides the CTA option's label. */
+  /** Overrides the button's label. */
   label?: ReactNode;
-  /** PROTOTYPE: which offer's label the CTA option gives. */
+  /** Which offer's label the button shows. */
   offer?: CtaOffer;
   labelSize?: "long" | "short";
   placement: TicketPlacement;

@@ -1,0 +1,83 @@
+/* The "Support the mission" band. */
+
+.book {
+  display: inline-flex;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+}
+
+/* A quiet text link: to the tickets (up) or the main site */
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font: 600 15px/1.4 var(--font-body);
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 3. Support the mission: a band in the same card shell as the two cards above */
+.mission {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.missionLine {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  font: 700 20px/1.35 var(--font-body);
+  color: var(--color-fg);
+}
+
+.missionLine i {
+  font-size: 26px;
+  color: var(--tone);
+}
+
+/* 5. Give or share */
+
+@media (max-width: 640px) {
+  
+
+  .mission {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .mission .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  .mission .quiet {
+    align-self: center;
+  }
+
+  /* The primary spans the column on a phone */
+  .row > .book {
+    align-self: stretch;
+  }
+
+  .row > .book :global(.btn) {
+    flex: 1;
+    justify-content: center;
+  }
+}

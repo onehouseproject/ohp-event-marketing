@@ -1,7 +1,7 @@
 import Image from "next/image";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
-import { ImpactLink } from "../_prototype/cues/ImpactLink";
-import { FourReceipts } from "../_prototype/tickets/Receipts";
+import { ImpactLink } from "./ImpactLink";
+import { FourReceipts } from "./tickets/Receipts";
 import s from "./TicketTable.module.css";
 import u from "./shared.module.css";
 

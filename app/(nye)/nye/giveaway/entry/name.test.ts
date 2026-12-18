@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { splitName } from "./name.ts";
+import { splitName } from "./name";
 
 test("two words split into first and last name", () => {
   assert.deepEqual(splitName("Ada Lovelace"), { firstName: "Ada", lastName: "Lovelace" });

@@ -8,9 +8,9 @@ import { Questions } from "../_components/Questions";
 import { RunOfShow } from "../_components/RunOfShow";
 import { TicketTable } from "../_components/TicketTable";
 import { VenueSection } from "../_components/Venue";
-import { DrawingSignUp, Prizes } from "../_prototype/extras/ExtrasSlot";
-import { Hooks } from "../_prototype/order/Hooks";
-import { LaunchBanner } from "../_prototype/timer/TimerSlot";
+import { DrawingSignUp, Prizes } from "../_components/prizes/Prizes";
+import { Hooks } from "../_components/hooks/Hooks";
+import { LaunchBanner } from "../_components/countdown/LaunchBanner";
 import s from "./page.module.css";
 
 // The page's order (round 4 pick, "Ad hooks strip"): the hero, the ad's hooks as tiles, then the

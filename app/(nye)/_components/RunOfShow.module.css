@@ -1,4 +1,4 @@
-/* Schedule beside the rail. The stops' own styles live with each design in _prototype/show/. */
+/* The schedule section. The stops' own styles live in schedule/. */
 .body {
   max-width: var(--content-max);
   margin: 0 auto;
@@ -22,8 +22,6 @@
   margin: 0;
 }
 
-/* Round 7: the illustrations note, moved here from the old venue banner */
-
 .show {
   box-shadow: inset 0 -1px 0 var(--color-line);
 }
@@ -35,7 +33,6 @@
     grid-template-columns: 1fr;
   }
 
-  /* On a phone the sticky bar does the rail's job */
   
 
   
