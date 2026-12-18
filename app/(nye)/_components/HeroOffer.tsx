@@ -1,152 +1,94 @@
-"use client";
+// The hero's two offers as two ticket-shaped buttons (owner, 2026-12-18, hero prototype round 3,
+// "Ticket stub"): Stay & Play for two filled gold, Stay & Play solo outlined in gold (gold is
+// money and checkout on this page). Each lists what's in it with the receipts' icons (crown VIP,
+// bed Hotel) and carries its price on a torn-off stub: the full price struck, then the price now.
+// Each opens Givebutter (placement `hero` or `solo`); the pair sits in `data-book` so the sticky
+// pill steps aside. Under them, a quieter row jumps to "Choose your tickets".
 
-// The hero's ticket picker (round 8 pick, "Featured pair"): For two, larger, picked and tagged
-// "Best value"; Solo beside it; All tickets below. What the owner set: the price leads each card
-// (the price now big and lit gold on the picked card, the full price struck and labeled "full
-// price"); the icon badges match the ad-hook tiles and the receipts (crown "VIP ticket", bed
-// "Hotel"); real radios; one primary button ("Claim your night", Givebutter placement `hero` or
-// `solo`, wrapped in `data-book` so the sticky pill steps aside). Picking All tickets turns the
-// button into a jump to #tickets. No corner sash: it clipped on phones (final review).
-
-import { useState } from "react";
 import { OFFERS, PRICES, usd } from "../event";
-import { TicketLink } from "./givebutter";
-import { CtaLabel } from "./cta";
-import u from "./shared.module.css";
+import { TicketLink, type TicketPlacement } from "./givebutter";
 import s from "./HeroOffer.module.css";
 
-const CHOICES = [
-  { key: "stayAndPlay", title: "For two", vips: 2, placement: "hero" },
-  { key: "solo", title: "Solo", vips: 1, placement: "solo" },
-] as const;
+type Pick = "stayAndPlay" | "solo";
+type Part = { icon: "crown" | "bed"; word: string };
 
-type Pick = (typeof CHOICES)[number]["key"];
-type Choice = (typeof CHOICES)[number];
+const VIP: Part = { icon: "crown", word: "VIP" };
+const HOTEL: Part = { icon: "bed", word: "Hotel" };
 
-const choiceOf = (key: Pick): Choice => CHOICES.find((c) => c.key === key) ?? CHOICES[0];
+const CHOICES: { key: Pick; name: string; placement: TicketPlacement; parts: Part[] }[] = [
+  { key: "stayAndPlay", name: "Stay & Play for two", placement: "hero", parts: [VIP, VIP, HOTEL] },
+  { key: "solo", name: "Stay & Play solo", placement: "solo", parts: [VIP, HOTEL] },
+];
 
-/** The one primary button: opens Givebutter for the picked offer. */
-function Claim({ choice }: { choice: Choice }) {
+/** What's in it, as the ticket section draws it: a crown per VIP ticket, a bed for the hotel. */
+function Parts({ parts }: { parts: Part[] }) {
   return (
-    <span data-book="" className={u.bookBlock}>
-      <TicketLink placement={choice.placement} className="btn btn-primary btn-lg btn-block">
-        <i className="ph ph-ticket" aria-hidden="true" /> <CtaLabel offer={choice.key} />
-      </TicketLink>
+    <span className={s.parts}>
+      {parts.map((part, i) => (
+        <span key={i} className={s.partGroup}>
+          {i > 0 ? (
+            <span className={s.plus} aria-hidden="true">
+              +
+            </span>
+          ) : null}
+          <span className={s.part}>
+            <i className={`ph ph-${part.icon}`} aria-hidden="true" />
+            {part.word}
+          </span>
+        </span>
+      ))}
     </span>
   );
 }
 
-/** A visually hidden radio that keeps the choice a real radio group for keyboard and readers. */
-function Radio({ name, value, checked, onPick }: { name: string; value: string; checked: boolean; onPick: () => void }) {
-  return <input type="radio" name={name} value={value} checked={checked} onChange={onPick} className={s.radio} />;
-}
-
-/** "$399" drawn with a small raised dollar sign so the digits carry the size. */
-function Money({ amount }: { amount: number }) {
-  const text = usd(amount);
-  return (
-    <>
-      <span className={s.cur}>{text.slice(0, 1)}</span>
-      {text.slice(1)}
-    </>
-  );
-}
-
-/** The price block: the full price struck and labeled, then the price now, lit when picked. */
-function Price({ pick, lit, size = "big" }: { pick: Pick; lit: boolean; size?: "big" | "huge" }) {
+/** The stub: the full price struck (readers hear "full price"), then the price now. */
+function Stub({ pick }: { pick: Pick }) {
   const offer = OFFERS[pick];
+  const now = usd(offer.launch);
   return (
-    <span className={s.price}>
-      <span className={s.fullLine}>
-        <s className={s.full}>{usd(offer.full)}</s>
-        <span className={s.fullLabel}>full price</span>
+    <span className={s.stub}>
+      <s className={s.full}>
+        <span className={s.srOnly}>full price </span>
+        {usd(offer.full)}
+      </s>
+      <span className={s.now}>
+        <span className={s.srOnly}>now </span>
+        <span className={s.cur}>{now.slice(0, 1)}</span>
+        {now.slice(1)}
       </span>
-      <span className={s.nowLine}>
-        <span className={`${s.now} ${s[size]} ${lit ? s.nowLit : ""}`}>
-          <span className={s.srOnly}>now </span>
-          <Money amount={offer.launch} />
-        </span>
-      </span>
-    </span>
-  );
-}
-
-/** The ad-hook tiles' badges: crown "VIP ticket" (two crowns for two) plus bed "Hotel". */
-function Badges({ vips, stack = false }: { vips: 1 | 2; stack?: boolean }) {
-  return (
-    <span className={`${s.badges} ${stack ? s.badgesStack : ""}`}>
-      <span className={s.badge}>
-        <span className={s.badgeIcons} aria-hidden="true">
-          <i className="ph ph-crown" />
-          {vips === 2 ? <i className="ph ph-crown" /> : null}
-        </span>
-        {vips === 2 ? "2 VIP tickets" : "VIP ticket"}
-      </span>
-      <i className={`ph ph-plus ${s.plus}`} aria-hidden="true" />
-      <span className={s.badge}>
-        <span className={s.badgeIcons} aria-hidden="true">
-          <i className="ph ph-bed" />
-        </span>
-        Hotel
-      </span>
-    </span>
-  );
-}
-
-function Check() {
-  return (
-    <span className={s.check} aria-hidden="true">
-      <i className="ph ph-check" />
     </span>
   );
 }
 
 export function HeroOffer() {
-  const [picked, setPicked] = useState<Pick | "all">("stayAndPlay");
-  const choice = picked === "all" ? null : choiceOf(picked);
   return (
     <div className={s.offer}>
-      <fieldset className={`${s.choices} ${s.featured}`}>
-        <legend className={s.srOnly}>Pick your tickets</legend>
-        {CHOICES.map((c) => {
-          const on = c.key === picked;
-          const lead = c.key === "stayAndPlay";
-          return (
-            <label key={c.key} className={`${s.card} ${lead ? s.lead : s.side} ${on ? `${s.on} tone-gold` : ""}`}>
-              <Radio name="hero-featured" value={c.key} checked={on} onPick={() => setPicked(c.key)} />
-              {lead ? (
-                <span className={`badge ${s.best}`}>
-                  <i className="ph ph-star" aria-hidden="true" /> Best value
-                </span>
-              ) : null}
-              <span className={s.cardTop}>
-                <strong className={s.cardName}>{c.title}</strong>
-                <Check />
+      <span data-book="" className={s.buttons}>
+        {CHOICES.map((c) => (
+          <TicketLink
+            key={c.key}
+            placement={c.placement}
+            className={`btn btn-block tone-gold ${s.ticket} ${c.key === "stayAndPlay" ? s.lead : s.side}`}
+          >
+            <span className={s.text}>
+              <span className={s.name}>
+                <i className="ph ph-ticket" aria-hidden="true" />
+                {c.name}
               </span>
-              <Price pick={c.key} lit={on} size={lead ? "huge" : "big"} />
-              <Badges vips={c.vips} stack={!lead} />
-            </label>
-          );
-        })}
-        <label className={`${s.slimAll} ${picked === "all" ? `${s.on} tone-blue` : ""}`}>
-          <Radio name="hero-featured" value="all" checked={picked === "all"} onPick={() => setPicked("all")} />
-          <span className={s.allBarIcon} aria-hidden="true">
-            <i className="ph ph-ticket" />
-          </span>
-          <strong>All tickets</strong>
-          <span className={s.slimAllNote}>VIP and general from {PRICES.generalAdmission}</span>
-          <span className={s.dot} aria-hidden="true" />
-        </label>
-      </fieldset>
-      {choice ? (
-        <Claim choice={choice} />
-      ) : (
-        <span data-book="" className={u.bookBlock}>
-          <a href="#tickets" className="btn btn-primary btn-lg btn-block">
-            See all tickets <i className="ph ph-arrow-down" aria-hidden="true" />
-          </a>
+              <Parts parts={c.parts} />
+            </span>
+            <Stub pick={c.key} />
+          </TicketLink>
+        ))}
+      </span>
+      <a href="#tickets" className={s.other}>
+        <span className={s.otherName}>
+          <i className="ph ph-ticket" aria-hidden="true" /> Other tickets
         </span>
-      )}
+        <span className={s.otherPrice}>
+          from {PRICES.generalAdmission} <i className="ph ph-arrow-down" aria-hidden="true" />
+        </span>
+      </a>
     </div>
   );
 }

@@ -30,7 +30,7 @@ export type StopData = {
   photo?: PhotoKey;
   /** The stop the night builds to. */
   peak?: boolean;
-  /** This stop's node is the venue pin, with a link to #venue. */
+  /** This stop's node is the venue pin; it carries the hotel's address (#venue). */
   venue?: boolean;
   /** Where the auction's postcard mounts (only while the drawing is off the page). */
   auction?: boolean;

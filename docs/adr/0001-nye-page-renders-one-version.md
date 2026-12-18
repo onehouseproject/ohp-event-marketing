@@ -15,6 +15,7 @@ Each section renders only the picked version, from `app/(nye)/_components/`. The
 - Git history: commit 4ea7d76, on branch `nye-pricing-prototype`, holds every version and the switcher.
 - `tmp/nye-prototype-round-1/` to `round-11/` in the main checkout (outside git): each round's starting state as a patch and an archive.
 - The comments in each component name the round it was picked in, so `round N pick` leads back to those folders.
+- The hero's own three rounds (2026-12-18): `tmp/nye-hero-prototype-round-1/` and `round-2/` in the main checkout (outside git). Round 3 compared an icon well with a ticket stub; the stub shipped, with gold buttons, the "Other tickets" row, highlighted impact links and the address inside the schedule's check-in stop.
 
 ## Consequences
 

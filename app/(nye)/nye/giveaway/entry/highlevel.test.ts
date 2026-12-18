@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { enterGiveaway, type GiveawayEntry, type RefusalEvent } from "./highlevel";
+import { enterGiveaway, type GiveawayEntry, type RefusalEvent } from "./highlevel.ts";
 
 const tags = {
   entry: "nye-2026-giveaway-entry",

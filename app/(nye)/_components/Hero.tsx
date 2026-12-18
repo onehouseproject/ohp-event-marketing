@@ -11,7 +11,7 @@ export const HERO_STILL = "danceFloor";
 /**
  * The first screen: the headline, the stage, then the offer and the one button. The stage is
  * the sales video when `VSL.show` is true, and otherwise the dance floor in the same frame
- * (owner, 2026-12-11). No prize rides the stage, and the hero doesn't link to the drawing's
+ * (owner, 2026-12-11). The offer is two ticket buttons, For two and Solo (owner, 2026-12-18). No prize rides the stage, and the hero doesn't link to the drawing's
  * sign-up (owner, 2026-12-17).
  */
 export function Hero() {

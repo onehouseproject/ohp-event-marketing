@@ -1,48 +1,57 @@
-/* Links to #impact inside a sentence. Never lit, never a primary button. */
+/* The highlighter on every link to "Why it matters". Green is money raised. */
+
+.link {
+  font-weight: 700;
+  color: var(--color-fg);
+  text-decoration: none;
+}
+
+/* In a headline (the closing), the link keeps the headline's weight and stays on one line */
+h2 .link {
+  font-weight: inherit;
+  white-space: nowrap;
+}
+
+/* A deep green band behind the lower part of the words, like a marker; it fills on hover */
+.words {
+  padding: 0 0.15em;
+  background: linear-gradient(transparent 38%, color-mix(in srgb, var(--tone) 38%, transparent) 38%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background var(--dur-base) var(--ease-out);
+}
+
+.link:hover .words,
+.link:focus-visible .words {
+  background: linear-gradient(transparent 0%, color-mix(in srgb, var(--tone) 45%, transparent) 0%);
+}
 
 .arrow {
-  font-size: 0.95em;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.85em;
+  line-height: 1;
+  vertical-align: -0.05em;
+  color: var(--tone-core);
   transition: transform var(--dur-base) var(--ease-out);
 }
 
-a:hover > .arrow,
-a:focus-visible > .arrow {
+/* .link raises this over the hero proof row's own icon rule (.proof i, 20px) */
+.link .arrow i {
+  display: block;
+  font-size: 1em;
+  line-height: 1;
+  color: inherit;
+}
+
+.link:hover .arrow,
+.link:focus-visible .arrow {
   transform: translateY(2px);
 }
 
-/* ---------- 5. Signposts ---------- */
-
 @media (prefers-reduced-motion: reduce) {
+  .words,
   .arrow {
     transition: none;
   }
-}
-
-/* ---------- Final review: a link inside a section's own sentence ---------- */
-
-.inline {
-  color: inherit;
-  font-weight: 600;
-  text-decoration: underline dotted;
-  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
-  transition: color var(--dur-base) var(--ease-out);
-}
-
-.inline:hover,
-.inline:focus-visible {
-  color: var(--color-link);
-  text-decoration-style: solid;
-}
-
-.inline .arrow {
-  font-size: 0.9em;
-  vertical-align: -0.05em;
-}
-
-/* In a headline (the closing), the link keeps the headline's weight */
-h2 .inline {
-  font-weight: inherit;
-  white-space: nowrap;
 }
