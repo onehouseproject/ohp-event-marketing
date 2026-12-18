@@ -1,25 +1,25 @@
 import { COMPASS_URL, GIVEAWAY, GIVEAWAY_RULES_URL } from "../event";
 import { CompassWork } from "./CompassWork";
 import { EnterButton } from "./giveaway/GiveawaySplash";
-import { CompassCredit, PrizeFacts } from "./Prize";
+import { CompassCredit } from "./Prize";
 import s from "./Drawing.module.css";
 import u from "./shared.module.css";
 
 // The free kitchen design drawing as its own section, apart from the night and the tickets
 // (owner, 2026-12-11). The card is the prize card that used to sit in the run of show, now with
-// its own Enter free button. It keeps `id="win"`, so the December 3 email's links still land here.
+// its own Enter button. It keeps `id="win"`, so the December 3 email's links still land here.
 
-/** The small print under the button: free entry, who can enter, when, and the rules. */
+/** The small print under the button. PROTOTYPE, round 8 (owner): anyone can enter, and the
+ * official rules carry the full terms, so one line does it. */
 function FinePrint() {
   return (
     <p className={s.fine}>
-      No purchase, donation or attendance needed. Alabama residents 21+. {GIVEAWAY.closesShort}{" "}
-      Drawn at 2 p.m. CT. <a href={GIVEAWAY_RULES_URL}>Official rules</a>
+      No purchase necessary. See <a href={GIVEAWAY_RULES_URL}>official rules</a> for details.
     </p>
   );
 }
 
-const EYEBROW = "Free drawing · No ticket needed";
+const EYEBROW = "Free drawing · Every ticket buyer is entered";
 
 /** The drawing's card: the Compass slides, the value, the facts, the button and the donor. */
 export function Drawing() {
@@ -36,8 +36,10 @@ export function Drawing() {
             <p className={`stat-value ${s.amount}`}>{GIVEAWAY.prizeValue}</p>
             <p className={s.title}>A kitchen design package from Compass Design Studio.</p>
           </div>
-          <PrizeFacts />
+          {/* PROTOTYPE, round 8: the facts list is gone; the card says less (owner) */}
           <div className={s.enter}>
+            {/* PROTOTYPE, round 2: the sign-up carries #giveaway now that the hero line is gone */}
+            <span id="giveaway" />
             <EnterButton />
             <FinePrint />
           </div>

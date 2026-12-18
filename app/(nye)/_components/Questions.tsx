@@ -5,15 +5,16 @@ import u from "./shared.module.css";
 /** The drawing's row. It answers the question a ticket buyer has, and it goes when the drawing does. */
 const DRAWING_QUESTION = [
   "Do I need a ticket for the kitchen design drawing?",
-  `No. It's a free drawing, separate from the party, open to Alabama residents 21 and older. Tickets, donations and play chips don't change your chances, and you don't need to attend. The prize is a $6,000 kitchen design package from Compass Design Studio: drawings of your new kitchen, with the finishes and fixtures picked out, ready for a contractor's quote. ${PRIZE_VALUE_NOTE} One winner is drawn December 31 at 2 p.m. CT.`,
+  `No. It's a free drawing, separate from the party, open to Alabama residents 21 and older. Tickets and donations don't change your chances, and you don't need to attend. The prize is a $6,000 kitchen design package from Compass Design Studio: drawings of your new kitchen, with the finishes and fixtures picked out, ready for a contractor's quote. ${PRIZE_VALUE_NOTE} Entries close December 31 at noon CT, and the winner is announced at midnight.`,
 ] as const;
 
-// The questions a buyer has at the button. The first three start open. The drawing's row slots
-// in after the chips answer, where "What can I win?" used to be.
+// The questions a buyer has at the button. Final review (2026-12-18): only "Is $399 the whole
+// price?" starts open; the other answers repeat the schedule and the venue. The drawing's row
+// sits after it, away from the play-chips answer (no game words beside the drawing, Meta review).
 const QUESTIONS = [
   [
     "Is it an open bar? Is dinner included?",
-    "It isn't an open bar. Every VIP ticket comes with 2 drink tickets, so Stay & Play for Two gives the two of you 4. After that, and for general admission, drinks are pay as you go, and the bar takes cards. VIP and Stay & Play guests get unlimited food. General admission guests can buy food at the party.",
+    "Each VIP ticket includes unlimited food and 2 drink tickets (4 for Stay & Play for Two). After that, and for general admission, food and drinks are pay as you go, and the bar takes cards.",
   ],
   [
     "Is $399 the whole price?",
@@ -29,7 +30,7 @@ const QUESTIONS = [
   ],
   [
     "What about the kids?",
-    "This one's just for the two of you. The night is 21 and over, and childcare isn't included. Ask the grandparents now: it's one night, and New Year's Eve sitters go fast.",
+    "The night is 21 and over, and childcare isn't included. Ask the grandparents now: it's one night, and New Year's Eve sitters go fast.",
   ],
   [
     "Can friends come? Do we have to be a couple?",
@@ -41,12 +42,12 @@ const QUESTIONS = [
   ],
   [
     "Can I support without attending?",
-    'Yes. Tap any ticket button and choose "I\'d just like to donate" at the bottom of the checkout.',
+    "Yes. Tap Support the mission under Why it matters.",
   ],
 ] as const;
 
-const OPEN_AT_FIRST = 3;
-const DRAWING_AT = 4;
+const OPEN_AT_FIRST = "Is $399 the whole price?";
+const DRAWING_AT = 2;
 
 /** Common questions, as rows that open. */
 export function Questions() {
@@ -58,8 +59,8 @@ export function Questions() {
       <div className={u.inner}>
         <h2 className={`display-m ${u.h2}`}>Good to know</h2>
         <div className={s.faq}>
-          {questions.map(([question, answer], index) => (
-            <details key={question} className={s.faqRow} open={index < OPEN_AT_FIRST}>
+          {questions.map(([question, answer]) => (
+            <details key={question} className={s.faqRow} open={question === OPEN_AT_FIRST}>
               <summary>
                 <span>{question}</span>
                 <i className="ph ph-caret-down" aria-hidden="true" />

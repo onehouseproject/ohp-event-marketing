@@ -21,8 +21,8 @@ const PRIZES = [
 ] as const;
 
 const CLOSED_NOTE = {
-  closed: "Entries are closed. We draw the winner at 2 p.m. CT today.",
-  drawn: "We drew the winner on December 31. Thanks to everyone who entered.",
+  closed: "Entries are closed. We announce the winner at midnight.",
+  drawn: "We announced the winner at midnight. Thanks to everyone who entered.",
 } as const;
 
 /**
@@ -31,31 +31,10 @@ const CLOSED_NOTE = {
  * It says "free drawing" and never "win": it sits on the screen that holds the price.
  */
 export function SplashHeroNote() {
-  const entry = useEntry();
-  const phase = usePhase();
-  if (phase !== "open") return null;
-  return (
-    <a
-      id="giveaway"
-      href="#giveaway"
-      className={`${s.heroNote} tone-gold`}
-      onClick={(event) => {
-        event.preventDefault();
-        openSplash();
-      }}
-    >
-      <i className="ph ph-gift" aria-hidden="true" />
-      {entry === null ? (
-        <span>
-          <strong>Free drawing</strong> for a $6,000 kitchen design. No ticket needed.
-        </span>
-      ) : (
-        <span>
-          <strong>You&apos;re entered</strong> in the kitchen design drawing.
-        </span>
-      )}
-    </a>
-  );
+  // PROTOTYPE: the hero no longer links to the sign-up (owner, 2026-12-17). The `extras`
+  // option (`_prototype/extras/ExtrasSlot.tsx`) decides what the hero says about the drawing.
+  // Rounds 1 and 2 are saved in tmp/.
+  return null;
 }
 
 /** The button in the drawing section that opens the splash, or the entrant's confirmation. */
@@ -67,7 +46,7 @@ export function EnterButton({ className = "" }: { className?: string }) {
   }
   return entry === null ? (
     <button type="button" className={`btn btn-gold btn-lg ${className}`} onClick={openSplash}>
-      <i className="ph ph-gift" aria-hidden="true" /> Enter free
+      <i className="ph ph-gift" aria-hidden="true" /> Enter
     </button>
   ) : (
     <p className={`${s.sectionNote} ${className}`} role="status">

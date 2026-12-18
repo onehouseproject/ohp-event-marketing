@@ -3,7 +3,10 @@ import bunkRoom from "../_assets/auction/bunk-room.webp";
 import front from "../_assets/auction/front.webp";
 import livingRoom from "../_assets/auction/living-room.webp";
 import pool from "../_assets/auction/pool.webp";
-import { AUCTION } from "../event";
+import { AUCTION, GIVEAWAY } from "../event";
+import { BEACH, KITCHEN, Photo } from "../_prototype/extras/media";
+import { Showcase } from "../_prototype/extras/Showcase";
+import { getVariants } from "../_prototype/server";
 import s from "./Auction.module.css";
 import v from "./Venue.module.css";
 
@@ -18,10 +21,31 @@ const THUMBS = [
   { src: front, alt: "The front of the house: three stories of white balconies above two garages" },
 ];
 
-/** The beach house: a photo and three small ones beside the title, the facts and how to bid. */
+/**
+ * The postcard under the run of show's auction stop. PROTOTYPE, round 3 (2026-12-17): the
+ * `extras` option decides it. Options 2 and 5 move the beach weekend into their own section
+ * (`_prototype/extras/ExtrasSlot.tsx`), so nothing shows here; option 4 shows the beach weekend
+ * and the kitchen design as two tabs.
+ */
 export function AuctionCard() {
+  if (!GIVEAWAY.onPage) return <BeachPostcard />;
+  const { extras } = getVariants();
+  if (extras === 2 || extras === 5) return null;
+  if (extras === 4) {
+    return (
+      <Showcase
+        beachPhoto={<Photo img={BEACH} sizes="(max-width: 640px) 100vw, 460px" />}
+        kitchenPhoto={<Photo img={KITCHEN} sizes="(max-width: 640px) 100vw, 460px" />}
+      />
+    );
+  }
+  return <BeachPostcard />;
+}
+
+/** The beach house: a photo and three small ones beside the title, the facts and how to bid. */
+export function BeachPostcard({ withId = true }: { withId?: boolean }) {
   return (
-    <div className={`${s.card} tone-orange`} id="auction">
+    <div className={`${s.card} tone-orange`} id={withId ? "auction" : undefined}>
       <div className={s.photos}>
         <div className={`${v.frame} ${s.main}`}>
           <Image

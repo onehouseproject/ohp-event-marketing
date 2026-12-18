@@ -48,8 +48,9 @@ export function PrizeFacts() {
       <li>
         <i className="ph ph-gift" aria-hidden="true" />
         <span>
-          <strong>Free to enter</strong>, ticket or not. One winner is drawn December 31, and you
-          don&apos;t need to attend.
+          {/* PROTOTYPE, round 2 (owner, 2026-12-17) */}
+          <strong>Every ticket buyer is entered automatically</strong>, and anyone can enter free.
+          The winner is announced at the gala, and you don&apos;t need to attend to win.
         </span>
       </li>
     </ul>

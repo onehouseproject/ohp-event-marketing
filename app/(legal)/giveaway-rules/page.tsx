@@ -2,11 +2,7 @@ import type { Metadata } from "next";
 import s from "../legal.module.css";
 
 // Set to the day the wording last changed. A literal string keeps the page static.
-const LAST_UPDATED = "December 11, 2026";
-
-/** Pending counsel (#18): shown until counsel's official rules replace the draft below. */
-const DRAFT_BANNER =
-  "Draft: placeholder text pending counsel review. These are not yet the official rules.";
+const LAST_UPDATED = "December 18, 2026";
 
 const CONTACT = "canyon@onehouseproject.com";
 
@@ -16,16 +12,14 @@ export const metadata: Metadata = {
 };
 
 // The free kitchen design drawing's draft rules (owner, 2026-12-11), adapted from the December 4
-// giveaway's rules, which now live at /giveaway-rules/stay-and-play. Bracketed notes are facts
-// to confirm before publishing. Counsel's final text replaces them, and the banner comes off
-// when it does.
+// giveaway's rules, which now live at /giveaway-rules/stay-and-play. The draft banner came off on
+// 2026-12-18 (owner), and the winner is announced at midnight (owner, 2026-12-18). Owner,
+// 2026-12-18: ticket buyers are entered automatically as a convenience, no purchase is needed;
+// the prize is awarded by email and claimed within 30 days; OHP issues the 1099-MISC.
 export default function GiveawayRulesPage() {
   return (
     <main className={s.page}>
       <div className={s.column}>
-        <p className={s.banner} role="note">
-          {DRAFT_BANNER}
-        </p>
         <h1>Free Kitchen Design Drawing Official Rules</h1>
         <p className={s.updated}>Last updated {LAST_UPDATED}</p>
 
@@ -43,22 +37,26 @@ export default function GiveawayRulesPage() {
           Submit your email and name at the <a href="/nye#giveaway">free entry form</a>. Entries
           open when the form appears on events.onehouseproject.com/nye and must be received before{" "}
           <strong>12:00 p.m. Central Time on Thursday, December 31, 2026</strong>. Limit one entry
-          per person. Buying a ticket, donating, attending the event, playing with chips or
-          subscribing has no effect on entry or odds. Play chips earn no entries. Ticket holders
-          enter through the same form. Entries in the December 4 Stay &amp; Play giveaway do not
-          carry over.
+          per person. As a convenience, anyone who buys a ticket before entries close is entered
+          automatically; that entry counts as their one entry, and buying more tickets does not add
+          entries. No purchase is necessary to enter or win: a free entry through the form has the
+          same chance as a ticket buyer&apos;s entry. Donating, attending the event, playing with
+          chips or subscribing has no effect on entry or odds. Play chips earn no entries. Entries
+          in the December 4 Stay &amp; Play giveaway do not carry over.
         </p>
 
         <h2>Drawing and claim</h2>
         <p>
-          At <strong>2:00 p.m. Central Time on Thursday, December 31, 2026</strong>, OHP will
-          randomly select one potential winner from all eligible entries. The drawing is held apart
-          from the event. Odds depend on the number of eligible entries received. OHP will notify
-          the potential winner by email that afternoon. They must reply by{" "}
+          After entries close, OHP will randomly select one potential winner from all eligible
+          entries. The selection is held apart from the event. Odds depend on the number of
+          eligible entries received. OHP will announce the winner at the New Year&apos;s Eve
+          Gala at{" "}
+          <strong>midnight Central Time (12:00 a.m., Friday, January 1, 2027)</strong> and notify the potential winner by email that night. They must reply by{" "}
           <strong>5:00 p.m. Central Time on Thursday, January 7, 2027</strong> and return a signed
           eligibility declaration and a Form W-9, by email or e-signature. If they decline, miss
-          the deadline or are ineligible, OHP will randomly select an alternate. You need not
-          attend the event, buy a ticket or donate to win. With the winner&apos;s permission, OHP
+          the deadline or are ineligible, OHP will randomly select an alternate. OHP will
+          award the prize by email, and the winner must claim it within 30 days of the award. You
+          need not attend the event, buy a ticket or donate to win. With the winner&apos;s permission, OHP
           may announce their first name and city.
         </p>
 
@@ -66,12 +64,10 @@ export default function GiveawayRulesPage() {
         <p>
           One kitchen design package donated by Compass Design Studio: a complete kitchen design
           for one residence, with drawings of the new layout and the finishes and fixtures
-          selected. Approximate retail value $6,000 [confirm with Compass]. Design services only:
+          selected. Approximate retail value $6,000. Design services only:
           construction, materials, installation and permits are not included. The residence must
-          be owned by the winner, or the winner must have the owner&apos;s written permission
-          [confirm Compass&apos;s service area]. The design must be scheduled with Compass by [date,
-          confirm]. The prize is not transferable and has no cash substitute. The winner is
-          responsible for any taxes; OHP [or Compass, confirm] issues Form 1099-MISC if required.
+          be owned by the winner, or the winner must have the owner&apos;s written permission. The prize is not transferable and has no cash substitute. The winner is
+          responsible for any taxes; OHP issues Form 1099-MISC if required.
           If Compass cannot provide the prize, OHP will award a noncash prize of equal or greater
           value.
         </p>

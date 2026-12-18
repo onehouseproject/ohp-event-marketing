@@ -1,0 +1,184 @@
+/* PROTOTYPE, round 3 math option 3: one receipt at a time, picked by tabs. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.tab {
+  padding: 10px 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  font: 700 13px/1 var(--font-body);
+  color: var(--color-fg-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--color-fg);
+}
+
+.tabOn,
+.tabOn:hover {
+  background: var(--tone-deep);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  color: var(--tone-core);
+}
+
+/* The receipt: a surface with a zigzag bottom edge (drawn by ::after, so tips aren't clipped) */
+.paper {
+  --zig: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--zig);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  box-shadow: inset 0 3px 0 var(--tone);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--zig) * -1);
+  height: var(--zig);
+  background: var(--color-surface);
+  mask: conic-gradient(from -45deg at bottom, black 90deg, transparent 0) top / calc(var(--zig) * 2) 100% repeat-x;
+}
+
+.head {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.head :global(.overline) {
+  color: var(--color-fg-3);
+}
+
+.headTitle {
+  font: 800 22px/1.1 var(--font-display);
+  color: var(--color-fg);
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-bottom: 1.5px dashed var(--color-line-strong);
+}
+
+.lines li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.lineName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 600 15px/1.2 var(--font-body);
+  color: var(--color-fg);
+}
+
+.lineName > i:first-child {
+  font-size: 17px;
+  color: var(--tone-core);
+}
+
+.info {
+  font-size: 14px;
+  color: var(--color-fg-3);
+}
+
+.leader {
+  flex: 1;
+  min-width: var(--space-4);
+  border-bottom: 2px dotted var(--color-line-strong);
+  transform: translateY(-4px);
+}
+
+.totals {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.totals dt {
+  font: 600 14px/1 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.totals dd {
+  margin: 0;
+  font: 700 16px/1 var(--font-body);
+  color: var(--color-fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.yours dt {
+  font: 800 16px/1 var(--font-display);
+  color: var(--color-fg);
+}
+
+.yours dd {
+  font: 900 34px/1 var(--font-display);
+  color: var(--color-highlight);
+}
+
+.keep dt,
+.keep dd {
+  color: var(--color-success);
+}
+
+.compact .paper {
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+
+.compact .yours dd {
+  font-size: 28px;
+}
+
+@media (max-width: 640px) {
+  .paper {
+    padding: var(--space-4);
+  }
+
+  .tab {
+    font-size: 12px;
+    padding: 10px 4px;
+  }
+}

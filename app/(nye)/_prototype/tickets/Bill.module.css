@@ -1,0 +1,178 @@
+/* PROTOTYPE, round 4 tickets option 3: all four tickets on one long receipt. */
+.paper {
+  --zig: 12px;
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto var(--zig);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  box-shadow: inset 0 3px 0 var(--color-highlight);
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--zig) * -1);
+  height: var(--zig);
+  background: var(--color-surface);
+  mask: conic-gradient(from -45deg at bottom, black 90deg, transparent 0) top / calc(var(--zig) * 2) 100% repeat-x;
+}
+
+.top {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.top :global(.overline) {
+  color: var(--color-fg-3);
+}
+
+.topTitle {
+  font: 800 22px/1.1 var(--font-display);
+  color: var(--color-fg);
+}
+
+.cut {
+  margin: 0;
+  border: 0;
+  border-top: 1.5px dashed var(--color-line-strong);
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.blockHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.nameText {
+  font: 700 18px/1.2 var(--font-friendly);
+  text-transform: lowercase;
+  color: var(--tone-core);
+}
+
+.per {
+  font: 600 12px/1.2 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.lines li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: 600 15px/1.2 var(--font-body);
+}
+
+.lineName {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 600 15px/1.2 var(--font-body);
+  color: var(--color-fg);
+}
+
+.lineName > i:first-child {
+  font-size: 17px;
+  color: var(--tone-core);
+}
+
+.info {
+  font-size: 13px;
+  color: var(--color-fg-3);
+}
+
+.leader {
+  flex: 1;
+  min-width: var(--space-4);
+  border-bottom: 2px dotted var(--color-line-strong);
+  transform: translateY(-4px);
+}
+
+.subtotal {
+  margin: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.subLabel {
+  font: 600 13px/1 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.subtotal s {
+  font: 700 16px/1 var(--font-body);
+  color: var(--color-fg-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.yours {
+  font: 900 28px/1 var(--font-display);
+  color: var(--color-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.yoursLead {
+  color: var(--color-highlight);
+}
+
+@media (max-width: 560px) {
+  .paper {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .lines li,
+  .lineName {
+    font-size: 14px;
+  }
+
+  .action {
+    width: 100%;
+  }
+
+  .action :global(.btn) {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+
+  .action > :global([data-book]) {
+    display: block;
+  }
+}

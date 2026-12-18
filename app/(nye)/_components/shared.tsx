@@ -2,7 +2,9 @@ import Image from "next/image";
 import { type ReactNode, useId } from "react";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
 import glyph from "../_assets/symbol-neon-outline.svg";
-import { LAUNCH_LIMIT_NOTE } from "../event";
+import { LAUNCH_LIMIT_NOTE, VIP_INCLUDES } from "../event";
+import { ImpactLink } from "../_prototype/cues/ImpactLink";
+import { CtaLabel, type CtaOffer } from "../_prototype/cta";
 import { TicketLink, type TicketPlacement } from "./givebutter";
 import u from "./shared.module.css";
 
@@ -34,12 +36,18 @@ export function TopBar() {
 export function BookButton({
   size = "lg",
   block = false,
-  label = "Book Stay & Play for Two",
+  label,
+  offer = "stayAndPlay",
+  labelSize = "long",
   placement,
 }: {
   size?: "md" | "lg";
   block?: boolean;
-  label?: string;
+  /** Overrides the CTA option's label. */
+  label?: ReactNode;
+  /** PROTOTYPE: which offer's label the CTA option gives. */
+  offer?: CtaOffer;
+  labelSize?: "long" | "short";
   placement: TicketPlacement;
 }) {
   return (
@@ -48,7 +56,7 @@ export function BookButton({
         placement={placement}
         className={`btn btn-primary ${size === "lg" ? "btn-lg" : ""} ${block ? "btn-block" : ""}`}
       >
-        <i className="ph ph-ticket" aria-hidden="true" /> {label}
+        <i className="ph ph-ticket" aria-hidden="true" /> {label ?? <CtaLabel offer={offer} size={labelSize} />}
       </TicketLink>
     </span>
   );
@@ -111,7 +119,12 @@ export function ProofRows() {
     <ul className={u.proof}>
       <li>
         <i className="ph ph-heart tone-pink" aria-hidden="true" />
-        All proceeds benefit One House Project, a local Huntsville nonprofit.
+        {/* Final review (2026-12-18): "Proceeds", not "All proceeds" (hotel and venue costs come
+            out first); the route to #impact is part of the sentence, not a separate signpost. */}
+        <span>
+          Proceeds help One House Project, a local nonprofit, build{" "}
+          <ImpactLink>workforce housing in Huntsville</ImpactLink>.
+        </span>
       </li>
     </ul>
   );
@@ -120,4 +133,26 @@ export function ProofRows() {
 /** A figure meant to catch the eye. Lit, it glows in the tone of its surroundings. */
 export function Boost({ children, lit = true }: { children: ReactNode; lit?: boolean }) {
   return <span className={`${u.boost} ${lit ? u.boostLit : ""}`}>{children}</span>;
+}
+
+/** "1 VIP ticket" with a bubble that lists what one VIP ticket includes. */
+export function VipTicketLine({ label = "1 VIP ticket" }: { label?: string }) {
+  return (
+    <InfoLine
+      quiet
+      note={
+        <>
+          <span className={u.includesTitle}>Each VIP ticket includes</span>
+          {VIP_INCLUDES.map((item) => (
+            <span key={item} className={u.includesItem}>
+              <i className="ph ph-check tone-green" aria-hidden="true" />
+              {item}
+            </span>
+          ))}
+        </>
+      }
+    >
+      {label}
+    </InfoLine>
+  );
 }

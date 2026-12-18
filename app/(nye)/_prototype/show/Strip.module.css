@@ -1,0 +1,204 @@
+/* PROTOTYPE, round 6 show option 3: swipe the night */
+.wrap {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hint {
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 13px/1 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.hint i {
+  font-size: 18px;
+}
+
+.arrow {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  color: var(--color-fg);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background var(--dur-base) var(--ease-out);
+}
+
+.arrow:hover:not(:disabled) {
+  background: var(--color-surface-2);
+}
+
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.arrow:focus-visible,
+.track:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.track {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 2px;
+  padding-bottom: var(--space-3);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 18px 2px 2px;
+  display: flex;
+  gap: var(--space-3);
+  position: relative;
+  width: max-content;
+}
+
+/* The time rail along the top of the strip */
+.list::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 2px;
+  background: var(--color-line-strong);
+}
+
+.card {
+  position: relative;
+  scroll-snap-align: start;
+  width: 240px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+/* Each card's dot on the rail */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: var(--space-4);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  box-shadow: 0 0 0 2px var(--color-highlight);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong), var(--shadow-md);
+}
+
+.card:hover .photo img {
+  transform: scale(1.06);
+}
+
+.time {
+  font: 900 22px/1 var(--font-display);
+  color: var(--color-highlight);
+}
+
+.photo,
+.iconPanel {
+  aspect-ratio: 16 / 10;
+}
+
+.iconPanel {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  font-size: 44px;
+  color: var(--color-fg-3);
+}
+
+.title.title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.line {
+  margin: 0;
+  font: 500 14px/1.45 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.badges {
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
+/* Midnight */
+.peak {
+  background: var(--tone-deep);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+
+.peak:hover,
+.peak:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--tone), var(--shadow-md);
+}
+
+.peak::before {
+  background: var(--tone);
+  box-shadow: 0 0 0 2px var(--tone);
+}
+
+.peak .time {
+  color: var(--tone-core);
+}
+
+@media (max-width: 640px) {
+  .card {
+    width: 78vw;
+    max-width: 280px;
+  }
+
+  .controls .arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .arrow {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}

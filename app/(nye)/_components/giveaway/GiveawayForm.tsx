@@ -181,8 +181,10 @@ export function Entered({
         <h3 className="h3">you&apos;re in</h3>
       </div>
       <p className={g.enteredText}>
-        Good luck, {name}. We draw the winner {GIVEAWAY.drawDate} at 2 p.m. CT and email them that
-        afternoon. You don&apos;t need to be at the party to win.
+        {/* Final review (2026-12-18, owner): entries close Dec 31 at noon, the winner is announced
+            at midnight. The official rules still give the 2 p.m. draw and email notice. */}
+        Good luck, {name}. We announce the winner at midnight on New Year&apos;s Eve. You don&apos;t
+        need to be at the party to win.
       </p>
       <div className={g.wait}>
         <p>
@@ -190,7 +192,7 @@ export function Entered({
           VIP tickets and a room upstairs.
         </p>
         <span className={g.waitBook} onClickCapture={onBeforeBook}>
-          <BookButton block size="md" label="Book for two" placement="giveaway" />
+          <BookButton block size="md" labelSize="short" placement="giveaway" />
         </span>
       </div>
     </div>

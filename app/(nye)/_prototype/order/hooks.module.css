@@ -1,0 +1,586 @@
+/* PROTOTYPE, round 5: four looks for the ad hook tiles (`?hooks=1..4`). The grid is
+   order.module.css's `.hookList`; these style the tiles inside it. */
+
+.cell {
+  display: flex;
+  min-width: 0;
+}
+
+.tile {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line), inset 0 3px 0 var(--tone);
+  color: var(--color-fg);
+  text-decoration: none;
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+
+.link:hover,
+.link:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px var(--tone), inset 0 3px 0 var(--tone), var(--shadow-md);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+/* The arrow in the corner says the tile goes somewhere */
+.cue {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-size: 18px;
+  color: var(--color-fg-3);
+  transition: transform var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.link:hover .cue,
+.link:focus-visible .cue {
+  transform: translateY(3px);
+  color: var(--tone-core);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: var(--space-5);
+  font: 700 12px/1.2 var(--font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tone-core);
+}
+
+.kicker i {
+  font-size: 18px;
+}
+
+.figure {
+  font: 900 40px/1 var(--font-display);
+  color: var(--color-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.line,
+.midnightLine {
+  font: 600 15px/1.4 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.fine {
+  margin-top: auto;
+  font: 400 12px/1.4 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.fine a {
+  color: var(--color-fg-2);
+  text-underline-offset: 3px;
+}
+
+/* The strip's two lit signs: the $3 room and MIDNIGHT */
+.lit {
+  font-weight: 900;
+  color: var(--tone-core);
+  text-shadow: var(--tone-glow-text);
+}
+
+.room {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.roomFull {
+  font: 700 15px/1 var(--font-display);
+  color: var(--color-fg-3);
+  text-decoration-thickness: 2px;
+}
+
+.room .lit {
+  font: 900 26px/1 var(--font-display);
+}
+
+/* For two and Solo, each with its full price struck */
+.prices {
+  display: grid;
+  gap: 6px;
+}
+
+.priceRow {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.priceName {
+  font: 700 14px/1.2 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.priceFull {
+  font: 800 16px/1 var(--font-display);
+  color: var(--color-fg-3);
+  text-decoration-thickness: 2px;
+}
+
+.priceNow {
+  font: 900 30px/1 var(--font-display);
+  color: var(--color-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.plus {
+  flex: none;
+  font-size: 18px;
+  color: var(--color-fg-3);
+  transition: transform var(--dur-slow, 320ms) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.link:hover .plus,
+.link:focus-visible .plus {
+  transform: rotate(90deg);
+  color: var(--tone-core);
+}
+
+/* 1. Icon badges */
+.badgeRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 84px;
+}
+
+.badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  text-align: center;
+}
+
+.badgeDisc {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tone-deep);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.badgeDisc i {
+  font-size: 26px;
+  color: var(--tone-core);
+}
+
+.badgeLabel {
+  font: 700 12px/1.2 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.link:hover .badgeDisc,
+.link:focus-visible .badgeDisc {
+  transform: scale(1.08);
+  box-shadow: inset 0 0 0 1.5px var(--tone), 0 0 0 4px var(--tone-deep);
+}
+
+.link:hover .badge:last-child .badgeDisc,
+.link:focus-visible .badge:last-child .badgeDisc {
+  transition-delay: 60ms;
+}
+
+.badges .figure {
+  margin-left: var(--space-2);
+}
+
+/* 2. Column sum */
+.sumBody {
+  display: grid;
+  gap: 8px;
+}
+
+.sumLine,
+.sumTotal {
+  display: grid;
+  grid-template-columns: 20px auto 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.sumTotal {
+  grid-template-columns: 20px 1fr;
+  align-items: start;
+}
+
+.sumOp {
+  font: 900 22px/1 var(--font-display);
+  color: var(--color-fg-3);
+  text-align: center;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.sumIcon {
+  font-size: 22px;
+  color: var(--tone-core);
+}
+
+.sumText {
+  font: 700 16px/1.2 var(--font-body);
+  color: var(--color-fg);
+}
+
+.sumSplit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.sumRule {
+  height: 2px;
+  margin: 2px 0;
+  background: var(--color-line-strong);
+  border-radius: 1px;
+  transform-origin: left;
+  transition: background var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+}
+
+.link:hover .sumOp,
+.link:focus-visible .sumOp {
+  color: var(--tone-core);
+}
+
+.link:hover .sumRule,
+.link:focus-visible .sumRule {
+  background: var(--tone);
+}
+
+.link:hover .sumLine,
+.link:focus-visible .sumLine {
+  transform: translateX(4px);
+}
+
+.link:hover .sumLine + .sumLine,
+.link:focus-visible .sumLine + .sumLine {
+  transition-delay: 50ms;
+}
+
+/* 3. Ticket stubs: the main part, a perforation, the price stub. Three across, the stub tears
+   off the bottom; stacked on a narrow screen, it tears off the side. */
+.ticket {
+  gap: 0;
+  padding: 0;
+}
+
+.ticketMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+}
+
+.ticketIcons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font: 700 15px/1.3 var(--font-body);
+  color: var(--color-fg);
+}
+
+.ticketIcons i {
+  font-size: 20px;
+  color: var(--tone-core);
+}
+
+.ticketPlus {
+  margin: 0 2px;
+  font: 900 18px/1 var(--font-display);
+  color: var(--color-fg-3);
+}
+
+.stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-5);
+  border-top: 2px dashed var(--color-line-strong);
+  background: var(--tone-deep);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* The notches where the stub tears off */
+.stub::before,
+.stub::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.stub::before {
+  left: -10px;
+}
+
+.stub::after {
+  right: -10px;
+}
+
+.stubPrices {
+  width: 100%;
+}
+
+.stub .figure {
+  font-size: 34px;
+}
+
+.ticket.link:hover,
+.ticket.link:focus-visible {
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+
+.ticket.link:hover .stub,
+.ticket.link:focus-visible .stub {
+  transform: translateY(4px) rotate(0.8deg);
+}
+
+@media (max-width: 900px) {
+  .ticket {
+    flex-direction: row;
+  }
+
+  .stub {
+    flex: none;
+    width: 40%;
+    max-width: 170px;
+    padding: var(--space-4) var(--space-3);
+    border-top: 0;
+    border-left: 2px dashed var(--color-line-strong);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+
+  .stub::before,
+  .stub::after {
+    left: -11px;
+    right: auto;
+  }
+
+  .stub::before {
+    top: -10px;
+  }
+
+  .stub::after {
+    top: auto;
+    bottom: -10px;
+  }
+
+  .stubPrices .priceRow {
+    grid-template-columns: auto auto;
+    justify-content: end;
+  }
+
+  .stubPrices .priceName {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .stubPrices .priceNow {
+    font-size: 24px;
+  }
+
+  .stub .figure {
+    font-size: 28px;
+  }
+
+  .ticket.link:hover .stub,
+  .ticket.link:focus-visible .stub {
+    transform: translateX(5px) rotate(1.2deg);
+  }
+}
+
+/* 4. Photo tiles */
+.photo {
+  overflow: hidden;
+  min-height: 300px;
+  padding: 0;
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.backdropImg {
+  object-fit: cover;
+  transition: transform var(--dur-slow, 320ms) var(--ease-out);
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, var(--color-bg) 62%);
+  opacity: 0.92;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.link:hover .backdropImg,
+.link:focus-visible .backdropImg {
+  transform: scale(1.06);
+}
+
+.link:hover .backdrop::after,
+.link:focus-visible .backdrop::after {
+  opacity: 1;
+}
+
+.photoBody {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  padding-top: 96px;
+}
+
+.photo .cue {
+  color: var(--color-fg);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 1px var(--tone);
+  font: 700 13px/1.2 var(--font-body);
+  color: var(--color-fg);
+}
+
+.chip > i {
+  font-size: 16px;
+  color: var(--tone-core);
+}
+
+.chip .room .lit {
+  font-size: 18px;
+}
+
+.chip .roomFull {
+  font-size: 13px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .tile {
+    padding: var(--space-4);
+  }
+
+  .ticket,
+  .photo {
+    padding: 0;
+  }
+
+  .ticketMain,
+  .photoBody {
+    padding: var(--space-4);
+  }
+
+  .photoBody {
+    padding-top: 120px;
+  }
+
+  .figure {
+    font-size: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile,
+  .cue,
+  .plus,
+  .badgeDisc,
+  .sumLine,
+  .sumRule,
+  .stub,
+  .backdropImg {
+    transition: none;
+  }
+
+  .link:hover,
+  .link:focus-visible,
+  .ticket.link:hover,
+  .ticket.link:focus-visible,
+  .link:hover .cue,
+  .link:focus-visible .cue,
+  .link:hover .plus,
+  .link:focus-visible .plus,
+  .link:hover .badgeDisc,
+  .link:focus-visible .badgeDisc,
+  .link:hover .sumLine,
+  .link:focus-visible .sumLine,
+  .ticket.link:hover .stub,
+  .ticket.link:focus-visible .stub,
+  .link:hover .backdropImg,
+  .link:focus-visible .backdropImg {
+    transform: none;
+  }
+}
+
+/* Final review: the hotel tile's price is its figure, like the kitchen tile's $6,000 */
+.hotelFigure {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.hotelFigure .roomFull {
+  font-size: 22px;
+}
+
+.hotelFigure .lit {
+  font-size: 40px;
+}

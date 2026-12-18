@@ -9,7 +9,8 @@ import redCarpet from "../_assets/imagery/red-carpet.jpg";
 import room from "../_assets/imagery/room.jpg";
 import toast from "../_assets/imagery/toast.jpg";
 import { VENUE } from "../event";
-import { LazyMap } from "./LazyMap";
+import { Location } from "../_prototype/location";
+import { getVariants } from "../_prototype/server";
 import s from "./Venue.module.css";
 import v from "./Vsl.module.css";
 import u from "./shared.module.css";
@@ -138,65 +139,21 @@ export function VenueBanner() {
   );
 }
 
-const FACTS = [
-  ["map-pin", "Off Memorial Parkway, by Redstone Arsenal's main gate."],
-  ["path", "Five miles from downtown Huntsville and the Von Braun Center."],
-  ["clock", "For Stay & Play guests: check-in from 3 PM, checkout by 11 AM."],
-  ["fork-knife", "Garden Grille & Bar on site, where breakfast is served."],
-] as const;
-
-/** The venue as its own section: pictures, the address, a few facts and a map. */
+/**
+ * The venue as its own section, titled "Location". PROTOTYPE, round 8 (owner, 2026-12-17): the
+ * title is "Location" and the lead under it is gone; the old section's pictures, address, links,
+ * facts and map now come in one of five compact layouts (`?location=`, _prototype/location/),
+ * each far shorter. `id="venue"` stays: the schedule's check-in pin links here.
+ */
 export function VenueSection() {
+  const { location } = getVariants();
   return (
     <section className={s.section} id="venue">
-      <div className={s.inner}>
+      <div className={`${s.inner} ${s.innerCompact}`}>
         <div className={s.heading}>
-          <p className="eyebrow">The venue</p>
-          <h2 className={`display-m ${u.h2}`}>Where it all happens</h2>
-          <p className={`lead ${u.lead}`}>
-            The party is in the hotel&apos;s event space. Stay &amp; Play rooms are an elevator
-            ride away.
-          </p>
+          <h2 className={`display-m ${u.h2}`}>Location</h2>
         </div>
-        <div className={s.mosaic}>
-          <div className={s.mosaicLead}>
-            <VenuePhoto which="lobby" sizes="(max-width: 900px) 100vw, 760px" />
-          </div>
-          <VenuePhoto which="eventRoom" sizes="(max-width: 900px) 50vw, 380px" />
-          <VenuePhoto which="bar" sizes="(max-width: 900px) 50vw, 380px" />
-        </div>
-        <div className={s.details}>
-          <div className={s.detailsText}>
-            <div className={s.address}>
-              <p className={s.name}>{VENUE.name}</p>
-              <p className={s.street}>
-                {VENUE.street}, {VENUE.city}
-              </p>
-              <div className={s.links}>
-                <a
-                  href={VENUE.directionsUrl}
-                  target="_blank"
-                  rel="noopener"
-                  className="btn btn-secondary"
-                >
-                  <i className="ph ph-navigation-arrow" aria-hidden="true" /> Get directions
-                </a>
-                <a href={VENUE.hotelUrl} target="_blank" rel="noopener" className={u.textLink}>
-                  See the hotel on hilton.com
-                </a>
-              </div>
-            </div>
-            <ul className={`${s.facts} tone-blue`}>
-              {FACTS.map(([icon, text]) => (
-                <li key={icon}>
-                  <i className={`ph ph-${icon}`} aria-hidden="true" />
-                  <span>{text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <LazyMap className={s.map} src={VENUE.mapEmbedUrl} title={`Map showing ${VENUE.name}`} />
-        </div>
+        <Location option={location} photos={[PHOTOS.lobby, PHOTOS.eventRoom, PHOTOS.bar]} />
       </div>
     </section>
   );
