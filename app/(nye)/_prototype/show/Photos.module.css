@@ -1,0 +1,141 @@
+/* PROTOTYPE, round 6 show option 4: photo cards */
+.grid {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong), var(--shadow-md);
+}
+
+.card:hover .photo img,
+.card:focus-within .photo img {
+  transform: scale(1.06);
+}
+
+.media {
+  position: relative;
+}
+
+.photo.photo {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+
+/* The time set on the photo */
+.timeOn {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--space-3);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  font: 800 14px/1 var(--font-display);
+  color: var(--color-highlight);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.title.title {
+  margin: 0;
+  font-size: 19px;
+}
+
+.line {
+  margin: 0;
+  font: 500 14px/1.45 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.time {
+  font: 800 14px/1 var(--font-display);
+  color: var(--color-highlight);
+}
+
+/* A stop without a photo: an icon beside its text */
+.slim {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.iconBox {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  margin: var(--space-4) 0 0 var(--space-4);
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  background: var(--color-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  font-size: 26px;
+  color: var(--color-fg-2);
+}
+
+.wide:empty {
+  display: none;
+}
+
+/* Midnight spans the grid */
+.peak {
+  grid-column: 1 / -1;
+  background: var(--tone-deep);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+
+.peak:hover,
+.peak:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--tone), var(--shadow-md);
+}
+
+.peak .photo.photo {
+  aspect-ratio: 21 / 9;
+}
+
+.peak .timeOn {
+  color: var(--tone-core);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .peak .photo.photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}

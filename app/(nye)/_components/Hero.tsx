@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
-import { PRICES, VSL } from "../event";
+import { VSL } from "../event";
+import { HeroOffer } from "../_prototype/hero/HeroOffer";
+import { ExtrasSlot } from "../_prototype/extras/ExtrasSlot";
+import { TimerSlot } from "../_prototype/timer/TimerSlot";
 import { LazyVsl } from "./LazyVsl";
-import { BookButton, LimitedOffer, ProofRows, TopBar } from "./shared";
+import { ProofRows, TopBar } from "./shared";
 import { HeroStill } from "./Venue";
 import s from "./Hero.module.css";
-import u from "./shared.module.css";
 
 /** The hero's picture while the video is off. It is also why the DJ stop has no photo. */
 export const HERO_STILL = "danceFloor";
@@ -14,10 +16,13 @@ export const HERO_STILL = "danceFloor";
  * the sales video when `VSL.show` is true, and otherwise the dance floor in the same frame
  * (owner, 2026-12-11). No prize rides the stage: `offerNote`, after the ticket options, carries
  * the free drawing's quiet line.
+ *
+ * PROTOTYPE, round 3: `layout="split"` (order option 5) sets the offer beside the stage on a
+ * wide screen, so the picker and the button are in the first screen.
  */
-export function Hero({ offerNote }: { offerNote?: ReactNode } = {}) {
+export function Hero({ offerNote, layout = "stack" }: { offerNote?: ReactNode; layout?: "stack" | "split" } = {}) {
   return (
-    <section className={s.hero}>
+    <section className={`${s.hero} ${layout === "split" ? s.split : ""}`}>
       <div className={s.heroInner}>
         <TopBar />
         <div className={s.heroStack}>
@@ -25,16 +30,12 @@ export function Hero({ offerNote }: { offerNote?: ReactNode } = {}) {
           <h1 className={`display-l ${s.headline}`}>{"Your New Year's Eve plans, handled."}</h1>
           <div className={s.stage}>{VSL.show ? <LazyVsl /> : <HeroStill which={HERO_STILL} />}</div>
           <div className={s.offer}>
-            <p className={s.priceRow}>
-              <span className={`display-s ${s.price}`}>{PRICES.stayAndPlay}</span>
-              <span className="eyebrow">for two</span>
-              <LimitedOffer bubble="end" />
-            </p>
-            <BookButton block placement="hero" />
+            {/* PROTOTYPE, round 6: four riffs on the Stay & Play picker, each with its own path to
+                every ticket in place of the "Just the party?" link (owner, 2026-12-17) */}
+            <HeroOffer />
+            <TimerSlot where="hero" />
             <ProofRows />
-            <a href="#tickets" className={u.textLink}>
-              Just the party? Single tickets from {PRICES.generalAdmission}
-            </a>
+            <ExtrasSlot where="hero" />
             {offerNote}
           </div>
         </div>

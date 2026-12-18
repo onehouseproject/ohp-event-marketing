@@ -1,45 +1,20 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import ohpLogo from "../_assets/ohp-logo-white.svg";
-import { LAUNCH_LINE, PRICES } from "../event";
-import { TicketLink } from "./givebutter";
-import { Boost, BookButton } from "./shared";
+import { ExtrasSlot } from "../_prototype/extras/ExtrasSlot";
+import { getVariants } from "../_prototype/server";
+import { ImpactLink } from "../_prototype/cues/ImpactLink";
+import { TicketOptions } from "../_prototype/tickets";
 import s from "./TicketTable.module.css";
 import u from "./shared.module.css";
 
 // Every button opens the same Givebutter ticket list: Givebutter cannot open checkout with
 // one ticket already chosen. Keep the ticket names here identical to the names in Givebutter
 // so a visitor finds the one they clicked.
-
-const YES = <i className="ph ph-check-circle tone-green" aria-label="Included" />;
-const NO = <i className="ph ph-minus" aria-label="Not included" />;
-
-/** A large figure with a small caption under it. Lit, it glows in its column's tone. */
-function Figure({ value, note, lit = false }: { value: string; note?: string; lit?: boolean }) {
-  return (
-    <span className={s.figure}>
-      <Boost lit={lit}>{value}</Boost>
-      {note ? <small>{note}</small> : null}
-    </span>
-  );
-}
-
-// One row per thing a ticket can include. Columns: Stay & Play for Two, VIP, general admission.
-// No row ties a ticket to a prize, and no row counts chips: the kitchen design drawing is free
-// and apart from tickets, and the starting-chips row is out for now (owner, 2026-12-11).
-const ROWS: [string, ReactNode, ReactNode, ReactNode][] = [
-  ["DJ and dance floor, red carpet, photo booth, game tables and the countdown", YES, YES, YES],
-  ["A midnight toast", YES, YES, YES],
-  [
-    "Drink tickets",
-    <Figure key="s" value="4" note="2 each" lit />,
-    <Figure key="v" value="2" />,
-    <Figure key="g" value="0" note="Pay as you go" />,
-  ],
-  ["Food", "Unlimited", "Unlimited", "Pay as you go"],
-  ["Reserved VIP seating", YES, YES, NO],
-  ["A hotel room upstairs, with breakfast for two", YES, NO, NO],
-];
+//
+// PROTOTYPE (2026-12-17, round 4): the `tickets` option picks one of five shapes, all four
+// tickets visible in each, in _prototype/tickets/; fold the winner back in here. The Hotel Room
+// add-on card is gone (owner). The countdown banner, not this section,
+// says when prices change. No shape ties a ticket to a prize or counts chips (owner, 2026-12-11).
 
 /** Who is selling, in the place where a visitor decides. */
 function Organizer() {
@@ -47,9 +22,11 @@ function Organizer() {
     <div className={s.organizer}>
       <Image src={ohpLogo} alt="One House Project" className={s.organizerLogo} />
       <div className={s.organizerText}>
+        {/* Final review (2026-12-18, owner): the route to #impact lives in this sentence, saying
+            what the ticket supports, instead of a separate "Why it matters" signpost. */}
         <p>
-          <strong>Presented by One House Project, Inc.</strong>, a 501(c)(3) public charity serving
-          Huntsville and North Alabama.
+          <strong>Presented by One House Project, Inc.</strong>, a 501(c)(3) public charity{" "}
+          <ImpactLink>building workforce housing in Huntsville</ImpactLink>.
         </p>
         <p>Secure checkout by Givebutter. Your tickets arrive by email.</p>
       </div>
@@ -57,68 +34,16 @@ function Organizer() {
   );
 }
 
-/** "Choose your tickets": one comparison table, the room as an add-on, then the organizer. */
+/** "Choose your tickets": the four tickets, then the organizer. */
 export function TicketTable() {
+  const { tickets } = getVariants();
   return (
     <section className={s.section} id="tickets">
       <div className={s.inner}>
         <h2 className={`display-m ${u.h2}`}>Choose your tickets</h2>
-        <div className={s.table}>
-          <div className={`${s.row} ${s.head}`}>
-            <span className={s.rowLabel} />
-            <div className={`${s.col} ${s.lead} tone-gold`}>
-              <span className={s.colName}>stay &amp; play</span>
-              <span className={s.colPrice}>{PRICES.stayAndPlay}</span>
-              <span className="overline">for two</span>
-            </div>
-            <div className={`${s.col} tone-pink`}>
-              <span className={s.colName}>vip</span>
-              <span className={s.colPrice}>{PRICES.vip}</span>
-              <span className="overline">per person</span>
-            </div>
-            <div className={`${s.col} tone-blue`}>
-              <span className={s.colName}>general</span>
-              <span className={s.colPrice}>{PRICES.generalAdmission}</span>
-              <span className="overline">per person</span>
-            </div>
-          </div>
-          {ROWS.map(([label, stayAndPlay, vip, general]) => (
-            <div key={label} className={s.row}>
-              <span className={s.rowLabel}>{label}</span>
-              <span className={`${s.cell} ${s.lead} tone-gold`}>{stayAndPlay}</span>
-              <span className={`${s.cell} tone-pink`}>{vip}</span>
-              <span className={`${s.cell} tone-blue`}>{general}</span>
-            </div>
-          ))}
-          <div className={`${s.row} ${s.foot}`}>
-            <span className={s.rowLabel}>
-              Two VIP tickets alone are $398. <strong>The room adds $1.</strong> {LAUNCH_LINE}
-            </span>
-            <span className={`${s.cell} ${s.lead} tone-gold`}>
-              <BookButton size="md" label="Book" placement="table-package" />
-            </span>
-            <span className={s.cell}>
-              <TicketLink className="btn btn-secondary btn-sm" placement="table-vip">
-                Get VIP
-              </TicketLink>
-            </span>
-            <span className={s.cell}>
-              <TicketLink className="btn btn-secondary btn-sm" placement="table-ga">
-                Get GA
-              </TicketLink>
-            </span>
-          </div>
-        </div>
-        <div className={`${s.addon} tone-gold`}>
-          <i className="ph ph-bed" aria-hidden="true" />
-          <p>
-            <strong>Have tickets and want to stay?</strong> Add a Hotel Room for{" "}
-            {PRICES.hotelRoom}: one room upstairs, room tax and breakfast for two included.
-          </p>
-          <TicketLink className="btn btn-secondary btn-sm" placement="table-room">
-            Add a Hotel Room
-          </TicketLink>
-        </div>
+        <TicketOptions option={tickets} />
+        {/* PROTOTYPE: a drawing note under the tickets, if the extras option uses one */}
+        <ExtrasSlot where="tickets" />
         <Organizer />
       </div>
     </section>

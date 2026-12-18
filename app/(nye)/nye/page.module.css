@@ -17,3 +17,8 @@
     padding: var(--space-5);
   }
 }
+
+/* PROTOTYPE: each section sits in a wrapper so the `order` option can rearrange them. */
+.slot {
+  display: contents;
+}

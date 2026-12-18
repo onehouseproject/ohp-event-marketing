@@ -1,0 +1,671 @@
+/* PROTOTYPE, round 10: Who it's for as each person's journey (Journey.tsx). Five `?journey=`
+   designs. The column sits in tone-green; nothing here is lit (the gold Build row is). */
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* ---------- Pills (round 8's, kept) ---------- */
+
+.pills {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* The "overline" class gives the type, matching the checklist's "Where we are" */
+.legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  color: var(--color-fg-3);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1.5px var(--color-border-input);
+  font: 600 14px/1 var(--font-body);
+  color: var(--color-fg-2);
+  cursor: pointer;
+  transition: all var(--dur-base) var(--ease-out);
+}
+
+.pill i {
+  font-size: 18px;
+}
+
+.pill:hover {
+  color: var(--color-fg);
+  box-shadow: inset 0 0 0 1.5px var(--color-fg);
+}
+
+.pill:focus-within {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.pillOn,
+.pillOn:hover {
+  background: var(--tone-deep);
+  color: var(--tone-core);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+
+/* ---------- The card (round 10 pick): the same shell as the checklist's card ---------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  container-type: inline-size;
+}
+
+.card .legend {
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- The panel ---------- */
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  min-width: 0;
+}
+
+.whoFor {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-fg-2);
+}
+
+.whoFor i {
+  font-size: 18px;
+  color: var(--tone-core);
+}
+
+.roomJob {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font: 900 clamp(24px, 2.5vw, 32px) / 1.1 var(--font-display);
+  color: var(--color-fg);
+}
+
+.roomJobPart {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.roomJobPart i {
+  color: var(--tone-core);
+}
+
+.roomJobPlus {
+  color: var(--tone);
+}
+
+.modelLine {
+  margin: calc(var(--space-2) * -1) 0 0;
+  font: 500 14px/1.5 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.plan {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.plan li {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  font: 500 14px/1.45 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.plan i {
+  font-size: 18px;
+  color: var(--tone-core);
+}
+
+.stepCount {
+  display: block;
+  font: 800 11px/1.2 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tone-core);
+}
+
+/* ---------- 1. Path ---------- */
+
+.path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pathStep {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+/* The line between the nodes */
+.pathStep::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: color-mix(in oklab, var(--tone) 35%, transparent);
+}
+
+.pathStep:last-child {
+  padding-bottom: 0;
+}
+
+.pathStep:last-child::before {
+  display: none;
+}
+
+.pathNode {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tone-deep);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  color: var(--tone-core);
+  font-size: 16px;
+}
+
+.pathText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 5px;
+  font: 500 14px/1.45 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.pathText strong {
+  font-weight: 700;
+  color: var(--color-fg);
+}
+
+.pathCompact .pathStep {
+  padding-bottom: var(--space-2);
+}
+
+.pathCompact .pathText {
+  font-size: 13px;
+}
+
+/* ---------- 2. Stepper ---------- */
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stepCard {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  min-height: 112px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+}
+
+.stepIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tone-deep);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  color: var(--tone-core);
+  font-size: 26px;
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 500 15px/1.45 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.stepText strong {
+  font: 800 18px/1.2 var(--font-display);
+  color: var(--color-fg);
+}
+
+.stepNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.stepBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--color-border-input);
+  font: 700 13px/1 var(--font-body);
+  color: var(--color-fg);
+  cursor: pointer;
+}
+
+.stepBtn:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  color: var(--tone-core);
+}
+
+.stepBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.stepBtn:focus-visible,
+.dot:focus-visible,
+.railBtn:focus-visible,
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-line-strong);
+  cursor: pointer;
+  transition: all var(--dur-base) var(--ease-out);
+}
+
+.dotDone {
+  background: color-mix(in oklab, var(--tone) 55%, transparent);
+}
+
+.dotOn {
+  width: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--tone);
+}
+
+/* ---------- 3. Rail ---------- */
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.railRow {
+  list-style: none;
+  margin: 0;
+  padding: 4px 2px;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(36px, 1fr));
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.railRow::-webkit-scrollbar {
+  display: none;
+}
+
+.railStop {
+  position: relative;
+  scroll-snap-align: start;
+}
+
+/* The rail between the icons, filled up to the step being read */
+.railStop::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-line-strong);
+}
+
+.railStop:last-child::before {
+  display: none;
+}
+
+.railDone::before {
+  background: var(--tone);
+}
+
+.railStop:has(.railOn)::before {
+  background: var(--color-line-strong);
+}
+
+.railBtn {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-fg-3);
+  cursor: pointer;
+}
+
+.railIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-strong);
+  font-size: 17px;
+  transition: all var(--dur-base) var(--ease-out);
+}
+
+.railDone .railIcon {
+  background: var(--tone-deep);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+  color: var(--tone-core);
+}
+
+.railBtn:hover .railIcon {
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+
+.railOn .railIcon {
+  background: var(--tone);
+  color: var(--color-bg);
+  transform: scale(1.1);
+}
+
+/* The rail is icons only; the note under it names the step (the label stays for readers) */
+.railLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.railNote {
+  margin: 0;
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 500 15px/1.45 var(--font-body);
+  color: var(--color-fg);
+}
+
+/* ---------- 4. Three phases ---------- */
+
+.phases {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+.phase {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.phaseHead {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font: 500 13px/1.3 var(--font-body);
+  color: var(--color-fg-3);
+}
+
+.phaseHead i {
+  align-self: center;
+  font-size: 18px;
+  color: var(--tone-core);
+}
+
+.phaseHead strong {
+  font: 800 13px/1 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tone-core);
+}
+
+.phaseSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.phaseSteps li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  font: 500 13px/1.45 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.phaseSteps i {
+  flex: none;
+  margin-top: 1px;
+  font-size: 16px;
+  color: var(--tone-core);
+}
+
+.phaseSteps strong {
+  color: var(--color-fg);
+}
+
+/* Three columns when the column is wide enough to hold them */
+@container (min-width: 640px) {
+  .phases {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 5. Model + story ---------- */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-raised);
+}
+
+.tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font: 700 13px/1 var(--font-body);
+  color: var(--color-fg-2);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-fg);
+}
+
+.tabOn,
+.tabOn:hover {
+  background: var(--tone-deep);
+  color: var(--tone-core);
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+
+.model {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.model li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: center;
+  font: 500 14px/1.45 var(--font-body);
+  color: var(--color-fg-2);
+}
+
+.model i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--tone-deep);
+  color: var(--tone-core);
+  font-size: 16px;
+}
+
+[role="tabpanel"] > .whoFor {
+  margin-bottom: var(--space-3);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 640px) {
+  .panel,
+  .card {
+    padding: var(--space-4);
+  }
+
+  .stepCard {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .stepIcon {
+    width: 44px;
+    height: 44px;
+    font-size: 21px;
+  }
+
+  .stepBtn {
+    padding: 8px 10px;
+  }
+
+  .dots {
+    gap: 4px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .dotOn {
+    width: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .dot,
+  .railIcon {
+    transition: none;
+  }
+
+  .railOn .railIcon {
+    transform: none;
+  }
+}

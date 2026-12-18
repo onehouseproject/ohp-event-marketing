@@ -12,19 +12,177 @@ export const EVENT_NAME = "New Year's Eve Gala";
  */
 export const PRICES = {
   stayAndPlay: "$399",
-  vip: "$199",
+  vip: "$198",
   generalAdmission: "$149",
   hotelRoom: "$250",
 } as const;
+
+/**
+ * Launch pricing (owner, 2026-12-17; docs/research/2026-12-17-nye-solo-stay-pricing.md wins
+ * where this disagrees). Every price on the page is a launch price until `LAUNCH.endsAt`; the
+ * final-week prices are really charged after it. Say "from Dec 25" for them, never "regular"
+ * or "was": these tickets have sold at the launch prices for weeks.
+ *
+ * Round 2 (owner, later on 2026-12-17): VIP alone is $198 at launch, not $199. The page shows
+ * "full price against current price": each offer's `full` struck through beside its launch
+ * price, and the countdown bar, not repeated text, says when full prices start. For the
+ * bundles `full` is the parts at their own prices from Dec 25 (VIP $296, Hotel Room $250). $399 and the $3 room are in
+ * the Meta ads and stay fixed through the launch. The $3 room exists only inside a bundle.
+ */
+export const LAUNCH = {
+  /** Open item: the owner said "by Dec 24"; the live page and emails said through Dec 25. */
+  endsAt: "2026-12-24T23:59:59-06:00",
+  lastDay: "December 24",
+  lastDayShort: "Dec 24",
+  finalFrom: "Dec 25",
+  /** Open item: whether the 50-package limit stays. */
+  packageLimit: 50,
+  /** Open item: the suggested solo cap. */
+  soloCap: 15,
+} as const;
+
+export type OfferKey = "stayAndPlay" | "solo" | "vip" | "ga";
+
+/** One priced part of a bundle. `listPrice` is the same thing bought on its own. */
+export type OfferPart = {
+  kind: "vip" | "room";
+  label: string;
+  price: number;
+  listPrice?: number;
+  /** Said beside the price when it needs explaining (the solo VIP at its Dec 25 price). */
+  priceNote?: string;
+};
+
+export type Offer = {
+  key: OfferKey;
+  name: string;
+  shortName: string;
+  /** Who the price is for: "for two", "for one", "per person". */
+  per: string;
+  launch: number;
+  /** The price from `LAUNCH.finalFrom`, or null if the ticket isn't sold then. */
+  final: number | null;
+  /** For a bundle: the parts that add up to `launch`. */
+  parts?: OfferPart[];
+  /** For a bundle: the same parts bought separately from Dec 25. */
+  separately?: number;
+  /** The full price the page strikes through: the parts at their Dec 25 prices, or the ticket's. */
+  full: number;
+};
+
+export const OFFERS: Record<OfferKey, Offer> = {
+  stayAndPlay: {
+    key: "stayAndPlay",
+    name: "Stay & Play for Two",
+    shortName: "Stay & Play",
+    per: "for two",
+    launch: 399,
+    final: 549,
+    parts: [
+      { kind: "vip", label: "VIP ticket", price: 198, listPrice: 296 },
+      { kind: "vip", label: "VIP ticket", price: 198, listPrice: 296 },
+      { kind: "room", label: "Hotel room", price: 3, listPrice: 250 },
+    ],
+    separately: 842,
+    full: 842,
+  },
+  solo: {
+    key: "solo",
+    name: "Stay & Play Solo",
+    shortName: "Solo",
+    per: "for one",
+    launch: 299,
+    /** Open item: Solo stays on sale after Dec 25 (owner, 2026-12-17); its package price then is not set. */
+    final: null,
+    parts: [
+      { kind: "vip", label: "VIP ticket", price: 296 },
+      { kind: "room", label: "Hotel room", price: 3, listPrice: 250 },
+    ],
+    separately: 546,
+    full: 546,
+  },
+  vip: {
+    key: "vip",
+    name: "VIP",
+    shortName: "VIP",
+    per: "per person",
+    launch: 198,
+    final: 296,
+    full: 296,
+  },
+  ga: {
+    key: "ga",
+    name: "General admission",
+    shortName: "General",
+    per: "per person",
+    launch: 149,
+    final: 199,
+    full: 199,
+  },
+};
+
+/** The Hotel Room on its own, for guests with any ticket. Its price doesn't change. */
+export const HOTEL_ROOM = { price: 250 } as const;
+
+/** "$399" from 399. */
+export const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+
+/** One thing a ticket includes, with its Phosphor icon. */
+export type Inclusion = { icon: string; text: string };
+
+/** What each part includes (owner, 2026-11-15 and 2026-12-17). */
+export const INCLUDES: Record<"vip" | "ga" | "room", Inclusion[]> = {
+  vip: [
+    { icon: "ticket", text: "The party, the game tables and the countdown" },
+    { icon: "martini", text: "2 drink tickets: beer, wine, a cocktail or a soft drink" },
+    { icon: "fork-knife", text: "Unlimited food" },
+    { icon: "crown", text: "VIP area access" },
+    { icon: "champagne", text: "The midnight toast" },
+    { icon: "car", text: "Parking" },
+  ],
+  ga: [
+    { icon: "ticket", text: "The party, the game tables and the countdown" },
+    { icon: "champagne", text: "The midnight toast" },
+    { icon: "car", text: "Parking" },
+    { icon: "credit-card", text: "Food and drinks pay as you go; the bar takes cards" },
+  ],
+  room: [
+    { icon: "bed", text: "A room upstairs the night of December 31" },
+    { icon: "receipt", text: "Room tax included" },
+    { icon: "coffee", text: "Breakfast for two the next morning" },
+    { icon: "elevator", text: "No drive home: take the elevator" },
+  ],
+};
+
+/** What one VIP ticket includes, as short lines (owner, 2026-12-17). */
+export const VIP_INCLUDES = [
+  "2 drink tickets",
+  "Unlimited food",
+  "VIP area access",
+  "Midnight toast",
+  "Access to the event",
+  "Parking",
+] as const;
 
 /** The privacy notice. The footer and the giveaway form (#21) link it. */
 export const PRIVACY_URL = "/privacy";
 
 /** The limit on Stay & Play for Two, as one sentence. */
-export const LAUNCH_LINE = "Launch offer: 50 packages, through December 25.";
+export const LAUNCH_LINE = "Launch prices through December 24.";
 
 /** The same limit spelled out, for the info bubble beside "Limited time offer." */
-export const LAUNCH_LIMIT_NOTE = "Only 50 packages are for sale, through December 25.";
+export const LAUNCH_LIMIT_NOTE =
+  "Every price on this page is a launch price through December 24. From December 25: Stay & Play for Two $549, VIP $296, general admission $199. Stay & Play Solo ends with the launch.";
+
+/** The free drawing's new framing (owner, round 2): ticket buyers are entered automatically. */
+export const DRAWING_AUTO_ENTRY = {
+  hero: "Anybody who buys a ticket is automatically entered.",
+  announced: "The winner is announced at the gala on New Year's Eve.",
+  /** Stays beside any auto-entry claim: buying is one way in, never the only way. */
+  noPurchase: "No purchase necessary. You don't need a ticket to enter: anyone can enter free at the bottom of this page.",
+  /** The short form beside the kitchen card and hook (owner, round 4): the rules explain the rest. */
+  short: "No purchase necessary. See",
+} as const;
 
 /** Where the Event happens. From the hotel's page on hilton.com, read 2026-11-15. */
 export const VENUE = {
@@ -83,8 +241,8 @@ export const CHIPS_NOTE =
 /**
  * The free kitchen design drawing: one $6,000 package from Compass Design Studio, open to
  * anyone and apart from tickets, donations, attendance and chips (owner, 2026-11-27 and
- * 2026-12-11). The server rejects every entry at or after `closesAt`, and the drawing is at
- * `drawAt`, before doors. `onPage: false` hides the hero line, the drawing section and its
+ * 2026-12-11). The server rejects every entry at or after `closesAt`, and the winner is
+ * announced at `drawAt`, midnight. `onPage: false` hides the hero line, the drawing section and its
  * FAQ row in one change, if a Meta reviewer objects to the drawing itself. `autoOpen: false`
  * keeps the entry splash from opening by itself over a ticket ad's landing page.
  * `sendEntries: false` makes the form show its confirmation without writing to HighLevel, so a
@@ -105,7 +263,8 @@ export const GIVEAWAY = {
   /** The prize's approximate retail value, as the rules state it. */
   prizeValue: "$6,000",
   closesAt: "2026-12-31T12:00:00-06:00",
-  drawAt: "2026-12-31T14:00:00-06:00",
+  // Owner, 2026-12-18: the winner is announced at midnight, so the page turns to "drawn" then.
+  drawAt: "2027-01-01T00:00:00-06:00",
   timeZone: "America/Chicago",
   tags: {
     /** Every accepted entry. This is the drawing pool. */

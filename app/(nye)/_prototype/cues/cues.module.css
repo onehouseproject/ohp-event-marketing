@@ -1,0 +1,346 @@
+/* PROTOTYPE, round 9: small routing points to #impact. Never lit, never a primary button.
+   Every look is built from spans and links, so it can sit inside a <p> (the receipt head). */
+
+.arrow {
+  font-size: 0.95em;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+a:hover > .arrow,
+a:focus-visible > .arrow {
+  transform: translateY(2px);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Spots ---------- */
+
+/* Under the hero's button and the closing's button: centered, a step below */
+.hero,
+.closing {
+  align-self: center;
+  margin-inline: auto;
+}
+
+/* On a receipt: under its title */
+.receipt {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* Once under the four receipts */
+.tickets {
+  align-self: center;
+  margin: var(--space-2) auto 0;
+}
+
+/* At the foot of the schedule rider */
+.rider {
+  align-self: flex-start;
+}
+
+/* ---------- 1. Text links ---------- */
+.text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  font: 600 14px/1.3 var(--font-body);
+  color: var(--color-fg-2);
+  text-decoration: none;
+}
+
+.text > i:first-child {
+  font-size: 17px;
+  color: var(--color-success);
+}
+
+.text:hover,
+.text:focus-visible {
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 2. Green badges ---------- */
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  text-decoration: none;
+  transition: box-shadow var(--dur-base) var(--ease-out);
+}
+
+.badge > i:first-child {
+  font-size: 13px;
+}
+
+.badge:hover,
+.badge:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--tone);
+}
+
+/* ---------- 3. Info tips ---------- */
+.tip {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+}
+
+.tipButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: none;
+  font: 600 13px/1.3 var(--font-body);
+  color: var(--color-fg-2);
+  cursor: pointer;
+}
+
+.tipButton i {
+  font-size: 17px;
+  color: var(--color-success);
+}
+
+.tipButton:hover,
+.tipButton:focus-visible,
+.tipOpen .tipButton {
+  color: var(--color-fg);
+}
+
+.tipPop {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: min(260px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-raised);
+  box-shadow: inset 0 0 0 1px var(--tone), var(--shadow-md);
+  font: 400 13px/1.45 var(--font-body);
+  color: var(--color-fg);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out), visibility var(--dur-base);
+}
+
+/* On a receipt or the rider the icon sits at the left edge: open to the right */
+.receipt .tipPop,
+.rider .tipPop {
+  left: 0;
+  transform: translate(0, 4px);
+}
+
+.tip:focus-within .tipPop,
+.tipOpen .tipPop {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.receipt.tip:focus-within .tipPop,
+.receipt.tipOpen .tipPop,
+.rider.tip:focus-within .tipPop,
+.rider.tipOpen .tipPop {
+  transform: translate(0, 0);
+}
+
+@media (hover: hover) {
+  .tip:hover .tipPop {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .receipt.tip:hover .tipPop,
+  .rider.tip:hover .tipPop {
+    transform: translate(0, 0);
+  }
+}
+
+.tipLine {
+  display: block;
+}
+
+.tipLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  font-weight: 700;
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+.tipLink:hover,
+.tipLink:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 4. Mini checklist ---------- */
+.checklist {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  font: 600 12px/1.2 var(--font-body);
+  color: var(--color-fg-2);
+  text-decoration: none;
+  transition: box-shadow var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
+}
+
+.checklist:hover,
+.checklist:focus-visible {
+  color: var(--color-fg);
+  box-shadow: inset 0 0 0 1px var(--tone);
+}
+
+.checkItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.checkItem i {
+  font-size: 15px;
+  color: var(--tone-core);
+}
+
+.checkOpen {
+  color: var(--color-fg);
+}
+
+.checkOpen i {
+  color: var(--color-fg-3);
+}
+
+.checklist > .arrow {
+  color: var(--color-link);
+}
+
+/* ---------- 5. Signposts ---------- */
+.sign {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.hero.sign,
+.closing.sign,
+.tickets.sign {
+  max-width: 520px;
+}
+
+.rider.sign {
+  align-self: stretch;
+}
+
+.signRule {
+  flex: 1;
+  height: 1px;
+  background: var(--color-line-strong);
+}
+
+.signLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font: 700 12px/1 var(--font-accent);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-button);
+  color: var(--color-fg-2);
+  text-decoration: none;
+}
+
+.signLink > i:first-child {
+  font-size: 16px;
+  color: var(--color-success);
+}
+
+.signLink:hover,
+.signLink:focus-visible {
+  color: var(--color-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .tipPop {
+    transition: none;
+  }
+}
+
+/* The rider is narrow: tighten the checklist so it holds one line */
+.rider.checklist {
+  gap: 4px 7px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.rider.checklist .checkItem {
+  gap: 3px;
+}
+
+@media (max-width: 420px) {
+  .checklist {
+    gap: 4px 7px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .checkItem {
+    gap: 3px;
+  }
+}
+
+/* ---------- Final review: a link inside a section's own sentence ---------- */
+
+.inline {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.inline:hover,
+.inline:focus-visible {
+  color: var(--color-link);
+  text-decoration-style: solid;
+}
+
+.inline .arrow {
+  font-size: 0.9em;
+  vertical-align: -0.05em;
+}
+
+/* In a headline (the closing), the link keeps the headline's weight */
+h2 .inline {
+  font-weight: inherit;
+  white-space: nowrap;
+}

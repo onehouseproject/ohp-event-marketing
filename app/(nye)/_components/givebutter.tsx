@@ -32,12 +32,16 @@ export type TicketPlacement =
   | "package"
   | "rail"
   | "table-package"
+  | "solo"
+  | "table-solo"
   | "table-vip"
   | "table-ga"
   | "table-room"
   | "closing"
   | "giveaway"
-  | "sticky";
+  | "sticky"
+  // PROTOTYPE, round 10: the impact section's support button
+  | "impact";
 
 const subscribeToNothing = () => () => {};
 const readSearch = () => window.location.search;
