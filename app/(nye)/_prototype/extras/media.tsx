@@ -1,5 +1,4 @@
 import Image, { type StaticImageData } from "next/image";
-import front from "../../_assets/auction/front.webp";
 import pool from "../../_assets/auction/pool.webp";
 import kitchen from "../../_assets/compass-work/kitchen-green.jpg";
 import s from "./extras.module.css";
@@ -18,11 +17,6 @@ export const BEACH = {
   alt: "The beach house's pool, with lounge chairs and palm trees under a blue sky",
 };
 
-export const BEACH_FRONT = {
-  src: front,
-  alt: "The front of the beach house: three stories of white balconies above two garages",
-};
-
 export function Photo({
   img,
   sizes,
@@ -39,14 +33,5 @@ export function Photo({
     >
       <Image src={img.src} alt={img.alt} sizes={sizes} placeholder="blur" className={s.photoImg} />
     </div>
-  );
-}
-
-/** A small square thumbnail, decorative. */
-export function Thumb({ img, className = "" }: { img: { src: StaticImageData }; className?: string }) {
-  return (
-    <span className={`${s.thumb} ${className}`}>
-      <Image src={img.src} alt="" sizes="96px" placeholder="blur" className={s.photoImg} />
-    </span>
   );
 }

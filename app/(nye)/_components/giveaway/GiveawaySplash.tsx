@@ -5,7 +5,7 @@ import kitchen from "../../_assets/compass-work/kitchen-green.jpg";
 import { GIVEAWAY, GIVEAWAY_BUYER_LINE } from "../../event";
 import { GiveawayDialog } from "./GiveawayDialog";
 import { GiveawayForm } from "./GiveawayForm";
-import { openSplash, useSplash } from "./splashOpen";
+import { useSplash } from "./splashOpen";
 import { useEntry, usePhase } from "./state";
 import s from "./GiveawaySplash.module.css";
 
@@ -24,36 +24,6 @@ const CLOSED_NOTE = {
   closed: "Entries are closed. We announce the winner at midnight.",
   drawn: "We announced the winner at midnight. Thanks to everyone who entered.",
 } as const;
-
-/**
- * The hero's line that opens the splash, placed after the ticket options. It carries
- * `id="giveaway"`, so /nye#giveaway lands on it if scripts fail. It hides once entries close.
- * It says "free drawing" and never "win": it sits on the screen that holds the price.
- */
-export function SplashHeroNote() {
-  // PROTOTYPE: the hero no longer links to the sign-up (owner, 2026-12-17). The `extras`
-  // option (`_prototype/extras/ExtrasSlot.tsx`) decides what the hero says about the drawing.
-  // Rounds 1 and 2 are saved in tmp/.
-  return null;
-}
-
-/** The button in the drawing section that opens the splash, or the entrant's confirmation. */
-export function EnterButton({ className = "" }: { className?: string }) {
-  const entry = useEntry();
-  const phase = usePhase();
-  if (phase !== "open") {
-    return <p className={`${s.sectionNote} ${className}`}>{CLOSED_NOTE[phase]}</p>;
-  }
-  return entry === null ? (
-    <button type="button" className={`btn btn-gold btn-lg ${className}`} onClick={openSplash}>
-      <i className="ph ph-gift" aria-hidden="true" /> Enter
-    </button>
-  ) : (
-    <p className={`${s.sectionNote} ${className}`} role="status">
-      <strong>You&apos;re entered.</strong> Good luck, {entry}.
-    </p>
-  );
-}
 
 /**
  * The splash: a kitchen from Compass's own work, "free drawing", the prize's value lit, what the

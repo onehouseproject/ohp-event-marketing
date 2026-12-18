@@ -5,7 +5,11 @@
 // render, so the HTML matches on hydration.
 
 import { useSyncExternalStore } from "react";
-import { LAUNCH, OFFERS, type OfferKey, usd } from "../../event";
+import { LAUNCH } from "../../event";
+
+/** The banner's line and the sticky pill's words before the clock (owner, round 3). */
+export const BANNER_LINE = "Launch prices end Dec 24";
+export const PILL_WORDS = "Prices go up in";
 
 const END = new Date(LAUNCH.endsAt).getTime();
 
@@ -73,17 +77,3 @@ export const UNTIL = `Launch prices through ${LAUNCH.lastDayShort}`;
 
 /** The calm line once the launch is over. */
 export const ENDED_LINE = "Launch prices have ended.";
-
-/** "Full prices from Dec 25": the one place the page names when full prices start. */
-export const FULL_FROM = `Full prices from ${LAUNCH.finalFrom}`;
-
-/** Each ticket's full price against its launch price, for the bars that list them. */
-export const PRICE_LIST: { key: OfferKey; name: string; per: string; full: string; now: string; note?: string }[] = (
-  ["stayAndPlay", "solo", "vip", "ga"] as const
-).map((key) => ({
-  key,
-  name: OFFERS[key].name,
-  per: OFFERS[key].per,
-  full: usd(OFFERS[key].full),
-  now: usd(OFFERS[key].launch),
-}));

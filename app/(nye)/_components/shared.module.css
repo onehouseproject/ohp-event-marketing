@@ -215,18 +215,6 @@
   }
 }
 
-.boost {
-  font: 900 22px/1 var(--font-display);
-  letter-spacing: var(--tracking-display);
-  color: var(--color-fg);
-  font-variant-numeric: tabular-nums;
-}
-
-.boostLit {
-  color: var(--tone-core);
-  text-shadow: var(--tone-glow-text);
-}
-
 /* Sections */
 .section {
   position: relative;
@@ -252,20 +240,4 @@
 }
 
 /* The list inside the VIP ticket bubble */
-.includesTitle {
-  display: block;
-  margin-bottom: var(--space-2);
-  font-weight: 700;
-  color: var(--color-fg);
-}
 
-.includesItem {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--color-fg-2);
-}
-
-.includesItem i {
-  color: var(--tone);
-}

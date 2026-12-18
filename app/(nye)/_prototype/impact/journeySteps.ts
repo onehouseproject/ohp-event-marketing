@@ -112,12 +112,6 @@ export const STEPS: JourneyStep[] = [
 
 export const lineFor = (step: JourneyStep, who: WhoId) => step.own?.[who] ?? step.shared;
 
-export const PHASES = [
-  { id: "land", icon: "bed", label: "Land", text: "A safe place to land" },
-  { id: "work", icon: "briefcase", label: "Work", text: "Paid work and training" },
-  { id: "career", icon: "trend-up", label: "Career", text: "A career, then a home of their own" },
-] as const;
-
 /** The workforce housing model, as icon rows (owner's words, cut to one short line each). */
 export const MODEL = [
   { icon: "house-simple", text: "A step above shelters and low-income housing" },
@@ -127,7 +121,3 @@ export const MODEL = [
   { icon: "lifebuoy", text: "A case manager in their corner" },
   { icon: "handshake", text: "Referrals from Huntsville nonprofits" },
 ] as const;
-
-/** One line that sums up the model, for designs with no room for the rows. */
-export const MODEL_LINE =
-  "Workforce housing: a private room in affordable co-housing, a job at a livable wage, training toward a career and a case manager.";

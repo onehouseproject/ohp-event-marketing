@@ -17,7 +17,6 @@ import {
   TONE,
   usd,
 } from "../math/parts";
-import { ImpactCue } from "../cues/ImpactCue";
 import s from "./Receipts.module.css";
 
 function Receipt({ offer: key }: { offer: OfferKey }) {
@@ -32,7 +31,6 @@ function Receipt({ offer: key }: { offer: OfferKey }) {
             on a single ticket it said the price twice. Bundles keep their lines, which explain them. */}
         {bundle ? <span className="overline">Stay &amp; Play</span> : null}
         <span className={s.title}>{TITLE[key]}</span>
-        <ImpactCue where="receipt" />
       </p>
       {bundle ? (
         <ul className={s.lines}>

@@ -125,6 +125,3 @@ export const STOPS: StopData[] = [
     photo: "breakfast",
   },
 ];
-
-/** Where the drawing's extras slot goes: right after the midnight stop. */
-export const EXTRAS_AFTER = "midnight";

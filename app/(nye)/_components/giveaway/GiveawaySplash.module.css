@@ -3,35 +3,6 @@
    on a 375 by 812 phone and in an 800px-tall desktop window. */
 
 /* ---------- Hero line ---------- */
-.heroNote {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-pill);
-  background: var(--color-bg-raised);
-  box-shadow: inset 0 0 0 1px var(--color-line-strong);
-  font: 500 15px/1.4 var(--font-body);
-  color: var(--color-fg);
-  scroll-margin-top: var(--nav-h);
-}
-
-.heroNote:hover {
-  color: var(--color-fg);
-  text-decoration: none;
-  box-shadow: inset 0 0 0 1.5px var(--tone);
-}
-
-.heroNote strong {
-  color: var(--tone-core);
-}
-
-.heroNote i {
-  flex: none;
-  font-size: 18px;
-  color: var(--tone-core);
-}
 
 /* ---------- Splash ---------- */
 .photo {
@@ -70,17 +41,6 @@
   margin: 0;
 }
 
-.dealWas {
-  font: 800 30px/1 var(--font-display);
-  letter-spacing: var(--tracking-display);
-  color: var(--color-fg-3);
-}
-
-.deal .dealFree {
-  font-size: 50px;
-  line-height: 1;
-}
-
 /* The prize's value, lit like the drawing section's figure */
 .deal .dealValue {
   margin: 0;
@@ -89,15 +49,6 @@
 }
 
 /* The drawing section's line in place of its button: entered, closed or drawn */
-.sectionNote {
-  margin: 0;
-  font: 500 16px/1.5 var(--font-body);
-  color: var(--color-fg);
-}
-
-.sectionNote strong {
-  color: var(--tone-core);
-}
 
 .dealWhat {
   margin: 0;

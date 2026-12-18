@@ -154,25 +154,8 @@ export const INCLUDES: Record<"vip" | "ga" | "room", Inclusion[]> = {
   ],
 };
 
-/** What one VIP ticket includes, as short lines (owner, 2026-12-17). */
-export const VIP_INCLUDES = [
-  "2 drink tickets",
-  "Unlimited food",
-  "VIP area access",
-  "Midnight toast",
-  "Access to the event",
-  "Parking",
-] as const;
-
 /** The privacy notice. The footer and the giveaway form (#21) link it. */
 export const PRIVACY_URL = "/privacy";
-
-/** The limit on Stay & Play for Two, as one sentence. */
-export const LAUNCH_LINE = "Launch prices through December 24.";
-
-/** The same limit spelled out, for the info bubble beside "Limited time offer." */
-export const LAUNCH_LIMIT_NOTE =
-  "Every price on this page is a launch price through December 24. From December 25: Stay & Play for Two $549, VIP $296, general admission $199. Stay & Play Solo ends with the launch.";
 
 /** The free drawing's new framing (owner, round 2): ticket buyers are entered automatically. */
 export const DRAWING_AUTO_ENTRY = {
@@ -230,13 +213,6 @@ export const VSL: { show: boolean; muxPlaybackId: string; posterAtSeconds: numbe
   posterAtSeconds: 40,
   length: "4 min 35 sec",
 };
-
-/**
- * What play chips can't do, said quietly in the footer. The FAQ's chips answer says the same.
- * Owner, 2026-12-11: chips win nothing, said compliantly but not front and center.
- */
-export const CHIPS_NOTE =
-  "Chips are for play only: they have no cash value and can't be exchanged for cash, prizes or drawing entries.";
 
 /**
  * The free kitchen design drawing: one $6,000 package from Compass Design Studio, open to

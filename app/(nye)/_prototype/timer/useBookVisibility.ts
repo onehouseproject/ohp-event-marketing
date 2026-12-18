@@ -1,21 +1,17 @@
 "use client";
 
-// PROTOTYPE, round 2. Whether the visitor has scrolled past the first booking button, and
-// whether any booking button (`[data-book]`) is on screen now. The sticky booking bar and the
-// merged countdown bar use it so a view never has two primary buttons. It re-reads the buttons
-// whenever the prototype options change, since a switch can replace them.
+// Whether the visitor has scrolled past the first booking button, and whether any booking
+// button (`[data-book]`) is on screen now. The sticky pill uses it so a view never has two
+// primary buttons.
 
 import { useEffect, useRef, useState } from "react";
-import { useVariants } from "../VariantContext";
 
 export function useBookVisibility() {
-  const variants = useVariants();
-  const key = JSON.stringify(variants);
   const [passed, setPassed] = useState(false);
   const [otherVisible, setOtherVisible] = useState(true);
 
-  // Round 8: read the live buttons on every scroll frame instead of observing a list taken once,
-  // so a button that a switch (or a hot reload) replaces is never measured detached.
+  // Reads the live buttons on every scroll frame instead of observing a list taken once, so a
+  // button that a hot reload replaces is never measured detached.
   useEffect(() => {
     let frame = 0;
     const measure = () => {
@@ -41,7 +37,7 @@ export function useBookVisibility() {
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [key]);
+  }, []);
 
   return { passed, otherVisible };
 }

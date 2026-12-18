@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { VENUE } from "../../event";
-import { LazyMap } from "../../_components/LazyMap";
 import { FACTS, type LocationPhoto } from "./data";
 import l from "./location.module.css";
 
@@ -66,23 +65,5 @@ export function PhotoTile({
       <Image src={photo.src} alt={photo.alt} fill sizes={sizes} placeholder="blur" className={l.tileImg} />
       <figcaption className={l.tileCaption}>{photo.caption}</figcaption>
     </figure>
-  );
-}
-
-/** The embedded map, loaded only near the screen, dimmed to sit on the night ground. */
-export function MapBox({ className = "" }: { className?: string }) {
-  return <LazyMap className={`${l.map} ${className}`} src={VENUE.mapEmbedUrl} title={`Map showing ${VENUE.name}`} />;
-}
-
-/** The map behind a "Show the map" disclosure, for layouts where it isn't the lead. */
-export function MapDisclosure({ className = "" }: { className?: string }) {
-  return (
-    <details className={`${l.mapFold} ${className}`}>
-      <summary>
-        <i className="ph ph-map-trifold" aria-hidden="true" /> Show the map
-        <i className={`ph ph-caret-down ${l.foldCaret}`} aria-hidden="true" />
-      </summary>
-      <MapBox className={l.mapFoldBox} />
-    </details>
   );
 }

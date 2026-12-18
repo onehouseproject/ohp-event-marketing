@@ -1,40 +1,8 @@
-// PROTOTYPE, round 9 (2026-12-17); round 10: head 4 retitled "Why it matters" with the owner's
-// caption, and the checklist labels are just "Build" and "Staff" (owner). The impact section's words, from the owner's facts only: no
-// invented numbers, dates, partners, goals or percent raised. The first house's bed count is not
-// known, so nothing gives it one.
+// The "Why it matters" section's words, from the owner's facts only: no invented numbers, dates,
+// partners, goals or percent raised. The first house's bed count is not known, so nothing gives
+// it one. The checklist labels are just "Build" and "Staff" (owner).
 
 export const MISSION_URL = "https://www.onehouseproject.com/";
-
-export type Head = { eyebrow: string; title: string; caption: string };
-
-/** `?impactHead=1..5`: the section's title and caption, each a different angle on the impact. */
-export const HEADS: Record<1 | 2 | 3 | 4 | 5, Head> = {
-  1: {
-    eyebrow: "Where the money goes",
-    title: "A room and a job, for people starting over",
-    caption: "Your ticket helps open housing near downtown Huntsville where every resident also has a job.",
-  },
-  2: {
-    eyebrow: "Where the money goes",
-    title: "One piece left: the money to build",
-    caption: "The land, the contractors and the operators are lined up. Ticket sales pay for the remodel and the new rooms.",
-  },
-  3: {
-    eyebrow: "Your impact",
-    title: "We have the land. Your ticket builds the rooms.",
-    caption: "Workforce housing near downtown Huntsville, where people can live and work at the same time.",
-  },
-  4: {
-    eyebrow: "Your impact",
-    title: "Why it matters",
-    caption: "Help us open a workforce housing facility in Huntsville.",
-  },
-  5: {
-    eyebrow: "Where the money goes",
-    title: "Live here. Work here. Start over here.",
-    caption: "We're building housing where every room comes with a job. Tonight pays for the building.",
-  },
-};
 
 /** Where a piece of the plan stands: in hand, the gala's job, or covered by others. */
 export type Status = "have" | "need" | "covered";

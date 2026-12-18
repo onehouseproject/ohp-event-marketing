@@ -3,16 +3,6 @@ import s from "./extras.module.css";
 
 // PROTOTYPE, round 3. The small print the kitchen-and-beach options share.
 
-/** Stands beside every auto-entry claim: buying is one way in, never the only way. */
-export function AutoEntryFine({ announced = false }: { announced?: boolean }) {
-  return (
-    <p className={s.fine}>
-      {announced ? `${DRAWING_AUTO_ENTRY.announced} ` : null}
-      {DRAWING_AUTO_ENTRY.noPurchase} <a href={GIVEAWAY_RULES_URL}>Official rules</a>
-    </p>
-  );
-}
-
 /** The short form (owner, round 4): "No purchase necessary. See official rules." */
 export function ShortFine() {
   return (

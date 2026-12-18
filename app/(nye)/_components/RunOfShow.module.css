@@ -23,30 +23,12 @@
 }
 
 /* Round 7: the illustrations note, moved here from the old venue banner */
-.pictureNote {
-  margin: var(--space-3) 0 0;
-  font: 400 13px/1.5 var(--font-body);
-  color: var(--color-fg-3);
-}
-
-.rail {
-  position: sticky;
-  /* Clears the countdown bar, which publishes its height as --countdown-h */
-  top: calc(var(--countdown-h, 0px) + var(--space-5));
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
 
 .show {
   box-shadow: inset 0 -1px 0 var(--color-line);
 }
 
 /* The priced package under the schedule, where the rail is hidden */
-.railMobile {
-  display: none;
-  padding-top: var(--space-7);
-}
 
 @media (max-width: 1000px) {
   .body {
@@ -54,13 +36,9 @@
   }
 
   /* On a phone the sticky bar does the rail's job */
-  .rail {
-    display: none;
-  }
+  
 
-  .railMobile {
-    display: block;
-  }
+  
 }
 
 @media (max-width: 640px) {

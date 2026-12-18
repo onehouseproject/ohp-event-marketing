@@ -11,7 +11,6 @@ import p from "./parts.module.css";
 
 export const ORDER: OfferKey[] = ["stayAndPlay", "solo", "vip", "ga"];
 export const TWO = OFFERS.stayAndPlay;
-export const SOLO = OFFERS.solo;
 
 export const TONE: Record<OfferKey, string> = {
   stayAndPlay: "tone-gold",
@@ -26,22 +25,6 @@ export const TITLE: Record<OfferKey, string> = {
   solo: "Solo",
   vip: "VIP",
   ga: "General admission",
-};
-
-/** One line on what each offer is. */
-export const WHAT: Record<OfferKey, string> = {
-  stayAndPlay: "2 VIP tickets + a hotel room",
-  solo: "1 VIP ticket + a hotel room",
-  vip: "1 VIP ticket",
-  ga: "1 general admission ticket",
-};
-
-/** How many people each offer admits. */
-export const ADMITS: Record<OfferKey, string> = {
-  stayAndPlay: "Admit two",
-  solo: "Admit one",
-  vip: "Admit one",
-  ga: "Admit one",
 };
 
 export const PLACEMENT: Record<OfferKey, TicketPlacement> = {
@@ -77,10 +60,6 @@ export function includesOf(offer: OfferKey, part: OfferPart) {
 
 export function partIcon(offer: OfferKey, part: OfferPart) {
   return part.kind === "room" ? "bed" : offer === "ga" ? "ticket" : "crown";
-}
-
-export function partShort(offer: OfferKey, part: OfferPart) {
-  return part.kind === "room" ? "Hotel" : offer === "ga" ? "GA" : "VIP";
 }
 
 /** A tip: the trigger shows; the note opens on hover, keyboard focus or tap. */
@@ -138,26 +117,6 @@ export function PartNote({ offer, part }: { offer: OfferKey; part: OfferPart }) 
   return <IncludesList title={title} items={includesOf(offer, part)} />;
 }
 
-/** The whole offer's math as a tip: each part, full price struck, then the total. */
-export function MathNote({ offer }: { offer: Offer }) {
-  return (
-    <span className={p.mathNote}>
-      {partsOf(offer).map((part, i) => (
-        <span key={i} className={p.mathNoteRow}>
-          <span>
-            <i className={`ph ph-${partIcon(offer.key, part)}`} aria-hidden="true" /> {part.label}
-          </span>
-          <PartPrice part={part} />
-        </span>
-      ))}
-      <span className={`${p.mathNoteRow} ${p.mathNoteTotal}`}>
-        <span>{offer.per}</span>
-        <Was full={offer.full} now={offer.launch} />
-      </span>
-    </span>
-  );
-}
-
 /** Full price struck, then the price now. `lit` makes a $3 room glow. */
 export function Was({ full, now, lit = false, className = "" }: { full: number; now: number; lit?: boolean; className?: string }) {
   return (
@@ -207,75 +166,6 @@ export function Claim({
     </span>
   ) : (
     link
-  );
-}
-
-/** What each offer holds, as icons with a short label each, for the icon strips. */
-export const STRIP: Record<OfferKey, { icon: string; text: string }[]> = {
-  stayAndPlay: [
-    { icon: "crown", text: "Two VIP tickets: VIP area access" },
-    { icon: "martini", text: "4 drink tickets, 2 each" },
-    { icon: "fork-knife", text: "Unlimited food" },
-    { icon: "champagne", text: "The midnight toast" },
-    { icon: "car", text: "Parking" },
-    { icon: "bed", text: "A hotel room upstairs, room tax included" },
-    { icon: "coffee", text: "Breakfast for two the next morning" },
-  ],
-  solo: [
-    { icon: "crown", text: "One VIP ticket: VIP area access" },
-    { icon: "martini", text: "2 drink tickets" },
-    { icon: "fork-knife", text: "Unlimited food" },
-    { icon: "champagne", text: "The midnight toast" },
-    { icon: "car", text: "Parking" },
-    { icon: "bed", text: "A hotel room upstairs, room tax included" },
-    { icon: "coffee", text: "Breakfast the next morning" },
-  ],
-  vip: [
-    { icon: "crown", text: "VIP area access" },
-    { icon: "martini", text: "2 drink tickets" },
-    { icon: "fork-knife", text: "Unlimited food" },
-    { icon: "champagne", text: "The midnight toast" },
-    { icon: "car", text: "Parking" },
-  ],
-  ga: [
-    { icon: "ticket", text: "The party, the game tables and the countdown" },
-    { icon: "champagne", text: "The midnight toast" },
-    { icon: "car", text: "Parking" },
-    { icon: "credit-card", text: "Food and drinks pay as you go; the bar takes cards" },
-  ],
-};
-
-/** A row of icons, each with its own tip. */
-export function IconStrip({ offer, align = "center", small = false }: { offer: OfferKey; align?: "center" | "start"; small?: boolean }) {
-  return (
-    <ul className={`${p.strip} ${small ? p.stripSmall : ""}`} aria-label="What's included">
-      {STRIP[offer].map((item, i) => (
-        <li key={item.text}>
-          <Tip
-            align={align === "start" && i < 2 ? "start" : "center"}
-            note={<span className={p.stripNote}>{item.text}</span>}
-          >
-            <span className={p.stripIcon}>
-              <i className={`ph ph-${item.icon}`} aria-hidden="true" />
-              <span className={p.srOnly}>{item.text}</span>
-            </span>
-          </Tip>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** "What's in it" with an info icon, opening the includes. */
-export function WhatsIn({ offer, align = "start", label = "What's in it" }: { offer: OfferKey; align?: "center" | "start" | "end"; label?: string }) {
-  return (
-    <Tip
-      align={align}
-      note={<IncludesList items={STRIP[offer]} />}
-      className={`${p.whatsIn} ${TONE[offer]}`}
-    >
-      <i className="ph ph-info" aria-hidden="true" /> {label}
-    </Tip>
   );
 }
 

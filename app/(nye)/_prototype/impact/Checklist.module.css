@@ -129,29 +129,10 @@
 }
 
 /* A filled disc: the strong green, with a dark check on it */
-.look_solid {
-  background: var(--done);
-  color: var(--done-ink);
-}
-
-.look_solid i {
-  font-weight: 700;
-  -webkit-text-stroke: 0.6px currentColor;
-}
 
 /* An outlined ring in the pale green */
-.look_outline {
-  box-shadow: inset 0 0 0 2px var(--committed);
-  background: color-mix(in oklab, var(--committed) 10%, transparent);
-  color: var(--committed);
-}
 
 /* The open build: a dashed gold ring */
-.look_dashed {
-  outline: 2px dashed var(--tone);
-  outline-offset: -2px;
-  color: var(--tone);
-}
 
 /* A bare icon (option 3, where the row's tint carries the status) */
 .look_bare {
@@ -197,134 +178,36 @@
   white-space: nowrap;
 }
 
-.chip_have {
-  background: var(--done);
-  color: var(--done-ink);
-}
-
 .chip_covered {
   box-shadow: inset 0 0 0 1.5px var(--committed);
   background: color-mix(in oklab, var(--committed) 10%, transparent);
   color: var(--committed);
 }
 
-.chip_need {
-  box-shadow: inset 0 0 0 1.5px var(--tone);
-  color: var(--tone-core);
-}
-
-.ends {
-  flex: none;
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: var(--space-2);
-}
-
 /* ---------- 3. Row tint: complete rows wash green from the left, committed paler ---------- */
 
-.opt3 .row_have {
+.tinted .row_have {
   background: linear-gradient(90deg, var(--done-wash), color-mix(in oklab, var(--done-wash) 30%, var(--color-surface)) 85%);
 }
 
-.opt3 .row_covered {
+.tinted .row_covered {
   background: linear-gradient(90deg, var(--committed-wash), var(--color-surface) 85%);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--committed) 35%, transparent);
 }
 
-.opt3 .row_have .text strong {
+.tinted .row_have .text strong {
   color: var(--done);
 }
 
-.opt3 .row_covered .text strong {
+.tinted .row_covered .text strong {
   color: var(--committed);
 }
 
 /* ---------- 4. Word chips: a legend in the card's head ---------- */
 
-.legend {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  font: 600 12px/1.2 var(--font-body);
-  color: var(--color-fg-3);
-}
-
-.legendItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.dot_have {
-  background: var(--done);
-}
-
-.dot_covered {
-  box-shadow: inset 0 0 0 2px var(--committed);
-}
-
-.dot_need {
-  outline: 1.5px dashed var(--color-highlight);
-  outline-offset: -1.5px;
-}
-
 /* ---------- 5. Ring fill: full, three quarters, empty ---------- */
 
-.ring {
-  --fill: 0turn;
-  --ring-color: var(--done);
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: conic-gradient(var(--ring-color) var(--fill), color-mix(in oklab, var(--color-fg) 12%, transparent) 0);
-}
-
-.ringHole {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--color-surface);
-  font-size: 14px;
-  color: var(--ring-color);
-}
-
-.ring_have {
-  --fill: 1turn;
-}
-
-.ring_have .ringHole {
-  background: color-mix(in oklab, var(--done) 18%, var(--color-surface));
-}
-
-.ring_covered {
-  --fill: 0.75turn;
-  --ring-color: var(--committed);
-}
-
 /* The build's ring is empty, outlined in dashed gold */
-.ring_need {
-  background: none;
-  outline: 2px dashed var(--tone);
-  outline-offset: -2px;
-}
-
-.ring_need .ringHole {
-  background: none;
-}
 
 @media (max-width: 640px) {
   .card {
@@ -341,13 +224,9 @@
   }
 
   .row > .ticketTag,
-  .row > .chip,
-  .row .ends {
+  .row > .chip {
     margin-left: calc(30px + var(--space-3));
   }
 
-  .row .ends {
-    justify-content: flex-start;
-    max-width: calc(100% - 30px - var(--space-3));
-  }
+  
 }

@@ -1,4 +1,4 @@
-import { AUCTION, DRAWING_AUTO_ENTRY, GIVEAWAY } from "../../event";
+import { GIVEAWAY } from "../../event";
 
 // PROTOTYPE, round 3. The words the five kitchen-and-beach options share. The drawing is free and
 // every ticket buyer is entered automatically; the auction is bid on, never won. Neither
@@ -33,27 +33,4 @@ export const BEACH_CARD = {
     ["swimming-pool", "Heated Pool"],
   ],
   donor: "Stan and Sandra Browning",
-} as const;
-
-export const KITCHEN_COPY = {
-  tag: "Free drawing",
-  title: `A ${GIVEAWAY.prizeValue} kitchen design`,
-  from: "A kitchen design package from Compass Design Studio.",
-  withTicket: `An entry in the ${GIVEAWAY.prizeValue} kitchen design drawing`,
-  auto: DRAWING_AUTO_ENTRY.hero,
-  announced: DRAWING_AUTO_ENTRY.announced,
-  facts: [
-    ["compass-tool", "Your new kitchen layout, drawn"],
-    ["swatches", "Finishes and fixtures picked out"],
-    ["blueprint", "Plans ready for a contractor"],
-  ],
-} as const;
-
-export const BEACH_COPY = {
-  tag: "Silent auction",
-  title: "A South Padre beach weekend",
-  bid: "Bid on a South Padre beach weekend",
-  line: "Up for bid at the gala. Every bid goes to One House Project.",
-  facts: AUCTION.facts,
-  howToBid: AUCTION.howToBid,
 } as const;

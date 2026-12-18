@@ -18,15 +18,6 @@
   object-fit: cover;
 }
 
-.thumb {
-  position: relative;
-  flex: none;
-  display: block;
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
 /* Small print beside every auto-entry claim */
 .fine {
   margin: 0;
@@ -60,83 +51,13 @@
   color: var(--tone-core);
 }
 
-.cardTitle.cardTitle {
-  margin: 0;
-}
-
 .cardLine {
   margin: 0;
   font: 500 15px/1.5 var(--font-body);
   color: var(--color-fg-2);
 }
 
-.factList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-2);
-  font: 500 15px/1.4 var(--font-body);
-  color: var(--color-fg);
-}
-
-.factList li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.factList i {
-  flex: none;
-  margin-top: 1px;
-  font-size: 18px;
-  color: var(--tone-core);
-}
-
 /* Round 4: short facts as chips */
-.factChips {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.factChips li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--color-bg);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-  font: 600 13px/1.2 var(--font-body);
-  color: var(--color-fg);
-}
-
-.factChips i {
-  font-size: 16px;
-  color: var(--tone-core);
-}
-
-.textLink,
-.inlineLink {
-  font: 700 14px/1.3 var(--font-body);
-  color: var(--color-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.textLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.inlineLink {
-  font-size: inherit;
-}
 
 .head {
   display: flex;
@@ -152,121 +73,6 @@
 }
 
 /* 1. Tiles under the button, opening in place */
-.tilesWrap {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  text-align: left;
-}
-
-.tilesHead.tilesHead {
-  margin: 0;
-  color: var(--color-fg-3);
-  text-align: center;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.tile {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2);
-  padding-right: var(--space-3);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-bg-raised);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-  color: var(--color-fg);
-  text-align: left;
-  cursor: pointer;
-  transition: box-shadow var(--dur-base) var(--ease-out);
-}
-
-.tile:hover,
-.tileOn {
-  box-shadow: inset 0 0 0 1.5px var(--tone);
-}
-
-.tileThumb {
-  width: 64px;
-  height: 64px;
-}
-
-.tileText {
-  flex: 1 1 auto;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.tileTag {
-  font: 700 11px/1.2 var(--font-body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tone-core);
-}
-
-.tileText strong {
-  font: 700 14px/1.3 var(--font-body);
-}
-
-.tileCaret {
-  flex: none;
-  font-size: 16px;
-  color: var(--color-fg-3);
-}
-
-.tilePanel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--tone-deep);
-  box-shadow: inset 0 0 0 1px var(--tone);
-}
-
-.tilePanel[hidden] {
-  display: none;
-}
-
-.tilePanelLead {
-  margin: 0;
-  font: 500 14px/1.5 var(--font-body);
-  color: var(--color-fg-2);
-}
-
-.tilePanelLead strong {
-  color: var(--color-fg);
-}
-
-.factRow {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px var(--space-4);
-  font: 600 13px/1.4 var(--font-body);
-  color: var(--color-fg);
-}
-
-.factRow li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.factRow i {
-  font-size: 16px;
-  color: var(--tone-core);
-}
 
 /* 2 and 5. Two equal cards side by side */
 .pair {
@@ -301,191 +107,11 @@
   padding: var(--space-5);
 }
 
-.cardSignUp {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--color-line);
-}
-
-.cardSignUpTitle {
-  margin: 0;
-  font: 700 16px/1.4 var(--font-body);
-  color: var(--color-fg);
-}
-
-.finaleCredit {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--space-6);
-}
-
 /* 3. Bonus with every ticket */
-.bonusLine {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: left;
-}
-
-.bonusLine p:first-child {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-bg-raised);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-  font: 500 15px/1.4 var(--font-body);
-  color: var(--color-fg-2);
-}
-
-.bonusLine strong {
-  color: var(--color-fg);
-}
-
-.bonusPlus {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--tone-deep);
-  box-shadow: inset 0 0 0 1.5px var(--tone);
-  font: 900 18px/1 var(--font-display);
-  color: var(--tone-core);
-}
-
-.band {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-raised);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-}
-
-.bandHead.bandHead {
-  margin: 0;
-  color: var(--color-fg-3);
-}
-
-.bandList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-}
-
-.bandList li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
-.bandThumb {
-  width: 72px;
-  height: 72px;
-  box-shadow: inset 0 0 0 1.5px var(--tone);
-}
-
-.bandText {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font: 500 14px/1.45 var(--font-body);
-  color: var(--color-fg-2);
-}
-
-.bandText strong {
-  font: 700 15px/1.35 var(--font-body);
-  color: var(--color-fg);
-}
 
 /* 4. Tabs in the run of show */
-.show {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  container-type: inline-size;
-  scroll-margin-top: var(--nav-h);
-}
-
-.showTabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.showTab {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: var(--space-2) var(--space-4);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-bg-raised);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-  font: 800 16px/1.2 var(--font-display);
-  color: var(--color-fg-2);
-  text-align: left;
-  cursor: pointer;
-}
-
-.showTab small {
-  font: 700 11px/1.2 var(--font-body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-fg-3);
-}
-
-.showTab[aria-selected="true"] {
-  background: var(--tone-deep);
-  box-shadow: inset 0 0 0 1.5px var(--tone);
-  color: var(--color-fg);
-}
-
-.showTab[aria-selected="true"] small {
-  color: var(--tone-core);
-}
-
-.showPanel {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
-  align-items: center;
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-}
-
-.showPanel[hidden] {
-  display: none;
-}
-
-.showText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
 
 /* Photo beside the text only when the run of show's column is wide enough */
-@container (min-width: 620px) {
-  .showPanel {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  }
-}
 
 /* Bottom: a compact card (option 2) */
 .compact {
@@ -526,59 +152,8 @@
 }
 
 /* Bottom: a strip (option 1) */
-.strip {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4) var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-}
-
-.stripThumb {
-  width: 72px;
-  height: 72px;
-}
-
-.stripText {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.stripTitle {
-  margin: 0;
-  font: 700 16px/1.4 var(--font-body);
-  color: var(--color-fg);
-}
 
 /* Bottom: a quiet line (option 4) */
-.lineSection {
-  max-width: var(--content-max);
-  margin: 0 auto;
-  padding: var(--space-7) var(--space-6);
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  text-align: center;
-  scroll-margin-top: var(--nav-h);
-}
-
-.lineText {
-  margin: 0;
-  font: 600 16px/1.5 var(--font-body);
-  color: var(--color-fg-2);
-}
-
-.lineText i {
-  color: var(--color-highlight);
-  vertical-align: -2px;
-}
 
 .textButton {
   display: inline-flex;
@@ -596,70 +171,12 @@
 
 @media (max-width: 760px) {
   .pair,
-  .bandList,
-  .compact {
+  .compact{
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
-  .tiles {
-    grid-template-columns: 1fr;
-  }
-
-  .tileThumb {
-    width: 52px;
-    height: 52px;
-  }
-
-  .strip {
-    flex-wrap: wrap;
-  }
-
-  .stripText {
-    flex-basis: calc(100% - 96px);
-  }
-
-  .band {
-    padding: var(--space-4);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tile {
-    transition: none;
   }
 }
 
 /* Round 5: card title treatments (`?cardTitle=`) */
-.titleBold {
-  margin: 0;
-  font: 800 26px/1.15 var(--font-display);
-  letter-spacing: -0.01em;
-  text-transform: none;
-  color: var(--color-fg);
-  text-wrap: balance;
-}
-
-.titleVerb {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-transform: none;
-}
-
-.titleVerbWord {
-  font: 900 44px/0.95 var(--font-display);
-  letter-spacing: -0.02em;
-  color: var(--tone-core);
-}
-
-.titleVerbRest {
-  font: 700 20px/1.25 var(--font-display);
-  color: var(--color-fg);
-  text-wrap: balance;
-}
 
 .photoTitleWrap {
   position: relative;
@@ -687,33 +204,6 @@
 
 .photoTitleVerb {
   color: var(--tone-core);
-}
-
-.titleKicker {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  text-transform: none;
-}
-
-.titleKickerTag {
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--tone-deep);
-  box-shadow: inset 0 0 0 1px var(--tone);
-  font: 800 12px/1 var(--font-body);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--tone-core);
-}
-
-.titleKickerRest {
-  font: 800 28px/1.1 var(--font-display);
-  color: var(--color-fg);
-  text-wrap: balance;
-  text-transform: capitalize;
 }
 
 .srOnly {
@@ -761,89 +251,17 @@
 }
 
 /* Round 7 `more`: "More to be announced" under the pair, kept quieter than the cards */
-.moreGhost,
-.moreNeon,
-.moreDivider,
-.moreTagWrap,
-.moreBoxes {
+
+.moreTagWrap {
   margin: var(--space-6) auto 0;
   text-align: center;
 }
 
 /* 1. Ghost card */
-.moreGhost {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  border: 1.5px dashed var(--color-line-strong);
-  border-radius: var(--radius-lg);
-  color: var(--color-fg-3);
-  font: 500 15px/1.4 var(--font-body);
-}
-
-.moreGhost p {
-  margin: 0;
-  text-align: left;
-}
-
-.moreGhost strong {
-  color: var(--color-fg);
-  font-weight: 700;
-}
-
-.moreGhostIcon {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1.5px dashed var(--color-line-strong);
-  color: var(--color-fg-2);
-  font-size: 18px;
-}
 
 /* 2. Neon line: the tube's color with a small glow, well under a lit sign */
-.moreNeon {
-  font-size: 28px;
-  line-height: 1.2;
-}
-
-.moreNeon :global(.neon) {
-  color: var(--tone-core);
-  text-shadow: 0 0 6px color-mix(in srgb, var(--tone) 55%, transparent), 0 0 18px color-mix(in srgb, var(--tone) 25%, transparent);
-  opacity: 0.85;
-}
 
 /* 3. Sparkle divider */
-.moreDivider {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  /* The section's inner column centers its children, so the rules need a set width */
-  width: 100%;
-  max-width: 640px;
-  box-sizing: border-box;
-  color: var(--color-fg-3);
-}
-
-.moreDivider > i {
-  color: var(--color-highlight);
-  font-size: 16px;
-}
-
-.moreDivider :global(.overline) {
-  white-space: nowrap;
-  color: var(--color-fg-2);
-}
-
-.moreRule {
-  flex: 1;
-  height: 1px;
-  background: var(--color-line-strong);
-}
 
 /* 4. Gift tag: a luggage-tag shape with a slow shimmer. The tag is drawn twice: the tone fills
    the outer shape and ::after fills a 1.5px smaller copy, so the outline follows the point. */
@@ -907,32 +325,6 @@
 }
 
 /* 5. Wrapped boxes */
-.moreBoxes {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.moreBoxes p {
-  margin: 0;
-}
-
-.moreBoxRow {
-  display: flex;
-  gap: var(--space-3);
-  font-size: 28px;
-}
-
-.moreBoxRow > i {
-  color: var(--tone);
-  opacity: 0.4;
-}
-
-.moreBoxRow > i:nth-child(2) {
-  opacity: 0.6;
-  transform: translateY(-4px);
-}
 
 @media (prefers-reduced-motion: reduce) {
   .moreTag::before {

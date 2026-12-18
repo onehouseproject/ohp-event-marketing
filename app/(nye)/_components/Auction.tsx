@@ -4,9 +4,6 @@ import front from "../_assets/auction/front.webp";
 import livingRoom from "../_assets/auction/living-room.webp";
 import pool from "../_assets/auction/pool.webp";
 import { AUCTION, GIVEAWAY } from "../event";
-import { BEACH, KITCHEN, Photo } from "../_prototype/extras/media";
-import { Showcase } from "../_prototype/extras/Showcase";
-import { getVariants } from "../_prototype/server";
 import s from "./Auction.module.css";
 import v from "./Venue.module.css";
 
@@ -22,24 +19,12 @@ const THUMBS = [
 ];
 
 /**
- * The postcard under the run of show's auction stop. PROTOTYPE, round 3 (2026-12-17): the
- * `extras` option decides it. Options 2 and 5 move the beach weekend into their own section
- * (`_prototype/extras/ExtrasSlot.tsx`), so nothing shows here; option 4 shows the beach weekend
- * and the kitchen design as two tabs.
+ * The postcard under the schedule's 9 PM stop. While the drawing is on the page, the Prizes
+ * section carries the beach vacation, so nothing shows here; with `GIVEAWAY.onPage` off, the
+ * Prizes section goes and the postcard comes back.
  */
 export function AuctionCard() {
-  if (!GIVEAWAY.onPage) return <BeachPostcard />;
-  const { extras } = getVariants();
-  if (extras === 2 || extras === 5) return null;
-  if (extras === 4) {
-    return (
-      <Showcase
-        beachPhoto={<Photo img={BEACH} sizes="(max-width: 640px) 100vw, 460px" />}
-        kitchenPhoto={<Photo img={KITCHEN} sizes="(max-width: 640px) 100vw, 460px" />}
-      />
-    );
-  }
-  return <BeachPostcard />;
+  return GIVEAWAY.onPage ? null : <BeachPostcard />;
 }
 
 /** The beach house: a photo and three small ones beside the title, the facts and how to bid. */

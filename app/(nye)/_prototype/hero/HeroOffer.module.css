@@ -36,19 +36,14 @@
 }
 
 .card:has(.radio:focus-visible),
-.tile:has(.radio:focus-visible),
-.stub:has(.radio:focus-visible),
-.slimAll:has(.radio:focus-visible),
-.allBar:focus-visible {
+.slimAll:has(.radio:focus-visible) {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
 /* Every choice shares one resting, hover and picked look. */
 .card,
-.tile,
-.stub,
-.slimAll {
+.slimAll{
   position: relative;
   border-radius: var(--radius-lg);
   background: var(--color-bg-raised);
@@ -59,9 +54,7 @@
 }
 
 .card:hover,
-.tile:hover,
-.stub:hover,
-.slimAll:hover {
+.slimAll:hover{
   box-shadow: inset 0 0 0 1px var(--color-border-input);
   transform: translateY(-1px);
 }
@@ -125,10 +118,6 @@
 
 .big {
   font-size: 40px;
-}
-
-.mid {
-  font-size: 30px;
 }
 
 /* The small raised dollar sign */
@@ -205,16 +194,11 @@
   transition: transform var(--dur-slow, 320ms) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
 
-.card:hover .plus,
-.tile:hover .plus,
-.stub:hover .plus {
+.card:hover .plus {
   transform: rotate(90deg);
 }
 
 /* ---------- cards (options 1 and 4) ---------- */
-.pair {
-  grid-template-columns: 1fr 1fr;
-}
 
 .card {
   display: flex;
@@ -256,25 +240,6 @@
 }
 
 /* ---------- the way to all tickets (options 1 and 3) ---------- */
-.allBar {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 52px;
-  padding: 6px var(--space-3);
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 0 1px var(--color-line-strong);
-  color: var(--color-fg);
-  text-decoration: none;
-  transition: box-shadow var(--dur-base) var(--ease-out), background var(--dur-base) var(--ease-out);
-}
-
-.allBar:hover {
-  text-decoration: none;
-  background: var(--color-bg-raised);
-  box-shadow: inset 0 0 0 1px var(--color-fg-3);
-}
 
 .allBarIcon {
   width: 32px;
@@ -288,145 +253,11 @@
   color: var(--color-fg-2);
 }
 
-.allBarText {
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-.allBarText strong {
-  font: 800 15px/1.15 var(--font-display);
-}
-
-.allBarText span {
-  font: 500 13px/1.25 var(--font-body);
-  color: var(--color-fg-2);
-}
-
-.allBarArrow {
-  font-size: 18px;
-  color: var(--color-fg-2);
-  transition: transform var(--dur-base) var(--ease-out);
-}
-
-.allBar:hover .allBarArrow {
-  transform: translateY(3px);
-}
-
 /* ---------- 2. Three tiles ---------- */
-.three {
-  grid-template-columns: 1fr 1fr 0.8fr;
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  text-align: left;
-}
-
-.tileName {
-  font: 800 16px/1.15 var(--font-display);
-  color: var(--color-fg);
-}
-
-.tileAll {
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: none;
-  box-shadow: none;
-  border: 1.5px dashed var(--color-line-strong);
-}
-
-.tileAll:hover {
-  box-shadow: none;
-  border-color: var(--color-fg-3);
-}
-
-.tileAll.on.on {
-  border-style: solid;
-  border-color: var(--tone);
-  box-shadow: none;
-}
-
-.allIcons {
-  display: inline-flex;
-  gap: 4px;
-  font-size: 18px;
-  color: var(--color-fg-3);
-}
-
-.tileAll.on .allIcons {
-  color: var(--tone-core);
-}
-
-.tileFrom {
-  font: 600 12px/1.2 var(--font-body);
-  color: var(--color-fg-3);
-}
-
-.tileAll .now {
-  color: var(--color-fg);
-}
 
 /* ---------- 3. Ticket stubs ---------- */
-.stub {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  /* The two notches where the stub tears off */
-  --notch: 9px;
-  -webkit-mask: radial-gradient(circle var(--notch) at 0 var(--tear-y), transparent 98%, black) left / 51% 100% no-repeat,
-    radial-gradient(circle var(--notch) at 100% var(--tear-y), transparent 98%, black) right / 51% 100% no-repeat;
-  mask: radial-gradient(circle var(--notch) at 0 var(--tear-y), transparent 98%, black) left / 51% 100% no-repeat,
-    radial-gradient(circle var(--notch) at 100% var(--tear-y), transparent 98%, black) right / 51% 100% no-repeat;
-  --tear-y: calc(100% - 58px);
-}
-
-.stubFace {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-4) var(--space-3);
-}
-
-.stubKicker {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.stubKicker :global(.overline) {
-  color: var(--color-fg-3);
-}
-
-.on .stubKicker :global(.overline) {
-  color: var(--tone-core);
-}
 
 /* The dashed tear between the face and the stub */
-.perf {
-  margin: 0 var(--space-3);
-  border-top: 2px dashed var(--color-line-strong);
-}
-
-.on .perf {
-  border-top-color: var(--tone);
-}
-
-.stubEnd {
-  display: flex;
-  align-items: center;
-  height: 56px;
-  padding: var(--space-2) var(--space-4) var(--space-3);
-  box-sizing: border-box;
-}
-
 
 /* ---------- 4. Featured pair ---------- */
 .featured {
@@ -503,92 +334,12 @@
 /* ---------- flags ---------- */
 
 /* 1. Corner sash: clipped to the picked card's corner */
-.sashClip {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.sash {
-  position: absolute;
-  top: 26px;
-  right: -26px;
-  width: 124px;
-  padding: 3px 0;
-  transform: rotate(45deg);
-  text-align: center;
-  background: var(--tone-core);
-  color: var(--color-bg);
-  font: 800 9px/1.2 var(--font-body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
 
 /* Keeps the check clear of the sash */
-.card:has(.sash) .check,
-.stub:has(.sash) .check,
-.tile:has(.sash) .check {
-  visibility: hidden;
-}
 
 /* 2. Clock tag */
-.clockTag {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font: 700 11px/1.2 var(--font-body);
-  color: var(--color-fg-2);
-  white-space: nowrap;
-}
-
-.clockTag i {
-  font-size: 13px;
-}
-
-.on .clockTag {
-  color: var(--tone-core);
-}
 
 /* 3. Ticking ring */
-.ring {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font: 700 11px/1.2 var(--font-body);
-  color: var(--color-fg-2);
-  white-space: nowrap;
-}
-
-.ringSvg {
-  width: 16px;
-  height: 16px;
-  transform: rotate(-90deg);
-}
-
-.ringTrack,
-.ringSweep {
-  fill: none;
-  stroke-width: 2.5;
-}
-
-.ringTrack {
-  stroke: var(--color-line-strong);
-}
-
-.ringSweep {
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-dasharray: 50.3;
-  stroke-dashoffset: 12;
-  animation: tick 6s linear infinite;
-}
-
-.on .ring {
-  color: var(--tone-core);
-}
 
 @keyframes tick {
   from {
@@ -600,62 +351,8 @@
 }
 
 /* 4. Price ribbon: a tiny flag notched on its tail */
-.ribbon {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 12px 3px 7px;
-  background: var(--color-surface-2, var(--color-bg));
-  color: var(--color-fg-2);
-  font: 800 10px/1.2 var(--font-body);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 50%, 100% 100%, 0 100%);
-  border-radius: 3px 0 0 3px;
-}
-
-.on .ribbon {
-  background: var(--tone-core);
-  color: var(--color-bg);
-}
 
 /* 5. Tear line: a perforation across the card with micro text in it */
-.tear {
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font: 700 10px/1.2 var(--font-body);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-fg-3);
-}
-
-.tear::before,
-.tear::after {
-  content: "";
-  flex: 1;
-  min-width: 8px;
-  border-top: 1.5px dashed var(--color-line-strong);
-}
-
-.tear span {
-  white-space: nowrap;
-}
-
-.on .tear {
-  color: var(--tone-core);
-}
-
-.on .tear::before,
-.on .tear::after {
-  border-top-color: var(--tone);
-}
-
-.stub .tear {
-  margin: var(--space-2) var(--space-4) 0;
-}
 
 /* ---------- phones ---------- */
 @media (max-width: 520px) {
@@ -671,19 +368,13 @@
     font-size: 12px;
   }
 
-  .card,
-  .stubFace {
+  .card {
     padding: var(--space-3);
   }
 
-  .stubEnd {
-    height: 96px;
-    padding: var(--space-2) var(--space-3) var(--space-3);
-  }
+  
 
-  .stub {
-    --tear-y: calc(100% - 98px);
-  }
+  
 
   .lead {
     padding-top: var(--space-4);
@@ -697,9 +388,7 @@
     font-size: 32px;
   }
 
-  .mid {
-    font-size: 26px;
-  }
+  
 
   .full {
     font-size: 17px;
@@ -719,22 +408,11 @@
   }
 
   /* Three tiles: the packages side by side, All tickets as a bar under them */
-  .three {
-    grid-template-columns: 1fr 1fr;
-  }
+  
 
-  .tileAll {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px var(--space-2);
-    min-height: 48px;
-    padding: var(--space-2) var(--space-3);
-  }
+  
 
-  .tileAll .now {
-    font-size: 22px;
-  }
+  
 
   .slimAll {
     grid-template-columns: auto 1fr auto;
@@ -756,38 +434,25 @@
     grid-row: 1 / span 2;
   }
 
-  .tear {
-    font-size: 9px;
-    letter-spacing: 0.03em;
-  }
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
   .card,
-  .tile,
-  .stub,
   .slimAll,
   .now,
   .badge,
-  .plus,
-  .allBar,
-  .allBarArrow {
+  .plus {
     transition: none;
   }
 
   .card:hover,
-  .tile:hover,
-  .stub:hover,
-  .slimAll:hover {
+  .slimAll:hover{
     transform: none;
   }
 
-  .ringSweep {
-    animation: none;
-  }
+  
 }
 
 /* On a stub the tear line flag replaces the plain perforation */
-.stub:has(.tear) .perf {
-  display: none;
-}
+

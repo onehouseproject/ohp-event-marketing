@@ -1,71 +1,33 @@
 "use client";
 
-// PROTOTYPE, round 10 (2026-12-17). Who it's for, told as each person's journey. The owner kept
-// round 8's pills (Recovery, Homeless, Veterans, Fixed income) and the "A room + A job" lockup,
-// and asked for the card to describe the workforce housing model, human first: picking a pill
-// tells that person's journey, one step per line (journeySteps.ts holds the words). `?journey=1..5`:
-//   1 Path           a vertical timeline of the eight steps, icons on a line
-//   2 Stepper        one step at a time, Back and Next, a dot per step
-//   3 Rail           eight step icons in a row; tap one to read it; swipes on a phone
-//   4 Three phases   the steps grouped as Land, Work, Career
-//   5 Model + story  two tabs: the model as icon rows, then the picked person's journey
-// Every design keeps the pills as real radios, the lockup and the plan (a remodel first, then
-// 36 beds). No lit signs here: the checklist's gold Build row is the section's one.
+// "Who it's for" (round 10 pick, "Model + story"): the four pills (Recovery, Homeless, Veterans,
+// Fixed income) as real radios, the "A room + A job" lockup, then two tabs: the workforce housing
+// model as icon rows, and the picked person's journey, one step per line (journeySteps.ts holds
+// the words). No pill lights while "The model" shows; picking one opens their journey (final
+// review). No lit signs here: the checklist's gold Build row is the section's one.
 
-import { type KeyboardEvent, type ReactNode, useId, useRef, useState } from "react";
-import { useVariants } from "../VariantContext";
-import { lineFor, MODEL, MODEL_LINE, PHASES, STEPS, type WhoId } from "./journeySteps";
-import { PLAN, type Who, WHO } from "./story";
+import { type KeyboardEvent, useId, useRef, useState } from "react";
+import { lineFor, MODEL, STEPS, type WhoId } from "./journeySteps";
+import { type Who, WHO } from "./story";
 import j from "./Journey.module.css";
 
 export function WhoItsFor() {
-  const { journey } = useVariants();
   const [picked, setPicked] = useState<WhoId>(WHO[0].id);
   const [tab, setTab] = useState<"model" | "journey">("model");
   const who = WHO.find((w) => w.id === picked) ?? WHO[0];
 
   function pick(id: WhoId) {
     setPicked(id);
-    // In "Model + story", picking a person opens their journey.
     setTab("journey");
   }
 
-  // Round 10 pick (Model + story): one card, the same shell as "Where we are", pills inside.
-  if (journey === 5) {
-    return (
-      <div className={`${j.card} tone-green`}>
-        {/* Final review: no pill lights while "The model" shows; picking one opens their journey */}
-        <Pills picked={tab === "journey" ? picked : null} onPick={pick} />
-        <ModelStory who={who} tab={tab} onTab={setTab} />
-      </div>
-    );
-  }
-
   return (
-    <div className={`${j.col} tone-green`}>
-      <Pills picked={picked} onPick={pick} />
-      {journey === 2 ? (
-        <Panel who={who}>
-          <Stepper who={who.id} />
-        </Panel>
-      ) : journey === 3 ? (
-        <Panel who={who}>
-          <Rail who={who.id} />
-        </Panel>
-      ) : journey === 4 ? (
-        <Panel who={who}>
-          <Phases who={who.id} />
-        </Panel>
-      ) : (
-        <Panel who={who}>
-          <Path who={who.id} />
-        </Panel>
-      )}
+    <div className={`${j.card} tone-green`}>
+      <Pills picked={tab === "journey" ? picked : null} onPick={pick} />
+      <ModelStory who={who} tab={tab} onTab={setTab} />
     </div>
   );
 }
-
-/* ---------- Shared parts ---------- */
 
 /** The four people, as a radio group. */
 function Pills({ picked, onPick }: { picked: WhoId | null; onPick: (id: WhoId) => void }) {
@@ -80,7 +42,7 @@ function Pills({ picked, onPick }: { picked: WhoId | null; onPick: (id: WhoId) =
             value={w.id}
             checked={w.id === picked}
             onChange={() => onPick(w.id)}
-            // A click on the pill already picked still opens its journey in "Model + story"
+            // A click on the pill already picked still opens its journey
             onClick={() => onPick(w.id)}
             className={j.srOnly}
           />
@@ -109,40 +71,11 @@ function RoomJob() {
   );
 }
 
-/** The picked person, the lockup, the design's body, then the plan. */
-function Panel({ who, children }: { who: Who; children: ReactNode }) {
-  return (
-    <div className={j.panel}>
-      <p className={`overline ${j.whoFor}`} aria-live="polite">
-        <i className={`ph ph-${who.icon}`} aria-hidden="true" /> {who.line}
-      </p>
-      <RoomJob />
-      <p className={j.modelLine}>{MODEL_LINE}</p>
-      {children}
-      <Plan />
-    </div>
-  );
-}
+/* The journey: the eight steps on a vertical line */
 
-/** A remodel first, then 36 beds. */
-function Plan() {
+function Path({ who }: { who: WhoId }) {
   return (
-    <ol className={j.plan}>
-      {PLAN.map((step) => (
-        <li key={step.text}>
-          <i className={`ph ph-${step.icon}`} aria-hidden="true" />
-          <span>{step.text}</span>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-/* ---------- 1. Path: the eight steps on a vertical line ---------- */
-
-function Path({ who, compact = false }: { who: WhoId; compact?: boolean }) {
-  return (
-    <ol className={`${j.path} ${compact ? j.pathCompact : ""}`} aria-label="Their journey">
+    <ol className={`${j.path} ${j.pathCompact}`} aria-label="Their journey">
       {STEPS.map((step, i) => (
         <li key={step.id} className={j.pathStep}>
           <span className={j.pathNode} aria-hidden="true">
@@ -161,113 +94,7 @@ function Path({ who, compact = false }: { who: WhoId; compact?: boolean }) {
   );
 }
 
-/* ---------- 2. Stepper: one step at a time ---------- */
-
-function Stepper({ who }: { who: WhoId }) {
-  const [at, setAt] = useState(0);
-  const step = STEPS[at];
-  const last = STEPS.length - 1;
-  return (
-    <div className={j.stepper}>
-      <div className={j.stepCard} aria-live="polite">
-        <span className={j.stepIcon} aria-hidden="true">
-          <i className={`ph ph-${step.icon}`} />
-        </span>
-        <span className={j.stepText}>
-          <span className={j.stepCount}>
-            Step {at + 1} of {STEPS.length}
-          </span>
-          <strong>{step.title}</strong>
-          <span>{lineFor(step, who)}</span>
-        </span>
-      </div>
-      <div className={j.stepNav}>
-        <button type="button" className={j.stepBtn} onClick={() => setAt(at - 1)} disabled={at === 0}>
-          <i className="ph ph-arrow-left" aria-hidden="true" /> Back
-        </button>
-        <span className={j.dots}>
-          {STEPS.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              className={`${j.dot} ${i === at ? j.dotOn : ""} ${i < at ? j.dotDone : ""}`}
-              onClick={() => setAt(i)}
-              aria-label={`Step ${i + 1}: ${s.title}`}
-              aria-current={i === at ? "step" : undefined}
-            />
-          ))}
-        </span>
-        <button type="button" className={j.stepBtn} onClick={() => setAt(at + 1)} disabled={at === last}>
-          Next <i className="ph ph-arrow-right" aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-/* ---------- 3. Rail: eight icons in a row, tap one to read it ---------- */
-
-function Rail({ who }: { who: WhoId }) {
-  const [at, setAt] = useState(0);
-  const step = STEPS[at];
-  return (
-    <div className={j.rail}>
-      <ol className={j.railRow} aria-label="Their journey, step by step">
-        {STEPS.map((s, i) => (
-          <li key={s.id} className={`${j.railStop} ${i <= at ? j.railDone : ""}`}>
-            <button
-              type="button"
-              className={`${j.railBtn} ${i === at ? j.railOn : ""}`}
-              onClick={() => setAt(i)}
-              aria-pressed={i === at}
-            >
-              <span className={j.railIcon} aria-hidden="true">
-                <i className={`ph ph-${s.icon}`} />
-              </span>
-              <span className={j.railLabel}>{s.short}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <p className={j.railNote} aria-live="polite">
-        <span className={j.stepCount}>
-          Step {at + 1} of {STEPS.length}: {step.title}
-        </span>
-        {lineFor(step, who)}
-      </p>
-    </div>
-  );
-}
-
-/* ---------- 4. Three phases: Land, Work, Career ---------- */
-
-function Phases({ who }: { who: WhoId }) {
-  return (
-    <div className={j.phases}>
-      {PHASES.map((phase) => (
-        <section key={phase.id} className={j.phase} aria-label={phase.label}>
-          <p className={j.phaseHead}>
-            <i className={`ph ph-${phase.icon}`} aria-hidden="true" />
-            <strong>{phase.label}</strong>
-            <span>{phase.text}</span>
-          </p>
-          <ul className={j.phaseSteps}>
-            {STEPS.filter((s) => s.phase === phase.id).map((s) => (
-              <li key={s.id}>
-                <i className={`ph ph-${s.icon}`} aria-hidden="true" />
-                <span>
-                  <strong>{s.title}.</strong> {lineFor(s, who)}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-/* ---------- 5. Model + story: two tabs ---------- */
+/* The two tabs: the model, then the picked person's journey */
 
 function ModelStory({
   who,
@@ -332,7 +159,7 @@ function ModelStory({
           <p className={`overline ${j.whoFor}`} aria-live="polite">
             <i className={`ph ph-${who.icon}`} aria-hidden="true" /> {who.line}
           </p>
-          <Path who={who.id} compact />
+          <Path who={who.id} />
         </div>
       )}
     </>

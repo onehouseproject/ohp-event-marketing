@@ -11,13 +11,6 @@
   gap: var(--space-3) var(--space-6);
 }
 
-.stack {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
-
 /* A quiet text link: to the tickets (up) or the main site */
 .quiet {
   display: inline-flex;
@@ -31,46 +24,6 @@
 }
 
 /* 2. Two ways to help */
-.split {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  max-width: 760px;
-}
-
-.way {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-2);
-  padding: var(--space-5);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: inset 0 0 0 1px var(--color-line);
-}
-
-.wayLead {
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tone) 55%, transparent);
-}
-
-.wayHead {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0;
-  font: 700 17px/1.3 var(--font-body);
-  color: var(--color-fg);
-}
-
-.wayLead .wayHead i {
-  color: var(--tone);
-}
-
-.wayLine {
-  margin: 0 0 var(--space-2);
-  font: 400 15px/1.5 var(--font-body);
-  color: var(--color-fg-2);
-}
 
 /* 3. Support the mission: a band in the same card shell as the two cards above */
 .mission {
@@ -100,36 +53,11 @@
 }
 
 /* 4. Can't make it? */
-.instead {
-  margin: 0;
-  font: 400 15px/1.5 var(--font-body);
-  color: var(--color-fg-2);
-}
-
-.insteadLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  color: var(--color-link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 /* 5. Give or share */
-.note {
-  font: 600 14px/1.4 var(--font-body);
-  color: var(--color-fg-2);
-}
-
-.note:empty {
-  display: none;
-}
 
 @media (max-width: 640px) {
-  .split {
-    grid-template-columns: 1fr;
-  }
+  
 
   .mission {
     flex-direction: column;
@@ -148,15 +76,11 @@
   }
 
   /* The primary spans the column on a phone */
-  .row > .book,
-  .stack > .book,
-  .way > .book {
+  .row > .book {
     align-self: stretch;
   }
 
-  .row > .book :global(.btn),
-  .stack > .book :global(.btn),
-  .way > .book :global(.btn) {
+  .row > .book :global(.btn) {
     flex: 1;
     justify-content: center;
   }
