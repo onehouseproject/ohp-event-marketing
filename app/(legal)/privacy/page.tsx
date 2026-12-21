@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import s from "../legal.module.css";
 
 // Set to the day the wording last changed. A literal string keeps the page static.
-const LAST_UPDATED = "November 27, 2026";
+const LAST_UPDATED = "December 21, 2026";
 
 const CONTACT = "canyon@onehouseproject.com";
 
@@ -54,6 +54,23 @@ export default function PrivacyPage() {
           the call box. If you ticked the email box, we also email you One House Project event news
           and promotions. Every email has an unsubscribe link, and you can ask us to stop calling at
           any time.
+        </p>
+
+        <h2>When you join as a partner or caller</h2>
+        <p>
+          Our community partner and phone team signup forms collect your name, email and mobile
+          number, and, for partners, an optional business or group name and the reward you choose.
+          We store your signup in{" "}
+          <a href="https://www.gohighlevel.com/privacy-policy">HighLevel</a> and email it to the
+          staff who run the program. We send your confirmation email through{" "}
+          <a href="https://resend.com/legal/privacy-policy">Resend</a>. A partner&apos;s discount
+          code is created in <a href="https://givebutter.com/privacy">Givebutter</a> under your
+          first name.
+        </p>
+        <p>
+          We use these details to set up your code or sales link, to contact you about the program
+          and to pay any rewards or commissions you earn. The Meta Pixel doesn&apos;t run on these
+          two pages.
         </p>
 
         <h2>When you visit</h2>

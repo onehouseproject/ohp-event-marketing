@@ -7,6 +7,7 @@ One Next.js app serves every Event Page. The terms are in `docs/glossary.md`.
 - `app/(<slug>)/`: one route group per Event Page, with its own root layout, so one page's design system never reaches another. It holds the page's design system copy (`_design/`), components, assets and `event.ts`, the Event's facts.
 - `app/(<slug>)/<slug>/page.tsx`: the page itself.
 - `app/(legal)/`: pages that speak for One House Project rather than one Event, such as `/privacy`. It has its own root layout and plain styles, and no design system.
+- `app/(nye-team)/`: the NYE recruitment pages, `/nye/sales` (phone team) and `/nye/partners` (community partners). They use the NYE design system but have their own root layout, so the Meta Pixel never loads there, and they are unlisted. Their signup routes live under each page. `recruit.ts` holds the offer facts, `_signup/` the server logic with its tests, `_recruit/` the page components. Signups need `GIVEBUTTER_API_KEY`, `RESEND_API_KEY` and `SIGNUP_NOTIFY_TO` (see `.env.example`).
 - `app/global-not-found.tsx`: the 404 for every unmatched address.
 - `next.config.ts`: redirects the bare address to one Slug.
 
