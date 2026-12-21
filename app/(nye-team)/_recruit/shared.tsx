@@ -9,8 +9,8 @@ import hall from "../../(nye)/_assets/imagery/event-room.jpg";
 import bar from "../../(nye)/_assets/imagery/bar.jpg";
 import { GALA_URL } from "../recruit";
 
-// Pieces both recruitment pages use. Ported from Codex's round 5 prototype
-// (app/(nye)/nye/prototype/_round5/shared.tsx), which stays as the preview to compare against.
+// Pieces both recruitment pages use. Ported from Codex's round 5 prototype (never committed;
+// removed 2026-12-21).
 
 export const photos = { dance, toast, room, breakfast, carpet, hall, bar };
 export const gala = GALA_URL;
