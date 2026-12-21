@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { PRIVACY_URL } from "../../(nye)/event";
 import { PARTNER, PHONE_TEAM } from "../recruit";
 import { Icon, type Audience } from "./shared";
@@ -125,7 +125,9 @@ function Confirmation({ audience, name, done }: { audience: Audience; name: stri
         <div className="issued">
           <span className="field-label">Your code</span>
           <div className="issued-row">
-            <b className="issued-code">{done.code}</b>
+            <b className="issued-code" style={{ "--chars": done.code.length } as CSSProperties}>
+              {done.code}
+            </b>
             <Copy label="code" value={done.code} />
           </div>
           <p className="body-s">
