@@ -13,7 +13,7 @@ import "./base.css";
 import "./recruit.css";
 
 // One recruitment page: Phone Sales A (/nye/sales) or Community Partners C (/nye/partners),
-// ported from Codex's round 5 prototype (app/(nye)/nye/prototype/_round5/RoundFive.tsx). The
+// ported from Codex's round 5 prototype (never committed; removed 2026-12-21). The
 // class names `sales-a` and `partners-c` keep the prototype's styles for the chosen layouts.
 
 const layout = { sales: "sales-a", partners: "partners-c" } as const;
